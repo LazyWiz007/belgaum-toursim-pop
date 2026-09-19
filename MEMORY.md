@@ -190,6 +190,78 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-20 — pre-launch hardening, and a regression it exposed
+
+**The project is now under version control.** It was not, at 145 pages and
+months of decisions. Two commits: a baseline import, then this pass on a
+`pre-launch-hardening` branch. `photos/` (1.1 GB) and the video source folder
+are ignored and live on the client's Drive; `public/media` **is** committed
+because a clone cannot regenerate it without them. git-lfs is the follow-up.
+
+**A regression I introduced and then mis-verified.** `/explore` and the taluk
+pages were shipping an **empty grid in production**. `ExploreFilters` needs
+`useSearchParams()`, which forces a Suspense boundary, and a production build
+prerenders the *fallback* inside one — so all 111 cards existed only after
+hydration. My original check ("111 `<li data-place>` in the static HTML") was
+run against the **dev** server, which renders Suspense eagerly and hides this
+completely. Fixed by rendering the grid outside the boundary and having the
+filter find it by id. Verified against a real production server this time:
+111 cards, 108 images. **Lesson: verify SSR/streaming claims against
+`next start`, never `next dev`.**
+
+Cost: `/explore` went 30 KB → 88 KB gzipped. The 30 KB was an empty
+placeholder, so that is the honest price of the page working without JS.
+
+**WCAG 2.2.2, which `globals.css` had claimed was handled and was not.** The
+hero video called `play()` unconditionally on a `loop`, with no pause control
+and no reduced-motion check. Added a real pause button, and the clip now
+honours `prefers-reduced-motion`. An explicit pause is held separately from
+the incidental hover/hidden-tab pause — folding them together meant moving
+the mouse away restarted something the visitor had chosen to stop.
+
+**Other accessibility:** skip-to-content link (there was none); focus ring
+restored on both card types, which had `focus-visible:outline-none` with an
+`aria-hidden` substitute; the 100 department photographs now carry `alt=""`
+— they shared one generated string, so a screen reader heard the place name
+from the card label and again from the image.
+
+**Deployment safety.** A production build now **fails** without
+`NEXT_PUBLIC_SITE_URL`. Every canonical, OG image and all 140 sitemap entries
+would otherwise point at localhost while the site still looked fine. Note the
+sitemap is baked at **build** time, so the deploy must set it then. Security
+headers added, with `geolocation=(self)` preserved — locking it down would
+have broken "Use my location" with no error anywhere.
+
+**`/api/mcp` had no rate limit at all** — public, `force-dynamic`, 60s
+ceiling, walking 111 destinations per request. Now limited with its own
+bucket and a much looser ceiling than chat, since it costs bandwidth rather
+than tokens. Verified: 120 through, then 429 with `retry-after`, and
+`/api/chat` unaffected.
+
+**`npm run lint` did nothing** — no ESLint config, no dependency, and
+`next lint` would have hung waiting for input in CI. Now `eslint .` against
+the flat config, exiting 0. Fixing what it found turned up a genuine bug: a
+ref mutated during render in `AskBelagavi`. `useReducedMotion` moved to
+`useSyncExternalStore`, which is the correct API and removes a first-paint
+correction.
+
+**Cleanup:** dropped the Noto Sans Kannada webfont (three weights, every
+page, zero glyphs — returns with Kannada content); removed two orphaned media
+assets and one unused export; corrected stale comments and counts.
+
+**Also fixed the cause of my own litter:** `pdftohtml` derives its image
+output path from the *input* path, so setting `cwd` alone did not stop it
+dropping 109 JPEGs in the project root — the PDF has to be symlinked into the
+scratch directory. The 109 are gone and a `.gitignore` rule catches a stray
+run.
+
+Verified: `tsc` clean, `lint` exits 0, `check:corpus` PASS, 145 pages build,
+all 140 sitemap URLs 200, security headers present, pause control and skip
+link exercised with real key presses.
+
+**Still open:** shared-store rate limiting for `/api/chat` (needs a hosting
+decision), Kannada, CI, CSP, real alt-text copy, and the department brief.
+
 ### 2026-09-20 — masthead wordmark shadow removed
 
 The `textShadow` that keeps the nav legible over the hero was set on the
@@ -977,6 +1049,12 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 | 2026-09-20 | PDF photographs go on cards only, never heroes — `officialPhoto` + `cardImage()` | They are 225–735px and none reaches 1280. Separating the field from `media` makes the constraint structural rather than a convention someone can forget: anything full-bleed reads `media` and falls back to the plaque. |
 | 2026-09-20 | The plaque design stays | It still carries `krishnapur`, `sri-kshetra` and `western-ghats`, and every future gap. Coverage went 20 → 108, but "no photograph" remains a state the site must render well. |
 | 2026-09-20 | Watermarked image found in the department's own PDF (`athani`) | `www.Roaring-India.com` is baked into the photograph. The department did not shoot everything it publishes, so photography rights are now a question about the department's own sourcing, not just ours. Escalate before launch. |
+| 2026-09-20 | `photos/` ignored, `public/media` committed | The 1.1 GB source library cannot go in git; the 87 MB of built derivatives can, and must, because a clone cannot regenerate them without the sources. Not ideal — git-lfs is the follow-up — but it beats a repo that cannot build. |
+| 2026-09-20 | A production build fails without `NEXT_PUBLIC_SITE_URL` | The failure mode it replaces is silent: the site works, looks right, and points every canonical, OG image and sitemap entry at localhost. A broken build is strictly better than that. |
+| 2026-09-20 | The grid renders outside the filter's Suspense boundary | A production build prerenders the fallback inside a boundary, so a grid nested in one is absent from the static HTML entirely. The filter finds it by id instead of owning it as children. **Verify streaming behaviour against `next start`, never `next dev`.** |
+| 2026-09-20 | Explicit pause is separate from hover pause in the hero | Folding them together meant moving the pointer off the hero silently restarted playback the visitor had deliberately stopped. |
+| 2026-09-20 | Department photographs get `alt=""` | All 100 share one generated string, so beside a card that already names the place a screen reader heard the name twice and learned nothing. An empty alt is correct for a decorative image, not a shortcut. Real descriptions remain an open question for the department. |
+| 2026-09-20 | No CSP yet, deliberately | Destination pages emit inline JSON-LD and several components set inline styles, so a useful policy needs a nonce threaded through the layout. A CSP with `unsafe-inline` would be decoration. |
 | 2026-09-19 | Own `<picture>` + build-time `sharp` pipeline over `next/image` | The pipeline emits exactly the widths and formats wanted; re-optimising would redo finished work. |
 
 | 2026-09-19 | Script accents set in Cormorant italic rather than a script font | Four short decorative phrases do not justify a third typeface. Adding one would be a change to the design system, not a detail. |
