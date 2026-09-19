@@ -113,16 +113,6 @@ export const MEDIA: Record<string, MediaAsset> = {
     widths: [640, 1280, 1920, 2560],
     blurDataURL: "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAV5FPNzSQXbrd8PhNggAA/vQyqKRG3vPjMNQyWsm8fkSIZzERt4KG8rs9DqjbO3AfmZzpe61aWm4h+FLGLt5fukvYmqNpc7mxu+TVQs1TKmuY3xOk/mk0I0ScDVu0Wa76TM7+Zn15a/ZC9GAvwAA=",
   },
-  "kittur-detail": {
-    slug: "kittur-detail",
-    alt: "Stonework detail at Kittur Fort",
-    group: "experiences",
-    width: 6000,
-    height: 4000,
-    aspectRatio: 1.5,
-    widths: [640, 1280, 1920],
-    blurDataURL: "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOl65NQE0MMXSRcIgMskYZ53OjAAP7MUaAaZ9b4HpfeeA6JVhLn1JfpHpBkfqe6KGJrAGaBClDfHLiXztYe9vEPaEH/z694F4G9j9t5JxjdlrJAoBXfo7oH71rQj3Nqx/0ZyxJltWZgaWu6drbBbdYRZoMzCHFptejIM60M6UsAvAD7FKA9mSGrJ6qPwikt04hq5LMAAAAA",
-  },
   "kittur-fort": {
     slug: "kittur-fort",
     alt: "Aerial view of Kittur Fort's ramparts and the ruined durbar hall, framed by rain trees",
@@ -1252,16 +1242,6 @@ export const MEDIA: Record<string, MediaAsset> = {
     aspectRatio: 1.7778,
     widths: [640, 1280, 1920],
     blurDataURL: "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JYwDE2YxEbpG5OcyqBn84AP4JDg57IoVbl2oO9cRLU4ZWzMNdYOlOSUH5NjmwO+SiN8PJowNX2WQHtTp0K+K7hcdzf5B7b2Bvsq8YsOd3yn7HR3v3lYqqdhRtJOk7tffns8tPyWKhVeS9nSAIBSg8wPHgAA==",
-  },
-  "torgal-temple": {
-    slug: "torgal-temple",
-    alt: "The stepped stone shikhara of the temple complex at Torgal, surrounded by palms",
-    group: "hero",
-    width: 4000,
-    height: 2250,
-    aspectRatio: 1.7778,
-    widths: [640, 1280, 1920, 2560],
-    blurDataURL: "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JYwCdMoADYHYDQM7WcJY8oAD+th2QBuhnB0W9fQa33VLtAIudloemS1tZq1smJ8+6ANVsYE602CylhS+tiyukgpoj1xaXjH197G3tAGfNzLiK/F+IXCrcNXVDldl0PSGNEBDi6aAAAA==",
   },
   "tradition": {
     slug: "tradition",

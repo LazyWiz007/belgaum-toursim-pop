@@ -1,9 +1,4 @@
-import {
-  DESTINATIONS,
-  byTaluk,
-  allByCategory,
-  type Destination,
-} from "../content/destinations.ts";
+import { DESTINATIONS, byTaluk, type Destination } from "../content/destinations.ts";
 import { nearest, type NearbyPlace } from "./geo.ts";
 
 /**
@@ -106,11 +101,6 @@ export function sameTaluk(d: Destination, limit = 6): Destination[] {
     .slice(0, limit);
 }
 
-export function sameCategory(d: Destination, limit = 6): Destination[] {
-  return allByCategory(d.category)
-    .filter((o) => o.slug !== d.slug)
-    .slice(0, limit);
-}
 
 /**
  * Places within driving distance, nearest first.

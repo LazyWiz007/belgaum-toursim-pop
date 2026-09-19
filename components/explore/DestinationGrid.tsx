@@ -9,11 +9,25 @@ import { DestinationCard } from "./DestinationCard";
  * then only has to write `style.order`, and a no-JS visitor still gets the
  * full list in a sensible order.
  *
+ * This renders OUTSIDE the filter's Suspense boundary, and that is
+ * load-bearing. `ExploreFilters` needs `useSearchParams()`, which forces a
+ * boundary, and in a production build Next prerenders the *fallback* inside
+ * one — so when the grid was a child of the filter, the static HTML shipped
+ * an empty placeholder and all 111 cards existed only after hydration. Dev
+ * renders it eagerly and hides the problem.
+ *
  * `data-text` is the search haystack. It holds name, taluk and summary —
  * never `history`, which is 24 KB across 111 entries and is not displayed on
  * this page.
  */
-export function DestinationGrid({ destinations }: { destinations: Destination[] }) {
+export function DestinationGrid({
+  id,
+  destinations,
+}: {
+  /** So `ExploreFilters` can find this grid without owning it. */
+  id: string;
+  destinations: Destination[];
+}) {
   const byName = [...destinations].sort((a, b) => a.name.localeCompare(b.name, "en"));
   const nameRank = new Map(byName.map((d, i) => [d.slug, i]));
 
@@ -30,7 +44,7 @@ export function DestinationGrid({ destinations }: { destinations: Destination[] 
   const visitorRankOf = new Map(byVisitors.map((d, i) => [d.slug, i]));
 
   return (
-    <ul className="grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <ul id={id} className="grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {byName.map((d, i) => (
         <li
           key={d.slug}

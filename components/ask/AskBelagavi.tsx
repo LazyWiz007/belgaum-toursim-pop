@@ -137,7 +137,16 @@ export function AskBelagavi() {
     }
   }
 
-  askRef.current = ask;
+  /**
+   * `ask` is recreated each render and the open-event listener (above) fires
+   * long after mount, so it needs the current one. Assigning during render
+   * is a React violation — a render can be thrown away, and a ref written in
+   * a discarded render is a real inconsistency. An effect runs only on
+   * commits that actually happened.
+   */
+  useEffect(() => {
+    askRef.current = ask;
+  });
 
   const empty = messages.length === 0;
 
@@ -223,7 +232,7 @@ export function AskBelagavi() {
           {empty && (
             <div>
               <p className="text-[1rem] font-normal leading-relaxed text-charcoal/80">
-                Ask about anywhere in the district — when to go, what's there, how
+                Ask about anywhere in the district — when to go, what&rsquo;s there, how
                 to reach it.
               </p>
               <div className="mt-5 flex flex-col items-start gap-2.5">

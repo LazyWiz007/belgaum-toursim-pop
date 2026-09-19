@@ -1,5 +1,47 @@
 import type { NextConfig } from "next";
 
+/**
+ * A production build without `NEXT_PUBLIC_SITE_URL` is worse than a failed one.
+ *
+ * `app/layout.tsx`, `app/sitemap.ts` and `app/robots.ts` all fall back to
+ * `http://localhost:3000`. Deployed that way the site still *works*, so
+ * nothing looks broken — but every canonical URL, every Open Graph image and
+ * all 140 sitemap entries point at localhost, and the whole SEO pass is
+ * silently wasted. Fail loudly at build time instead.
+ *
+ * `npm run verify` passes a sentinel: it is a local production-shape smoke
+ * build, not a deployment, so it has nothing real to declare.
+ */
+if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) {
+  throw new Error(
+    "NEXT_PUBLIC_SITE_URL is not set.\n" +
+      "A production build needs it — without it every canonical URL, Open Graph\n" +
+      "image and sitemap entry would point at http://localhost:3000.\n" +
+      "Set it on the deployment, e.g. NEXT_PUBLIC_SITE_URL=https://example.org",
+  );
+}
+
+/**
+ * Security headers.
+ *
+ * No Content-Security-Policy yet, deliberately: destination pages emit inline
+ * JSON-LD and several components set inline `style`, so a useful CSP needs a
+ * nonce threaded through the layout. That is its own task, and a CSP with
+ * `unsafe-inline` would be theatre.
+ *
+ * `Permissions-Policy` keeps `geolocation=(self)` — Ask Belagavi's "Use my
+ * location" depends on it, and locking it down here would break that feature
+ * with no error message anywhere.
+ */
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "geolocation=(self), camera=(), microphone=()" },
+  // Ignored over plain http, so it is safe to send everywhere.
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+];
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
@@ -12,6 +54,10 @@ const nextConfig: NextConfig = {
    * server without touching it.
    */
   distDir: process.env.NEXT_DIST_DIR || ".next",
+
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
 };
 
 export default nextConfig;

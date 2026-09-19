@@ -32,7 +32,7 @@ export function DestinationCard({
   return (
     <Link
       href={`/explore/${d.slug}`}
-      className="group block focus-visible:outline-none"
+      className="group block"
       aria-label={`${d.name}${d.taluk ? `, ${d.taluk} taluk` : ""}`}
     >
       <div className="relative overflow-hidden transition-transform duration-[600ms] group-hover:-translate-y-2 group-focus-visible:-translate-y-2"
@@ -41,6 +41,14 @@ export function DestinationCard({
           <div className="mask-arch relative aspect-[3/4] overflow-hidden">
             <Frame
               slug={img}
+              /* Our own photography carries a written description. The
+                 department's thumbnails all share one generated string
+                 ("<name>, <taluk> taluk — photograph from…"), which a screen
+                 reader would read straight after the card's own label — the
+                 place name twice and nothing about the picture. Empty alt is
+                 the correct answer for an image that adds nothing the label
+                 has not already said. */
+              alt={d.media ? undefined : ""}
               sizes={sizes}
               className="transition-transform duration-[900ms] group-hover:scale-[1.06]"
             />

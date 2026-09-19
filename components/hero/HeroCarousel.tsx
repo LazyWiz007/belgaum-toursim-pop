@@ -11,8 +11,22 @@ import { ScrollCue } from "./ScrollCue";
 
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  /**
+   * Two kinds of pause, deliberately separate.
+   *
+   * `hoverPaused` is incidental — pointer over the hero, or the tab hidden.
+   * `userPaused` is a decision. Folding them together would mean moving the
+   * mouse off the hero silently restarted something the visitor had chosen
+   * to stop.
+   */
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const reduced = useReducedMotion();
+
+  /** Everything stops: slides and video. The visitor's intent, or the OS's. */
+  const halted = userPaused || reduced;
+  /** The slide timer additionally yields to hover and hidden tabs. */
+  const timerPaused = halted || hoverPaused;
   const touchStart = useRef<number | null>(null);
 
   const go = useCallback((next: number) => {
@@ -22,14 +36,14 @@ export function HeroCarousel() {
   // Autoplay. Off entirely under reduced motion — an unrequested 7-second
   // cycle is exactly the kind of movement that setting exists to stop.
   useEffect(() => {
-    if (paused || reduced) return;
+    if (timerPaused) return;
     const t = setTimeout(() => go(index + 1), SLIDE_DURATION);
     return () => clearTimeout(t);
-  }, [index, paused, reduced, go]);
+  }, [index, timerPaused, go]);
 
   // Don't animate against a tab nobody is looking at.
   useEffect(() => {
-    const onVisibility = () => setPaused(document.hidden);
+    const onVisibility = () => setHoverPaused(document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
@@ -51,8 +65,8 @@ export function HeroCarousel() {
       aria-label="Featured destinations"
       aria-roledescription="carousel"
       className="relative h-[100svh] w-full overflow-hidden bg-forest"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
       onTouchStart={(e) => (touchStart.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchStart.current === null) return;
@@ -74,6 +88,7 @@ export function HeroCarousel() {
           near={i === index || i === (index + 1) % HERO_SLIDES.length}
           priority={i === 0}
           animate={!reduced}
+          playing={!halted}
         />
       ))}
 
@@ -124,11 +139,38 @@ export function HeroCarousel() {
       <div className="absolute inset-x-0 bottom-0 z-10">
         <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6 px-4 pb-24 sm:px-8 sm:pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <HeroCaption slide={slide} />
+          {/* WCAG 2.2.2: the clips loop well past five seconds, so there
+              has to be a way to stop them. Hidden under reduced motion —
+              nothing is moving, so there is nothing to pause. */}
+          {!reduced && (
+            <button
+              type="button"
+              onClick={() => setUserPaused((p) => !p)}
+              aria-pressed={userPaused}
+              aria-label={userPaused ? "Play the hero slideshow" : "Pause the hero slideshow"}
+              className="order-first flex h-11 w-11 shrink-0 items-center justify-center rounded-full
+                         border border-ivory/35 text-ivory transition-colors duration-500
+                         hover:border-warm hover:text-warm lg:order-none"
+              style={{ transitionTimingFunction: "var(--ease-cine)" }}
+            >
+              {userPaused ? (
+                <svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true">
+                  <path d="M2 1.5v11l9-5.5z" />
+                </svg>
+              ) : (
+                <svg width="11" height="14" viewBox="0 0 11 14" fill="currentColor" aria-hidden="true">
+                  <rect x="0.5" y="1" width="3.5" height="12" rx="0.5" />
+                  <rect x="7" y="1" width="3.5" height="12" rx="0.5" />
+                </svg>
+              )}
+            </button>
+          )}
+
           <HeroProgress
             count={HERO_SLIDES.length}
             index={index}
             duration={SLIDE_DURATION}
-            paused={paused || reduced}
+            paused={timerPaused}
             onSelect={go}
             labels={HERO_SLIDES.map((s) => s.name)}
           />

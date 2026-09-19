@@ -71,7 +71,7 @@ export function ExperienceCard({
       className={`group relative flex shrink-0 snap-start flex-col text-left
                   transition-[opacity,transform] duration-[600ms]
                   hover:-translate-y-2 focus-visible:-translate-y-2
-                  focus-visible:outline-none ${WIDTH[width]}`}
+                  ${WIDTH[width]}`}
       style={{
         opacity: dimmed ? 0.5 : 1,
         transitionTimingFunction: "var(--ease-cine)",

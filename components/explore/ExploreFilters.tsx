@@ -1,14 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Category } from "@/content/destinations";
 
 /**
  * Filtering for /explore.
  *
- * The 111 cells are NOT owned by this component — they arrive as `children`,
- * server-rendered, and this walks them by ref setting `hidden` and `order`.
+ * The 111 cells are NOT owned by this component. They are server-rendered
+ * elsewhere on the page and found by id, and this walks them setting
+ * `hidden` and `order`.
+ *
+ * Found by id rather than taken as `children` for a specific reason:
+ * `useSearchParams()` forces a Suspense boundary, and a production build
+ * prerenders the *fallback* inside one. As children the whole grid sat
+ * inside that boundary, so the static HTML shipped an empty placeholder and
+ * the cards appeared only after hydration — the exact opposite of the
+ * no-JS/crawler guarantee below. Keeping them outside restores it.
  *
  * That is deliberate, and the reasons compound:
  *  - no destination data crosses into the client bundle, so `<Frame>` stays
@@ -24,7 +32,8 @@ import type { Category } from "@/content/destinations";
 type Props = {
   total: number;
   categories: { id: Category; label: string; numeral: string }[];
-  children: ReactNode;
+  /** id of the <ul> to filter. It lives outside this component — see below. */
+  gridId: string;
 };
 
 type Sort = "name" | "visitors";
@@ -35,7 +44,7 @@ const SORTS: { id: Sort; label: string }[] = [
   { id: "visitors", label: "Most visited" },
 ];
 
-export function ExploreFilters({ total, categories, children }: Props) {
+export function ExploreFilters({ total, categories, gridId }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -48,12 +57,13 @@ export function ExploreFilters({ total, categories, children }: Props) {
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [shown, setShown] = useState(total);
 
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  /** Walk the server-rendered cells and show, hide and reorder them. */
+  /**
+   * Walk the server-rendered cells, show/hide and reorder them, and report
+   * how many are left visible.
+   */
   const apply = useCallback(() => {
-    const root = gridRef.current;
-    if (!root) return;
+    const root = document.getElementById(gridId);
+    if (!root) return 0;
     const needle = query.trim().toLowerCase();
     let visible = 0;
 
@@ -69,10 +79,18 @@ export function ExploreFilters({ total, categories, children }: Props) {
       el.style.order = (sort === "visitors" ? el.dataset.vrank : el.dataset.arank) ?? "0";
       if (match) visible++;
     }
-    setShown(visible);
-  }, [category, photos, sort, query]);
+    return visible;
+  }, [category, photos, sort, query, gridId]);
 
-  useEffect(apply, [apply]);
+  useEffect(() => {
+    // This effect's job is to synchronise an external system — the DOM — and
+    // the count is read back out of that walk rather than derived. It cannot
+    // be computed during render: this component holds no destination data by
+    // design, which is what keeps the media manifest out of the client
+    // bundle. So the setState is the result of the sync, not a cascade.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setShown(apply());
+  }, [apply]);
 
   /** Mirror state into the URL so a filtered view can be shared and undone. */
   useEffect(() => {
@@ -159,9 +177,7 @@ export function ExploreFilters({ total, categories, children }: Props) {
         {shown === total ? `All ${total} places` : `Showing ${shown} of ${total} places`}
       </p>
 
-      <div ref={gridRef} className="mt-10">
-        {children}
-
+      <div className="mt-10">
         {shown === 0 && (
           <div className="py-16">
             <p className="font-serif text-[1.75rem] leading-tight text-forest">

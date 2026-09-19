@@ -11,6 +11,11 @@ type Props = {
   near: boolean;
   priority: boolean;
   animate: boolean;
+  /**
+   * False when the visitor has paused the hero, or has asked for reduced
+   * motion. A looping clip is movement whether or not the slides advance.
+   */
+  playing: boolean;
 };
 
 /**
@@ -20,7 +25,7 @@ type Props = {
  * still, a local clip and a hosted embed is a change in content/hero.ts and
  * nothing else.
  */
-export function HeroSlide({ slide, active, near, priority, animate }: Props) {
+export function HeroSlide({ slide, active, near, priority, animate, playing }: Props) {
   return (
     <div
       className="absolute inset-0 transition-opacity ease-linear"
@@ -48,7 +53,13 @@ export function HeroSlide({ slide, active, near, priority, animate }: Props) {
         )}
 
         {slide.media.kind === "video" && (
-          <HeroVideo slug={slide.media.slug} active={active} near={near} priority={priority} />
+          <HeroVideo
+            slug={slide.media.slug}
+            active={active}
+            near={near}
+            priority={priority}
+            playing={playing}
+          />
         )}
 
         {slide.media.kind === "youtube" && (
@@ -87,16 +98,22 @@ function HeroVideo({
   active,
   near,
   priority,
+  playing,
 }: {
   slug: string;
   active: boolean;
   near: boolean;
   priority: boolean;
+  playing: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [width, setWidth] = useState<1280 | 1920 | null>(null);
 
   useEffect(() => {
+    // Read once after hydration, deliberately without a listener — see the
+    // note above on why the rendition is chosen in JS. There is no
+    // server-side answer, so it cannot be initial state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setWidth(window.matchMedia("(min-width: 1024px)").matches ? 1920 : 1280);
   }, []);
 
@@ -107,6 +124,18 @@ function HeroVideo({
     if (!active) {
       el.pause();
       el.currentTime = 0;
+      return;
+    }
+
+    // Paused by the visitor, or reduced motion is on. Hold the frame where
+    // it is rather than rewinding — `currentTime = 0` here would make the
+    // pause button look like a stop button.
+    //
+    // This is the WCAG 2.2.2 path. The clip is `loop`ed and runs well past
+    // five seconds, so it needs a way to be stopped; the poster and the
+    // frozen frame are both perfectly good stills.
+    if (!playing) {
+      el.pause();
       return;
     }
 
@@ -123,7 +152,7 @@ function HeroVideo({
     tryPlay();
     el.addEventListener("canplay", tryPlay);
     return () => el.removeEventListener("canplay", tryPlay);
-  }, [active, width]);
+  }, [active, width, playing]);
 
   const poster = `/media/video/${slug}-poster.jpg`;
 

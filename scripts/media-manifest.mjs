@@ -49,11 +49,6 @@ export const HERO = [
     alt: "The Shivaji Maharaj memorial at Yellur Fort, seated between stone lions above the plains",
   },
   {
-    slug: "torgal-temple",
-    src: "photos/Torgal/DJI_0025.jpg",
-    alt: "The stepped stone shikhara of the temple complex at Torgal, surrounded by palms",
-  },
-  {
     slug: "kamal-basti",
     src: "photos/kamal basti/_DSC1356.jpg",
     alt: "The carved lotus ceiling and polished black pillars inside Kamal Basti, Belagavi Fort",
@@ -69,7 +64,6 @@ export const EXPERIENCES = [
   { slug: "farming", src: "photos/Farming/IMG_5386 copy.jpg", alt: "Farmland in the Belagavi countryside" },
 
   // Historic
-  { slug: "kittur-detail", src: "photos/Kittur/_DSC1788.jpg", alt: "Stonework detail at Kittur Fort" },
   { slug: "mudalkavi", src: "photos/Mudalkavi/DJI_0066.jpg", alt: "The great circular bastion of Mudalkavi fort, with the river beyond" },
   { slug: "halasi", src: "photos/Hals x Asoga/DJI_0006.jpg", alt: "The overgrown curtain walls and bastion of the fort at Halasi" },
   { slug: "museum", src: "photos/Museum/_DSC2048.jpg", alt: "Gallery interior at the district museum, Belagavi" },

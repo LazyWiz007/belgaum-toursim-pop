@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /**
  * Reveals an element once, when it first enters the viewport.
@@ -19,6 +19,11 @@ export function useInView<T extends HTMLElement>(rootMargin = "-12% 0px -12% 0px
     // No IntersectionObserver (or a very old browser): show everything rather
     // than leave the page permanently blank.
     if (typeof IntersectionObserver === "undefined") {
+      // A one-shot capability fallback, not derived state: without an
+      // observer nothing would ever reveal, so the page would stay blank.
+      // It cannot move to initial state — the check differs between server
+      // and client and would be a hydration mismatch.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setInView(true);
       return;
     }
@@ -40,17 +45,26 @@ export function useInView<T extends HTMLElement>(rootMargin = "-12% 0px -12% 0px
   return { ref, inView };
 }
 
-/** Tracks the visitor's motion preference, live. */
+const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+/**
+ * Tracks the visitor's motion preference, live.
+ *
+ * `useSyncExternalStore` rather than useState + useEffect: matchMedia *is*
+ * an external store, and this is what the hook is for. It reads the real
+ * value during hydration instead of rendering `false` and correcting on the
+ * next commit, so the hero never starts moving and then stops.
+ */
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  return reduced;
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(MOTION_QUERY);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(MOTION_QUERY).matches,
+    // The server cannot know. Assume motion is allowed; the client snapshot
+    // corrects it before paint.
+    () => false,
+  );
 }

@@ -2,9 +2,8 @@
  * Plan Your Trip — the practical entry points, and one featured itinerary.
  *
  * These are navigation labels rather than factual claims, so nothing here
- * needs sourcing. The pages they point at do not exist yet; the hrefs follow
- * the same `/plan/<slug>` convention the rest of the site uses for routes
- * still to be built.
+ * needs sourcing. The pages they point at are built — see `app/plan/` and
+ * `content/plan-pages.ts`, which holds their copy and their open questions.
  */
 
 export type PlanEntry = {
@@ -28,9 +27,10 @@ export const PLAN_ENTRIES: PlanEntry[] = [
 /**
  * The featured itinerary.
  *
- * TODO: the itinerary itself has not been written and `/plan/itineraries/weekend`
- * does not exist. The places named below are all in the department's 2024 list;
- * the day-by-day routing is not, and needs confirming before this ships.
+ * The page exists (`app/plan/itineraries/weekend/page.tsx`) but deliberately
+ * publishes no route: the places below are all in the department's 2024 list,
+ * the day-by-day ordering is not, and it cannot be written honestly without
+ * opening hours. TODO carried on that page's own To-be-confirmed block.
  */
 export const FEATURED_ITINERARY = {
   title: "Weekend in Belagavi",

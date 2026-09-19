@@ -39,19 +39,21 @@ export function Nav() {
   // Transparent over the hero, ivory once past it. Tracked against the hero's
   // own height rather than a fixed pixel value so it stays correct on any
   // viewport.
-  const [solid, setSolid] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   // Only the homepage has a hero to be transparent over. Everywhere else the
   // bar is solid from the first paint — otherwise it is ivory-on-ivory and
   // the whole header disappears.
   const overHero = usePathname() === "/";
 
+  // Derived, not stored: off the homepage the bar is always solid, so there
+  // is nothing to synchronise and no first-paint flash of a transparent bar.
+  const solid = !overHero || scrolled;
+
   useEffect(() => {
-    if (!overHero) {
-      setSolid(true);
-      return;
-    }
-    const onScroll = () => setSolid(window.scrollY > window.innerHeight - 96);
+    if (!overHero) return;
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight - 96);
+    // Once immediately, for a reload that lands mid-page.
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

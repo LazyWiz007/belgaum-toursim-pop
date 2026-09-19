@@ -80,11 +80,18 @@ export default function ExplorePage() {
           <div className="mt-14">
             {/* useSearchParams() needs a Suspense boundary for this page to
                 stay statically rendered. */}
+            {/* Only the controls are suspended. The grid renders outside the
+                boundary so all of it is in the static HTML — a production
+                build prerenders a Suspense fallback, so anything inside one
+                is invisible to a crawler and to a visitor without JS. */}
             <Suspense fallback={<div className="h-48" />}>
-              <ExploreFilters total={all.length} categories={CATEGORIES}>
-                <DestinationGrid destinations={all} />
-              </ExploreFilters>
+              <ExploreFilters
+                total={all.length}
+                categories={CATEGORIES}
+                gridId="destination-grid"
+              />
             </Suspense>
+            <DestinationGrid id="destination-grid" destinations={all} />
           </div>
 
           <p className="mt-20 max-w-2xl border-l-2 border-sandstone/40 pl-5 text-[0.875rem] leading-relaxed text-charcoal/55">

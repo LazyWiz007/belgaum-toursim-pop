@@ -444,7 +444,7 @@ export type PicturedDestination = Destination & { media: string };
  * Only entries with photography — for carousels, which cannot render a place
  * they have no picture of.
  *
- * Named `pictured…` deliberately. This drops 92 of 111 destinations, and a
+ * Named `pictured…` deliberately. This drops 91 of 111 destinations, and a
  * function called plain `byCategory` sitting next to `allByCategory` is a
  * footgun: the filtered one looks like the default and silently hides most of
  * the district.
@@ -469,7 +469,7 @@ export function byTaluk(taluk: string): Destination[] {
   return DESTINATIONS.filter((d) => d.taluk === taluk);
 }
 
-/** The 19 destinations we hold photography of. */
+/** The destinations we hold our own high-resolution photography of. */
 export function withPhotography(): PicturedDestination[] {
   return DESTINATIONS.filter((d): d is PicturedDestination => d.media !== null);
 }

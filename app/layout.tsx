@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope, Noto_Sans_Kannada } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/site/Nav";
 import { AskBelagavi } from "@/components/ask/AskBelagavi";
@@ -22,17 +22,12 @@ const manrope = Manrope({
   display: "swap",
 });
 
-/**
- * Activated now that the hero shows the district's name in Kannada script.
- * Latin faces have no Kannada glyphs, so without this the word falls back to
- * whatever the OS happens to have — which is inconsistent and usually ugly.
+/*
+ * The Noto Sans Kannada face was loaded here at three weights, on every
+ * page, for zero rendered glyphs — the hero stopped showing Kannada script
+ * and the language toggle was removed. It comes back with Kannada content;
+ * until then it was pure cost. The `--font-kannada` token went with it.
  */
-const kannada = Noto_Sans_Kannada({
-  subsets: ["kannada"],
-  weight: ["400", "500", "600"],
-  variable: "--font-noto-kannada",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,7 +43,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable} ${kannada.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
       {/* `suppressHydrationWarning` is for browser extensions, not for us.
           Grammarly and friends write attributes onto <body> (
           `data-gr-ext-installed`, `data-new-gr-c-s-check-loaded`) before React
@@ -62,8 +57,25 @@ export default function RootLayout({
           page (or linked with plain <a>) it would be destroyed on every
           click, which on this site would be the worst possible trade. */}
       <body suppressHydrationWarning>
+        {/* First thing in the tab order. Without it a keyboard visitor tabs
+            the whole masthead and six nav links on every single page before
+            reaching content.
+
+            `tabIndex={-1}` on the target is load-bearing: several browsers
+            move the visual viewport on a fragment jump but leave focus in
+            the link, so the next Tab goes back into the nav. The wrapper
+            exists so this is one change rather than an id on all 17 pages. */}
+        <a
+          href="#main"
+          className="sr-only rounded-b-sm bg-forest px-5 py-3 text-ivory
+                     focus:not-sr-only focus:absolute focus:left-4 focus:top-0 focus:z-[100]"
+        >
+          Skip to content
+        </a>
         <Nav />
-        {children}
+        <div id="main" tabIndex={-1} className="focus:outline-none">
+          {children}
+        </div>
         <Footer />
         <AskBelagavi />
       </body>

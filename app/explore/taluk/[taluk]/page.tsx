@@ -96,11 +96,18 @@ export default async function TalukPage({
           </header>
 
           <div className="mt-14">
+            {/* Only the controls are suspended. The grid renders outside the
+                boundary so all of it is in the static HTML — a production
+                build prerenders a Suspense fallback, so anything inside one
+                is invisible to a crawler and to a visitor without JS. */}
             <Suspense fallback={<div className="h-48" />}>
-              <ExploreFilters total={places.length} categories={CATEGORIES}>
-                <DestinationGrid destinations={places} />
-              </ExploreFilters>
+              <ExploreFilters
+                total={places.length}
+                categories={CATEGORIES}
+                gridId="destination-grid"
+              />
             </Suspense>
+            <DestinationGrid id="destination-grid" destinations={places} />
           </div>
 
           <nav aria-label="Other taluks" className="mt-24 border-t border-sandstone/30 pt-10">

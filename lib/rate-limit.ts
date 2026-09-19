@@ -41,22 +41,28 @@ export type RateLimitResult = {
   retryAfter: number;
 };
 
-export function check(key: string): RateLimitResult {
+/**
+ * @param limit Requests allowed per window. Defaults to the chat endpoint's
+ *   ceiling. `/api/mcp` passes a higher one — it costs bandwidth rather than
+ *   model tokens, and a legitimate MCP client makes many small calls in a
+ *   session. Callers should namespace their keys so the buckets stay apart.
+ */
+export function check(key: string, limit: number = LIMIT): RateLimitResult {
   const now = Date.now();
   if (Math.random() < 0.02) sweep(now);
 
   const entry = hits.get(key);
   if (!entry || entry.resetAt <= now) {
     hits.set(key, { count: 1, resetAt: now + WINDOW_MS });
-    return { ok: true, remaining: LIMIT - 1, retryAfter: 0 };
+    return { ok: true, remaining: limit - 1, retryAfter: 0 };
   }
 
   entry.count += 1;
   const retryAfter = Math.ceil((entry.resetAt - now) / 1000);
-  if (entry.count > LIMIT) {
+  if (entry.count > limit) {
     return { ok: false, remaining: 0, retryAfter };
   }
-  return { ok: true, remaining: LIMIT - entry.count, retryAfter };
+  return { ok: true, remaining: limit - entry.count, retryAfter };
 }
 
 /**

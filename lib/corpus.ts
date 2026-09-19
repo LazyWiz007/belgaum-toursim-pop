@@ -4,7 +4,7 @@ import { DESTINATIONS, CATEGORIES, type Destination } from "../content/destinati
  * Serialises the district content into the block that will become Ask
  * Belagavi's system prompt in phase 2.
  *
- * Why this exists before the chatbot does: the whole corpus is small enough
+ * Why it is shaped this way: the whole corpus is small enough
  * to sit in the model's context window, so it goes in the system prompt under
  * `cache_control` rather than through a retrieval pipeline. That only pays off
  * if the string is byte-identical between requests — prompt caching is a

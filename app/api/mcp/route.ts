@@ -1,3 +1,4 @@
+import { check, clientKey } from "@/lib/rate-limit";
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
 import {
@@ -6,7 +7,7 @@ import {
   taluks,
   type Destination,
 } from "@/content/destinations";
-import { nearest, mapsDirections } from "@/lib/geo";
+import { nearest } from "@/lib/geo";
 
 /**
  * Belagavi District tourism — public MCP server.
@@ -462,5 +463,39 @@ const handler = createMcpHandler(
   },
 );
 
-export { handler as GET, handler as POST, handler as DELETE };
+/**
+ * Rate limit.
+ *
+ * This endpoint makes no model calls, so it cannot run up an Anthropic bill
+ * the way `/api/chat` can — but it is public, `force-dynamic`, has a 60s
+ * ceiling and walks all 111 destinations per request. Unlimited, it is a
+ * free CPU and bandwidth faucet.
+ *
+ * The allowance is deliberately far looser than the chat endpoint's: a real
+ * MCP client opens a session and makes many small tool calls in quick
+ * succession, and throttling that would break the legitimate case to stop a
+ * cheap one. Keys are namespaced so the two endpoints never share a bucket.
+ *
+ * Same caveat as `lib/rate-limit.ts`: in-memory, so on serverless the real
+ * ceiling is this × instances. It moves to a shared store at the same time
+ * the chat limiter does.
+ */
+const MCP_LIMIT = 120;
+
+async function limited(req: Request): Promise<Response> {
+  const result = check(`mcp:${clientKey(req)}`, MCP_LIMIT);
+  if (!result.ok) {
+    return Response.json(
+      {
+        jsonrpc: "2.0",
+        error: { code: -32029, message: "Rate limited. Slow down and retry." },
+        id: null,
+      },
+      { status: 429, headers: { "retry-after": String(result.retryAfter) } },
+    );
+  }
+  return handler(req);
+}
+
+export { limited as GET, limited as POST, limited as DELETE };
 

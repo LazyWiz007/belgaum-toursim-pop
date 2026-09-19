@@ -14,7 +14,6 @@
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-kannada: var(--font-noto-kannada), "Noto Sans Kannada", sans-serif;
 
   /* One easing for the whole site. Long, decelerating, cinematic. */
   --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
@@ -149,9 +148,6 @@
   }
 
   /* Kannada script has no glyphs in Cormorant or Manrope. */
-  .font-kannada {
-    font-family: var(--font-kannada);
-  }
 
   /* Temple-arch silhouette, taken from the district pattern artboards.
      Used as an image mask so a photograph reads as a considered object
