@@ -5,6 +5,8 @@ import { Nav } from "@/components/site/Nav";
 import { AskBelagavi } from "@/components/ask/AskBelagavi";
 import { Footer } from "@/components/site/Footer";
 
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL } from "@/lib/site-url";
 
 const cormorant = Cormorant_Garamond({
@@ -78,6 +80,20 @@ export default function RootLayout({
         </div>
         <Footer />
         <AskBelagavi />
+
+        {/* Vercel Analytics and Speed Insights.
+ 
+            Both are cookieless and collect no personal data — no visitor
+            identifiers, nothing that needs a consent banner, which matters
+            on a government site and is why they are acceptable here at all.
+            Speed Insights reports real Core Web Vitals from actual visitors,
+            which is the only way to know whether a 45 MB video hero and an
+            88 KB /explore page behave acceptably on an Indian mobile
+            connection — a lab score on this machine cannot tell us that.
+
+            Both no-op outside Vercel, so they cost nothing in development. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
