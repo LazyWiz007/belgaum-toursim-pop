@@ -42,7 +42,12 @@ export function HeroIntro() {
       <h1
         className="mt-2 font-serif font-medium leading-[0.92] tracking-[-0.015em] text-ivory sm:mt-3"
         style={{
-          fontSize: "clamp(3.75rem, 9.5vw, 8.5rem)",
+          // The floor is what governs on a phone: at 402px, 9.5vw is only 38px,
+          // so the old 3.75rem floor rendered "Belagavi" at 60px — 186px wide
+          // on a 402px screen, less than half of it, which is not a hero.
+          // 4.75rem fills about 60% of the width. Tablet and desktop are
+          // unchanged, since the vw term still wins there.
+          fontSize: "clamp(4.75rem, 9.5vw, 8.5rem)",
           textShadow: "0 4px 40px rgba(10,24,17,0.7), 0 2px 6px rgba(10,24,17,0.5)",
         }}
       >

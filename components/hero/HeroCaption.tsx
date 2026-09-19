@@ -52,7 +52,9 @@ export function HeroCaption({ slide }: { slide: HeroSlide }) {
 
       <Link
         href={slide.href}
-        className="group mt-4 inline-flex items-center gap-2.5 animate-[rise_900ms_var(--ease-cine)_both]"
+        /* min-h-11: the link's text is 19px tall, under the 24px WCAG
+           2.5.8 minimum and awkward to hit over a video. */
+        className="group mt-4 inline-flex min-h-11 items-center gap-2.5 animate-[rise_900ms_var(--ease-cine)_both]"
         style={{ animationDelay: "300ms", textShadow: "0 1px 14px rgba(10,24,17,0.9)" }}
       >
         <span className="label text-ivory transition-colors duration-500 group-hover:text-warm">

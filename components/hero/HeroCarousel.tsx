@@ -139,41 +139,52 @@ export function HeroCarousel() {
       <div className="absolute inset-x-0 bottom-0 z-10">
         <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6 px-4 pb-24 sm:px-8 sm:pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <HeroCaption slide={slide} />
-          {/* WCAG 2.2.2: the clips loop well past five seconds, so there
-              has to be a way to stop them. Hidden under reduced motion —
-              nothing is moving, so there is nothing to pause. */}
-          {!reduced && (
-            <button
-              type="button"
-              onClick={() => setUserPaused((p) => !p)}
-              aria-pressed={userPaused}
-              aria-label={userPaused ? "Play the hero slideshow" : "Pause the hero slideshow"}
-              className="order-first flex h-11 w-11 shrink-0 items-center justify-center rounded-full
-                         border border-ivory/35 text-ivory transition-colors duration-500
-                         hover:border-warm hover:text-warm lg:order-none"
-              style={{ transitionTimingFunction: "var(--ease-cine)" }}
-            >
-              {userPaused ? (
-                <svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true">
-                  <path d="M2 1.5v11l9-5.5z" />
-                </svg>
-              ) : (
-                <svg width="11" height="14" viewBox="0 0 11 14" fill="currentColor" aria-hidden="true">
-                  <rect x="0.5" y="1" width="3.5" height="12" rx="0.5" />
-                  <rect x="7" y="1" width="3.5" height="12" rx="0.5" />
-                </svg>
-              )}
-            </button>
-          )}
 
-          <HeroProgress
-            count={HERO_SLIDES.length}
-            index={index}
-            duration={SLIDE_DURATION}
-            paused={timerPaused}
-            onSelect={go}
-            labels={HERO_SLIDES.map((s) => s.name)}
-          />
+          {/* Transport controls: pause sits WITH the progress indicator, not
+              on its own line.
+ 
+              It was `order-first` on mobile, which stacked it above the
+              caption — where it landed alone in the gap between the hero's
+              call to action and the caption and read as stray debris.
+              Grouping it with progress is also where a viewer expects a
+              pause control to be. */}
+          <div className="flex items-center gap-4">
+            {/* WCAG 2.2.2: the clips loop well past five seconds, so there
+                has to be a way to stop them. Hidden under reduced motion —
+                nothing is moving, so there is nothing to pause. */}
+            {!reduced && (
+              <button
+                type="button"
+                onClick={() => setUserPaused((p) => !p)}
+                aria-pressed={userPaused}
+                aria-label={userPaused ? "Play the hero slideshow" : "Pause the hero slideshow"}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full
+                           border border-ivory/35 text-ivory transition-colors duration-500
+                           hover:border-warm hover:text-warm"
+                style={{ transitionTimingFunction: "var(--ease-cine)" }}
+              >
+                {userPaused ? (
+                  <svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true">
+                    <path d="M2 1.5v11l9-5.5z" />
+                  </svg>
+                ) : (
+                  <svg width="11" height="14" viewBox="0 0 11 14" fill="currentColor" aria-hidden="true">
+                    <rect x="0.5" y="1" width="3.5" height="12" rx="0.5" />
+                    <rect x="7" y="1" width="3.5" height="12" rx="0.5" />
+                  </svg>
+                )}
+              </button>
+            )}
+
+            <HeroProgress
+              count={HERO_SLIDES.length}
+              index={index}
+              duration={SLIDE_DURATION}
+              paused={timerPaused}
+              onSelect={go}
+              labels={HERO_SLIDES.map((s) => s.name)}
+            />
+          </div>
         </div>
       </div>
 

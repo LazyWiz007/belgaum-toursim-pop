@@ -167,8 +167,13 @@ export function Nav() {
               onClick={() => setOpen(true)}
               aria-label="Open menu"
               aria-expanded={open}
+              /* Negative margin + padding: the hit area grows to 44x44
+                 without moving anything. The icon itself is 22x14, which is
+                 below the 24x24 WCAG 2.5.8 minimum and far below what a
+                 thumb expects of the only navigation control on a phone. */
               className={[
-                "xl:hidden transition-colors duration-500",
+                "-m-3 flex h-11 w-11 items-center justify-center p-3 xl:hidden",
+                "transition-colors duration-500",
                 solid ? "text-forest" : "text-ivory",
               ].join(" ")}
             >
@@ -196,7 +201,12 @@ export function Nav() {
             <span className="font-serif text-2xl font-medium text-forest">
               Belagavi<span className="text-turmeric">.</span>
             </span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="text-forest">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="-m-3 flex h-11 w-11 items-center justify-center p-3 text-forest"
+            >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M2 2l16 16M18 2L2 18" stroke="currentColor" strokeWidth="1.3" />
               </svg>

@@ -32,7 +32,10 @@ export function HeroProgress({ count, index, duration, paused, onSelect, labels 
               onClick={() => onSelect(i)}
               aria-label={`Go to slide ${i + 1}: ${labels[i]}`}
               aria-current={active}
-              className="group relative h-6 w-10 sm:w-14"
+              /* h-11 on phones: the visual rule stays a hairline, centred,
+                 but the hit area is a thumb's worth. h-6 met the 24px
+                 minimum and no more, over a moving video. */
+              className="group relative h-11 w-10 sm:h-6 sm:w-14"
             >
               {/* Generous invisible hit area, hairline visual. Two pixels,
                   not one: a 1px ivory rule at 25% vanished completely against
