@@ -5,7 +5,7 @@ import { Nav } from "@/components/site/Nav";
 import { AskBelagavi } from "@/components/ask/AskBelagavi";
 import { Footer } from "@/components/site/Footer";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { SITE_URL } from "@/lib/site-url";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],

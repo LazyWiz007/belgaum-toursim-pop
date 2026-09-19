@@ -12,12 +12,18 @@ import type { NextConfig } from "next";
  * `npm run verify` passes a sentinel: it is a local production-shape smoke
  * build, not a deployment, so it has nothing real to declare.
  */
-if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) {
+if (
+  process.env.NODE_ENV === "production" &&
+  !process.env.NEXT_PUBLIC_SITE_URL &&
+  !process.env.VERCEL_PROJECT_PRODUCTION_URL
+) {
   throw new Error(
-    "NEXT_PUBLIC_SITE_URL is not set.\n" +
-      "A production build needs it — without it every canonical URL, Open Graph\n" +
-      "image and sitemap entry would point at http://localhost:3000.\n" +
-      "Set it on the deployment, e.g. NEXT_PUBLIC_SITE_URL=https://example.org",
+    "No site URL available for a production build.\n" +
+      "Without one, every canonical URL, Open Graph image and sitemap entry\n" +
+      "would point at http://localhost:3000 — silently, while the site still\n" +
+      "looks fine.\n\n" +
+      "On Vercel this is provided automatically as VERCEL_PROJECT_PRODUCTION_URL.\n" +
+      "Elsewhere, set NEXT_PUBLIC_SITE_URL=https://your-domain",
   );
 }
 

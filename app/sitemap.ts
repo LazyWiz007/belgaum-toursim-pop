@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { DESTINATIONS, taluks, talukSlug } from "@/content/destinations";
 import { PLAN_ORDER } from "@/content/plan-pages";
 import { EVENTS } from "@/content/events";
@@ -12,7 +13,7 @@ import { EVENTS } from "@/content/events";
  * it should be a hand-bumped constant, not the clock.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const base = SITE_URL;
   const url = (path: string) => `${base}${path}`;
 
   return [
