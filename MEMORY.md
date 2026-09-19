@@ -190,6 +190,63 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-20 — Google APIs live; coordinates 42 → 89; three real bugs
+
+All three Google APIs are now enabled. Getting value out of them took four
+fixes, three of them bugs that had been sitting in the code unexercised.
+
+**Grounding Lite was never going to work.** Three faults, each hiding the next:
+1. The API key header was sent twice — `X-Goog-Api-Key` and `x-goog-api-key`,
+   on the reasoning that one spelling would be ignored. HTTP header names are
+   case-insensitive, so those are the same header, and fetch joins duplicates
+   into `key, key`. Google rejected every call with 400 "API key not valid".
+   Proved it: two headers 400, one header 200.
+2. The location-bias field was `radius`; the tool's schema says
+   `radiusMeters`. Latent — it only fired when a visitor shared a location,
+   and none ever had.
+3. No bias was sent without a location, and unbiased Google answers from
+   anywhere: restaurants "near Kittur Fort" came back in Whitefield,
+   Bengaluru. Now always biased to the district (centre, no radius — the
+   schema caps a bias circle at 50 km, which cannot cover a 110 km district).
+
+Attribution was also never displayed, which Google's terms require: the
+collector only accepted strings and Grounding Lite returns an object per
+place. A provenance line is now always emitted when Google answered.
+
+**Geocoding: 42 → 89 usable coordinates.** The naive swap from OSM made it
+*worse* (42 → 29) and took two fixes:
+- **The queries were backwards for Google.** Nominatim wants maximum context;
+  Google wants less. Naming the taluk makes it latch onto the taluk town —
+  "Alakanur, Raibag taluk, Belagavi district" resolves to **Raibag**, while
+  "Alakanur, Belagavi, Karnataka" finds the village. Measured 7 for 7 across
+  villages. Query order is now provider-aware.
+- **`APPROXIMATE` was read as failure.** For an Indian village it is the
+  normal precision — a village is an area, never ROOFTOP. That single
+  assumption marked 77 of 101 unusable. Confidence now turns on the question
+  that matters: does this point coincide with the taluk town's own geocode?
+
+Added a safety rule: a geocode that grossly over-shoots the department's own
+stated distance ("about 10 km from Chikkodi", measured 63.7 km) is downgraded
+— that is the failure that sends someone to a same-named village elsewhere.
+Caught `parate`, `sonnatti`, `yamanakamaradi`.
+
+Final: 22 high, 67 medium, 12 taluk-only. **Directions buttons 42 → 89
+pages**, Nearby likewise. Verified none of the 12 taluk-only pages offers
+Directions or publishes `geo`. Distance flags fell from dozens to 8, mostly
+artefacts of a place sharing a name with its reference point.
+
+**Risk accepted by the user (2026-09-20):** the Maps API key was pasted into
+a chat transcript in plain text and the user declined to rotate it. It is
+restricted to 55 APIs rather than the three this project uses. Most of those
+55 (BigQuery, Cloud SQL, Storage) do not accept API-key auth, so the real
+exposure is the Maps SKUs — but Grounding Lite bills at $32/1,000 after 5,000
+free. **No Cloud-side daily quota is set.** This is the department's billing
+account. Rotating the key and restricting it to Geocoding + Routes + Maps
+Tools remains outstanding.
+
+Note: Maps Platform terms allow storing geocoded coordinates for **30 days**,
+so `npm run geocode` needs re-running monthly.
+
 ### 2026-09-20 — pre-launch hardening, and a regression it exposed
 
 **The project is now under version control.** It was not, at 145 pages and
@@ -1055,6 +1112,10 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 | 2026-09-20 | Explicit pause is separate from hover pause in the hero | Folding them together meant moving the pointer off the hero silently restarted playback the visitor had deliberately stopped. |
 | 2026-09-20 | Department photographs get `alt=""` | All 100 share one generated string, so beside a card that already names the place a screen reader heard the name twice and learned nothing. An empty alt is correct for a decorative image, not a shortcut. Real descriptions remain an open question for the department. |
 | 2026-09-20 | No CSP yet, deliberately | Destination pages emit inline JSON-LD and several components set inline styles, so a useful policy needs a nonce threaded through the layout. A CSP with `unsafe-inline` would be decoration. |
+| 2026-09-20 | Geocoding query order is provider-aware | Nominatim needs maximum context; Google needs less. With the taluk in the query Google returns the taluk town, without it the village — 7 for 7 across tested villages. Using the Nominatim ordering with Google produced fewer usable points than OSM had. |
+| 2026-09-20 | `APPROXIMATE` is not a geocoding failure | For an Indian village it is the correct precision — a village is an area, never ROOFTOP. Treating it as failure marked 77 of 101 unusable. Confidence now turns on whether the point coincides with the taluk town. |
+| 2026-09-20 | A geocode contradicting the department's stated distance is downgraded | An over-shoot means a same-named place elsewhere in the district, which is the one failure that misdirects a real visitor. Over-shoots only: under-shoots are usually a place named after its own reference point. |
+| 2026-09-20 | Leaked Maps key: user declined to rotate | Recorded rather than argued. It is the department's billing account, the key is restricted to 55 APIs instead of 3, and no Cloud-side daily quota exists. Rotation and restriction remain outstanding. |
 | 2026-09-19 | Own `<picture>` + build-time `sharp` pipeline over `next/image` | The pipeline emits exactly the widths and formats wanted; re-optimising would redo finished work. |
 
 | 2026-09-19 | Script accents set in Cormorant italic rather than a script font | Four short decorative phrases do not justify a third typeface. Adding one would be a change to the design system, not a detail. |
