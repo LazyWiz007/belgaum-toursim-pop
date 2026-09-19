@@ -190,6 +190,38 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-20 — pushed to GitHub
+
+Remote: `git@github.com:LazyWiz007/belgaum-toursim-pop.git` (**private**).
+`main` now carries everything; the `pre-launch-hardening` branch was
+fast-forwarded into it before pushing.
+
+**101 MB pushed, ~11.3 GB left behind**, all of it correctly ignored:
+
+| | |
+|---|---|
+| `bmgtrsm ALL videos/` | 9.3 GB (earlier notes said 1.9 GB — that was wrong) |
+| `photos/` | 1.1 GB |
+| `node_modules/` | 496 MB |
+| `.next-verify/` | 303 MB |
+| `.next/` | 92 MB |
+
+Of the 101 MB, half is `public/media/video` — the five hero clips at two
+widths. Those are already the **compressed** output (CRF 30/31, `preset
+slow`, 20 s each, 1.2–3.4 Mbps); the 9.3 GB of 4K source never goes near
+git. Largest tracked file is 9 MB, well inside GitHub's 100 MB per-file
+hard block and its 50 MB warning.
+
+Considered and declined: re-encoding at CRF ~34 (~20 MB saving, but a real
+quality cut to the site's centrepiece), and keeping video out of git
+entirely (~50 MB repo, but a clone could not then render the hero without
+the 9.3 GB of sources). Decided before the first push deliberately — git
+history is append-only, so re-encoding later would leave the repo carrying
+both versions forever.
+
+Checked before pushing: no `.env` file other than `.env.example` has ever
+been committed, and no key-shaped string appears anywhere in the history.
+
 ### 2026-09-20 — the department's publications, and three answers they carried
 
 Added a **"Read the district"** section to the homepage (after Events)
