@@ -190,6 +190,40 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-20 — the department's publications, and three answers they carried
+
+Added a **"Read the district"** section to the homepage (after Events)
+carrying the department's two publications: the **2025 Coffee Table Book**
+and the **Complete Guide to Belagavi Tourism**. Both open on the
+department's own Google Drive — linked, not mirrored, so a corrected
+edition replaces itself without anyone touching this repo. Verified both
+are publicly viewable. Also linked from the footer.
+
+**Third source adopted: `belagavitourism.com`**, the District Administration
+and Tourism Department's own site. Recorded in `content/publications.ts`.
+Facts re-expressed rather than copied, same rule as karnatakatourism.org.
+
+**Scraping it closed three open questions:**
+
+1. **The department has published eleven route circuits** — single days
+   through Gokak, Khanapur, Kittur, Saundatti and Ramdurg, two- and
+   three-day runs, themed circuits. They are in the Complete Guide.
+   `/plan/itineraries` had been *asking the department whether it had any*.
+   That page now points at them rather than asking, which it had to: the
+   question was answered and the page was stating otherwise.
+2. **A Belagavi DISTRICT tourism office contact** — Deputy Director,
+   Suvarna Soudha, Halaga, with phone and email. `/about` was explicitly
+   asking for this; the only contact we had was the statewide head office
+   in Bengaluru. Now on `/about` and in the footer, question closed. The
+   footer's own comment claimed we had no contact details — corrected.
+3. **A "government-verified accommodations" list** by segment, which is
+   most of what `/plan/where-to-stay` is still asking for. **Not yet
+   used** — it is a bigger content addition and wants its own pass.
+
+Verified: `tsc` clean, `lint` 0, 145 pages build, both Drive links HTTP 200
+and public, external links carry `rel="noopener noreferrer"` and announce
+themselves to screen readers.
+
 ### 2026-09-20 — Google APIs live; coordinates 42 → 89; three real bugs
 
 All three Google APIs are now enabled. Getting value out of them took four
@@ -1116,6 +1150,8 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 | 2026-09-20 | `APPROXIMATE` is not a geocoding failure | For an Indian village it is the correct precision — a village is an area, never ROOFTOP. Treating it as failure marked 77 of 101 unusable. Confidence now turns on whether the point coincides with the taluk town. |
 | 2026-09-20 | A geocode contradicting the department's stated distance is downgraded | An over-shoot means a same-named place elsewhere in the district, which is the one failure that misdirects a real visitor. Over-shoots only: under-shoots are usually a place named after its own reference point. |
 | 2026-09-20 | Leaked Maps key: user declined to rotate | Recorded rather than argued. It is the department's billing account, the key is restricted to 55 APIs instead of 3, and no Cloud-side daily quota exists. Rotation and restriction remain outstanding. |
+| 2026-09-20 | The department's PDFs are linked, not mirrored | They live on the department's Drive, so a corrected edition replaces itself and the department keeps control. The trade-off is a dependency on those links staying public — if they become load-bearing, mirror into `public/` with the department's agreement. |
+| 2026-09-20 | `/plan/itineraries` points at the department's eleven circuits | The page was asking whether the department had published itineraries. It had. Leaving the question up once the answer was in hand would have been the site stating something untrue about its own source. |
 | 2026-09-19 | Own `<picture>` + build-time `sharp` pipeline over `next/image` | The pipeline emits exactly the widths and formats wanted; re-optimising would redo finished work. |
 
 | 2026-09-19 | Script accents set in Cormorant italic rather than a script font | Four short decorative phrases do not justify a third typeface. Adding one would be a change to the design system, not a detail. |
