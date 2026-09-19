@@ -83,17 +83,45 @@ function queriesFor(d) {
   // Multi-part names ("Doddmallur Gudda / Ashokavana") — take the first part.
   const head = bare.split(/[/|]/)[0].trim();
 
-  const out = [
-    `${d.name}, ${d.taluk} taluk, Belagavi district, Karnataka`,
-    `${d.name}, Belagavi, Karnataka`,
-  ];
-  if (bare && bare.toLowerCase() !== d.name.toLowerCase()) {
-    out.push(`${bare}, ${d.taluk}, Belagavi, Karnataka`);
-    out.push(`${bare}, Karnataka`);
-  }
-  if (head && head !== bare) out.push(`${head}, ${d.taluk}, Belagavi, Karnataka`);
-  // Last resort: the taluk town itself, so the entry at least has a
-  // usable neighbourhood. Marked low confidence.
+  /**
+   * The two providers want OPPOSITE things, which is not obvious and cost a
+   * bad run to discover.
+   *
+   * Nominatim needs all the context it can get — the full string resolves
+   * about 1 in 8 and progressive simplification carries the rest.
+   *
+   * Google needs LESS. Naming the taluk makes it latch onto the taluk town
+   * and return that instead of the village: "Alakanur, Raibag taluk,
+   * Belagavi district, Karnataka" resolves to **Raibag**, while plain
+   * "Alakanur, Belagavi, Karnataka" correctly finds Alakhanur. Measured
+   * across seven villages, it was 7 for 7 — every one of them resolved to
+   * its taluk town with the taluk in the query and to the right village
+   * without it. `bounds` already keeps the search inside the district, so
+   * the taluk adds nothing but a wrong attractor.
+   *
+   * Getting this backwards cost 13 destinations: a Google run using the
+   * Nominatim ordering produced FEWER usable points than OSM had.
+   */
+  const out = GOOGLE_KEY
+    ? [
+        `${d.name}, Belagavi, Karnataka`,
+        ...(bare && bare.toLowerCase() !== d.name.toLowerCase()
+          ? [`${bare}, Belagavi, Karnataka`]
+          : []),
+        ...(head && head !== bare ? [`${head}, Belagavi, Karnataka`] : []),
+        `${d.name}, Karnataka`,
+      ]
+    : [
+        `${d.name}, ${d.taluk} taluk, Belagavi district, Karnataka`,
+        `${d.name}, Belagavi, Karnataka`,
+        ...(bare && bare.toLowerCase() !== d.name.toLowerCase()
+          ? [`${bare}, ${d.taluk}, Belagavi, Karnataka`, `${bare}, Karnataka`]
+          : []),
+        ...(head && head !== bare ? [`${head}, ${d.taluk}, Belagavi, Karnataka`] : []),
+      ];
+
+  // Last resort for either provider: the taluk town itself, so the entry at
+  // least has a usable neighbourhood. Marked low confidence.
   out.push(`${d.taluk}, Belagavi, Karnataka`);
   return [...new Set(out)];
 }
@@ -187,6 +215,8 @@ async function main() {
   const flagged = [];
   /** Cache reference towns so distance checks do not re-query. */
   const refs = new Map();
+  /** Taluk town coordinates, looked up once each. */
+  const talukRefs = new Map();
 
   const provider = GOOGLE_KEY ? "Google Geocoding" : "OpenStreetMap";
   console.log(`\nGeocoding ${OFFICIAL_DESTINATIONS.length} destinations via ${provider}…`);
@@ -234,6 +264,7 @@ async function main() {
 
     // Soft check against the distance the department itself states.
     let note = null;
+    let contradicted = false;
     const claim = statedDistance(d.description);
     if (claim) {
       let ref = refs.get(claim.place);
@@ -255,18 +286,62 @@ async function main() {
           note = `stated ~${claim.km} km from ${claim.place}, geocoded ${straight.toFixed(1)} km straight-line`;
           flagged.push({ d, note });
         }
+        /**
+         * A gross OVER-shoot means we found a different place with the same
+         * name, somewhere else in the district — the one failure mode that
+         * actually sends someone to the wrong village. Downgrade it so no
+         * Directions button is offered; the page falls back to a Maps
+         * search, which is honest.
+         *
+         * Only over-shoots. An under-shoot is usually an artefact of the
+         * place being named after its own reference point ("Nagaragali,
+         * about 4 km from Nagaragali" geocodes to 0.0 km, correctly).
+         */
+        if (straight > claim.km * 2 + 5) contradicted = true;
       }
     }
 
     // The final query is the taluk-town fallback: right area, wrong point.
     const isTalukFallback = tier === queriesFor(d).length - 1;
-    const approximate = found.precision === "APPROXIMATE";
+
+    /**
+     * Did an earlier query ALSO land on the taluk town? Google answers
+     * almost any query with something plausible, so a specific query can
+     * still come back with the town. That is the real failure, and it is
+     * measurable: geocode the town and compare points.
+     *
+     * This replaces treating `APPROXIMATE` as failure, which was wrong and
+     * expensive. For an Indian village APPROXIMATE is the NORMAL precision
+     * — a village is an area, so its centroid is never ROOFTOP. Rejecting
+     * it marked 77 of 101 unusable when only a handful genuinely were.
+     */
+    let isTalukTown = false;
+    if (!isTalukFallback && d.taluk) {
+      if (!talukRefs.has(d.taluk)) {
+        try {
+          const t = await lookup(`${d.taluk}, Belagavi, Karnataka`);
+          talukRefs.set(d.taluk, t && inBbox(t.lat, t.lng) ? t : null);
+        } catch {
+          talukRefs.set(d.taluk, null);
+        }
+        await throttle();
+      }
+      const town = talukRefs.get(d.taluk);
+      // Half a kilometre: close enough to be the same centroid, far enough
+      // that a place genuinely in the middle of its taluk town still counts.
+      if (town) isTalukTown = haversineKm(found, town) < 0.5;
+    }
+
     result[d.slug] = {
       lat: Number(found.lat.toFixed(5)),
       lng: Number(found.lng.toFixed(5)),
       source: GOOGLE_KEY ? "google" : "osm",
       confidence:
-        isTalukFallback || approximate ? "taluk-only" : tier === 0 ? "high" : "medium",
+        isTalukFallback || isTalukTown || contradicted
+          ? "taluk-only"
+          : found.precision === "ROOFTOP" || found.precision === "GEOMETRIC_CENTER"
+            ? "high"
+            : "medium",
       query: usedQuery,
       placeType: found.type,
       ...(found.precision ? { precision: found.precision } : {}),
