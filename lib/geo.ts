@@ -33,6 +33,21 @@ const AVERAGE_SPEED_KMH = 35;
 /** Belagavi district's rough envelope — the same box the geocoder validates against. */
 const DISTRICT_BBOX = { minLat: 15.2, maxLat: 17.0, minLng: 74.0, maxLng: 75.5 };
 
+/**
+ * The middle of the district, and a radius that covers it.
+ *
+ * Used to bias place searches when the visitor has not shared a location.
+ * Without a bias Google answers from somewhere else entirely — a search for
+ * restaurants "near Kittur Fort" came back in Whitefield, Bengaluru. Every
+ * question this site takes is about one district, so its centre is a far
+ * better default than Google's.
+ */
+export const DISTRICT_CENTRE = {
+  lat: (DISTRICT_BBOX.minLat + DISTRICT_BBOX.maxLat) / 2,
+  lng: (DISTRICT_BBOX.minLng + DISTRICT_BBOX.maxLng) / 2,
+};
+
+
 export function haversineKm(a: LatLng, b: LatLng): number {
   const R = 6371;
   const rad = (d: number) => (d * Math.PI) / 180;

@@ -5,6 +5,10 @@ import {
   withinDailyBudget,
   type Attributed,
 } from "./client.ts";
+import { DISTRICT_CENTRE } from "../geo.ts";
+
+/** Google's own ceiling for a location-bias circle. */
+const MAX_BIAS_RADIUS_M = 50_000;
 
 /**
  * Maps Grounding Lite — Google's service for grounding an LLM with Maps data.
@@ -42,9 +46,16 @@ let nextId = 1;
 /**
  * One JSON-RPC tools/call against Grounding Lite.
  *
- * The API key header is not stated on Google's MCP reference page, so we send
- * both of Google's conventional forms. Harmless if one is ignored; saves a
- * failed launch if the docs and the service disagree.
+ * The key goes in `X-Goog-Api-Key`, ONCE.
+ *
+ * This previously sent `X-Goog-Api-Key` and `x-goog-api-key`, on the theory
+ * that Google's MCP reference does not state the header and one spelling
+ * would simply be ignored. That was wrong: HTTP header names are
+ * case-insensitive, so those are not two conventions — they are the same
+ * header twice, and fetch joins duplicates into `key, key`. Google then
+ * rejects the whole request with 400 "API key not valid", which surfaced as
+ * the assistant saying it could not run a place search while a hand-rolled
+ * curl with a single header worked perfectly.
  */
 async function callTool(name: string, args: Record<string, unknown>): Promise<unknown> {
   const res = await googleFetch(MCP_ENDPOINT, {
@@ -53,7 +64,6 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<un
       "content-type": "application/json",
       accept: "application/json, text/event-stream",
       "X-Goog-Api-Key": GOOGLE_KEY!,
-      "x-goog-api-key": GOOGLE_KEY!,
     },
     body: JSON.stringify({
       jsonrpc: "2.0",
@@ -89,16 +99,36 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<un
   return envelope.result;
 }
 
-/** Pull whatever attribution strings the response carries, wherever they sit. */
+/**
+ * Google's terms require its attribution to be visible in the same
+ * interaction as the content, so this is a compliance function, not a
+ * nicety.
+ *
+ * A baseline line is always returned when Google answered at all. The
+ * earlier version only collected string values, and Grounding Lite returns
+ * attribution as an **object** per place —
+ * `{ title: "… - Google Maps", url: "…" }` — so it silently collected
+ * nothing and replies went out with no attribution whatsoever.
+ *
+ * The per-place titles are deliberately not listed: there is one per result,
+ * they are just the place name again, and the model already renders each
+ * place's Maps link inline. One clear line of provenance is more useful to a
+ * reader than five redundant ones.
+ */
+const GOOGLE_ATTRIBUTION = "Place information from Google Maps";
+
 function collectAttribution(result: unknown): string[] {
-  const found = new Set<string>();
+  const found = new Set<string>([GOOGLE_ATTRIBUTION]);
   const walk = (node: unknown) => {
     if (!node || typeof node !== "object") return;
     if (Array.isArray(node)) return node.forEach(walk);
     for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
       if (k.toLowerCase().includes("attribution")) {
         if (typeof v === "string") found.add(v);
-        else if (Array.isArray(v)) v.filter((x) => typeof x === "string").forEach((x) => found.add(x as string));
+        else if (Array.isArray(v)) {
+          v.filter((x) => typeof x === "string").forEach((x) => found.add(x as string));
+        }
+        // Object form ({title, url}) is covered by the baseline line above.
       }
       walk(v);
     }
@@ -132,14 +162,30 @@ export async function searchPlaces(
   }
 
   const args: Record<string, unknown> = { text_query: textQuery, region_code: "IN", language_code: "en" };
+
+  /**
+   * ALWAYS bias. Unbiased, Google answers from wherever it likes — a search
+   * for restaurants near Kittur Fort came back in Whitefield, Bengaluru,
+   * 500 km away. Every question this site takes is about one district.
+   *
+   * Two details, both from the tool's own JSON schema rather than guessed:
+   * the field is `radiusMeters`, not `radius` (the earlier spelling made
+   * Google reject the whole call with 400, which never showed up because no
+   * caller had passed a location yet), and it must be **under 50,000 m**.
+   *
+   * So the district fallback sends the centre with NO radius. The schema
+   * says an absent radius biases toward the centre point without bounding
+   * the search, which is what we want across a district ~110 km wide — and
+   * any radius covering it would be over the limit anyway.
+   */
+  const centre = opts.near ?? DISTRICT_CENTRE;
+  const circle: Record<string, unknown> = {
+    center: { latitude: centre.lat, longitude: centre.lng },
+  };
   if (opts.near) {
-    args.location_bias = {
-      circle: {
-        center: { latitude: opts.near.lat, longitude: opts.near.lng },
-        radius: opts.radiusMeters ?? 15000,
-      },
-    };
+    circle.radiusMeters = Math.min(opts.radiusMeters ?? 15_000, MAX_BIAS_RADIUS_M);
   }
+  args.location_bias = { circle };
 
   const result = await callTool("search_places", args);
   const structured = (result as { structuredContent?: { places?: GroundedPlace[] } })?.structuredContent;
