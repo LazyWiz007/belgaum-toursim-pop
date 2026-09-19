@@ -68,6 +68,21 @@ export const DEPARTMENT = {
 };
 
 /**
+ * The Belagavi DISTRICT office — as opposed to the statewide head office
+ * above. From belagavitourism.com, the district's own site, read
+ * 2026-09-20. `/about` had been asking for exactly this.
+ */
+export const DISTRICT_OFFICE = {
+  name: "Office of the Deputy Director, Department of Tourism, Belagavi District",
+  address:
+    "Suvarna Soudha Building, East Gate, Basement Floor TP-14, Halaga, Belagavi 590020",
+  phone: "0831-2470879",
+  phoneHref: "tel:+918312470879",
+  email: "ddtourismb@gmail.com",
+  site: "https://belagavitourism.com",
+};
+
+/**
  * How to reach the district. From the department's Kittur Utsava page, which
  * is the only place on their site that sets this out for Belagavi.
  */

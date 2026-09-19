@@ -96,12 +96,12 @@ export const PLAN_PAGES: Record<string, PlanPage> = {
     title: "Suggested",
     titleItalic: "itineraries",
     intro:
-      "A route through the district has to be built on real drive times and real opening hours. We hold reliable coordinates for fewer than half the places, and no opening hours at all.",
+      "A route has to be built on real distances and real opening hours. The department has published eleven circuits of its own; this page points at them rather than inventing a twelfth.",
     have:
-      "So rather than publish a day plan we cannot stand behind, Ask Belagavi will build one with you — against your actual starting point, the time you have, and what it does and does not know.",
+      "The department has already published eleven — single days through Gokak, Khanapur, Kittur, Saundatti and Ramdurg, two- and three-day runs across the district, and themed circuits. They are in its Complete Guide, linked from the homepage, and they are the routes to follow. Ask Belagavi will adapt one to your actual starting point and the time you have.",
     confirm: [
-      "Opening hours for the major sites — without them, no printed itinerary can be trusted.",
-      "Any itineraries the department already promotes, so this page reflects them rather than competing.",
+      "Opening hours for the sites on those circuits — the guide gives routes but not times.",
+      "Whether the department wants its eleven circuits reproduced as pages on this site, or kept in the PDF.",
       "Whether temple sites have darshan timings that should shape the order of a day.",
     ],
   },

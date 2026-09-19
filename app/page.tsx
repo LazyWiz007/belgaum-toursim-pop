@@ -3,6 +3,7 @@ import { TopExperiences } from "@/components/experiences/TopExperiences";
 import { PlanYourTrip } from "@/components/plan/PlanYourTrip";
 import { Heritage } from "@/components/heritage/Heritage";
 import { EventsStories } from "@/components/events/EventsStories";
+import { Publications } from "@/components/publications/Publications";
 
 /**
  * The homepage is now just its sections — Nav and Ask Belagavi moved to
@@ -16,6 +17,7 @@ export default function Home() {
       <PlanYourTrip />
       <Heritage />
       <EventsStories />
+      <Publications />
     </main>
   );
 }

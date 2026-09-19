@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { taluks, talukSlug } from "@/content/destinations";
 import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
+import { PUBLICATIONS } from "@/content/publications";
+import { DISTRICT_OFFICE } from "@/content/about";
 import { openAsk } from "@/lib/ask-bus";
 
 /**
@@ -12,10 +14,15 @@ import { openAsk } from "@/lib/ask-bus";
  * pages on every page of the site, which is what makes 111 destination pages
  * reachable in two clicks from anywhere.
  *
- * Deliberately absent: contact details, social links, a newsletter. We have
- * no department phone number, address or email, and inventing them here —
- * where they would read as official — is exactly the failure this project's
- * sourcing rule exists to prevent. `/about` asks for them in the open.
+ * It carries the DISTRICT office's contact details, not the statewide head
+ * office — a visitor to Belagavi needs the people in Belagavi. Both are
+ * published by the department (belagavitourism.com and karnatakatourism.org
+ * respectively); neither is invented. Until those were found this column was
+ * deliberately empty rather than filled with a plausible number, which is
+ * the rule that matters here.
+ *
+ * Still absent: social links and a newsletter, for want of anything real to
+ * point at.
  */
 export function Footer() {
   const list = taluks();
@@ -38,6 +45,24 @@ export function Footer() {
             <p className="mt-4 font-serif text-[1.5rem] leading-tight text-warm">
               Belagavi District
             </p>
+
+            <address className="mt-6 not-italic text-[0.875rem] leading-relaxed text-ivory/65">
+              {DISTRICT_OFFICE.address}
+              <span className="mt-3 flex flex-col gap-1.5">
+                <a
+                  href={DISTRICT_OFFICE.phoneHref}
+                  className="transition-colors duration-500 hover:text-warm"
+                >
+                  {DISTRICT_OFFICE.phone}
+                </a>
+                <a
+                  href={`mailto:${DISTRICT_OFFICE.email}`}
+                  className="break-all transition-colors duration-500 hover:text-warm"
+                >
+                  {DISTRICT_OFFICE.email}
+                </a>
+              </span>
+            </address>
           </div>
 
           <nav aria-label="Taluks">
@@ -98,6 +123,24 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <ul className="mt-5 space-y-2.5 border-t border-ivory/15 pt-5">
+              {PUBLICATIONS.map((p) => (
+                <li key={p.slug}>
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[0.9375rem] text-ivory/80 transition-colors duration-500 hover:text-warm"
+                  >
+                    {p.title}
+                    <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M4 2h6v6M10 2L3 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
             <button
               type="button"
               onClick={() => openAsk()}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { DESTINATIONS, taluks, cardImage, withPhotography } from "@/content/destinations";
-import { STORY, DEPARTMENT, SOURCE_URL, SOURCE_READ } from "@/content/about";
+import { STORY, DEPARTMENT, DISTRICT_OFFICE, SOURCE_URL, SOURCE_READ } from "@/content/about";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
@@ -211,16 +211,49 @@ export default function AboutPage() {
               </span>
             </address>
             <p className="mt-5 max-w-2xl text-[0.8125rem] leading-relaxed text-charcoal/50">
-              These are the department&rsquo;s head office details as published at
-              karnatakatourism.org. A Belagavi district tourism office contact
-              is not listed there — see below.
+              Head office details as published at karnatakatourism.org.
             </p>
+
+            <div className="mt-10 border-t border-sandstone/30 pt-8">
+              <p className="label text-moss">For the district itself</p>
+              <p className="mt-3 max-w-2xl leading-relaxed text-charcoal/80">
+                {DISTRICT_OFFICE.name}
+              </p>
+              <address className="mt-3 not-italic leading-relaxed text-charcoal/80">
+                {DISTRICT_OFFICE.address}
+                <span className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+                  <a
+                    href={DISTRICT_OFFICE.phoneHref}
+                    className="label text-forest transition-colors hover:text-turmeric"
+                  >
+                    {DISTRICT_OFFICE.phone}
+                  </a>
+                  <a
+                    href={`mailto:${DISTRICT_OFFICE.email}`}
+                    className="label text-forest transition-colors hover:text-turmeric"
+                  >
+                    {DISTRICT_OFFICE.email}
+                  </a>
+                </span>
+              </address>
+              <p className="mt-5 max-w-2xl text-[0.8125rem] leading-relaxed text-charcoal/50">
+                From the district&rsquo;s own site,{" "}
+                <a
+                  href={DISTRICT_OFFICE.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-forest underline decoration-turmeric decoration-2 underline-offset-2 transition-colors hover:text-turmeric"
+                >
+                  belagavitourism.com
+                </a>
+                , read on {SOURCE_READ}.
+              </p>
+            </div>
           </div>
 
           <div className="mt-16">
             <ToBeConfirmed
               items={[
-                "A Belagavi district tourism office contact — the head office details above are statewide, not local.",
                 "Opening hours and entry fees for the listed places.",
                 "Photography credits and licensing for the images used on this site.",
                 "Confirmation of the tagline “Land of Living Stories”, which came from a reference layout rather than from the department.",
