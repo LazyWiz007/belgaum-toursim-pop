@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Evaluation set for the Belagavi tourism MCP server (/api/mcp).
+
+  Every answer below was computed from content/destinations.ts, which is
+  generated verbatim from the Department of Tourism's official 2024 list —
+  not written from memory. Each question needs at least two tool calls
+  (usually a search to find the slug, then a get for the detail), is
+  read-only, and has one stable, string-comparable answer.
+
+  Run against a connected server with the MCP Inspector, or any MCP client.
+-->
+<evaluation>
+  <qa_pair>
+    <question>Using the Belagavi tourism server, find the single most-visited destination in the district according to the 2024 visitor figures. What is its name?</question>
+    <answer>Saundatti Yellamma</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>In Belagavi district there is a waterfall on the Ghataprabha River about 6.5 km from its namesake town. At the top, the horseshoe-shaped fall has a flow width given in metres. What is that number?</question>
+    <answer>177</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>Belagavi district contains a dam described as Karnataka's smallest, built across the Malaprabha River and associated with peacocks. In which year was it constructed?</question>
+    <answer>1974</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>Find the Belagavi basadi whose name comes from the lotus petals carved on its Rangamandapa ceiling. In which year AD was it constructed?</question>
+    <answer>1204</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>A 12th-century Kadamba temple near Kittur was built by the wife of the Goa Kadamba king Shivachitta Permadi. What was her name?</question>
+    <answer>Queen Kamaladevi</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>The most-visited temple in Belagavi district was constructed in the 16th century. Who is named in the source as having constructed it?</question>
+    <answer>Bomappa Nayak</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>Which taluk of Belagavi district has the largest number of destinations in the Department of Tourism's official list, and how many does it have? Answer in the form "Taluk: N".</question>
+    <answer>Gokak: 13</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>In Ramdurg taluk there is a seven-ring fort, also known as Khanjunipet, on the bank of the Malaprabha River. Which king is believed to have built it in the 12th century?</question>
+    <answer>Bhutankusha</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>Find the Belagavi destination whose name is thought to derive from the phrase "Shabari Vana". Which taluk is it in?</question>
+    <answer>Ramdurg</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>At the Jain site in Chikkodi taluk that is the birthplace of Deshabhushan Maharaj, a nearby ashram holds a standing marble idol of Shantinath. How many feet tall is that idol?</question>
+    <answer>21</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>Belagavi district has what the source calls the second-largest Shiva statue in the State, on a hill on the outskirts of Ramdurg. How many feet tall is it?</question>
+    <answer>78</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>How many destinations in the Department of Tourism's official Belagavi list have no recorded visitor count for 2024?</question>
+    <answer>13</answer>
+  </qa_pair>
+</evaluation>

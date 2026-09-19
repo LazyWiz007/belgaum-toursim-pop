@@ -1,0 +1,32 @@
+node_modules/
+.next/
+out/
+build/
+.DS_Store
+*.pem
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo
+
+# Production-verification build output (see npm run verify)
+.next-verify/
+
+# ── Source media: too large for git ───────────────────────────────────────
+# `photos/` is ~1.1 GB of original photography and `bmgtrsm ALL videos/` is
+# ~1.9 GB of 4K source footage. Both are INPUTS to the media pipeline
+# (`npm run media`, `npm run media:video`), not site assets.
+#
+# They live on the client's Drive. A fresh clone therefore CANNOT regenerate
+# `public/media` — which is exactly why `public/media` is committed below.
+# If these ever need to be versioned, that is a git-lfs conversation.
+photos/
+bmgtrsm ALL videos/
+
+# Regenerated from the committed PDF by `npm run photos`.
+# (Covered by `photos/` above; named here so the reason is on the record.)
+photos/_from-pdf/
+
+# pdftohtml drops images beside its input. The extractor now runs in a
+# scratch dir, but this keeps a stray run out of a commit.
+Belagavi_District_New_Tourist_Places_English_Official*-*.jpg

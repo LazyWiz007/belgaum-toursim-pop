@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120" preserveAspectRatio="none">
+  <!--
+    Temple-arch silhouette, after the district pattern artboards
+    (Patterns/Artboard 5). Used as a CSS mask on carousel card photography, so
+    an image reads as a deliberate object without a border or card around it.
+    A row of them reads as a colonnade, which is the intent.
+
+    Two things this path learned the hard way:
+
+    1. The viewBox is 3:4 to match the card's aspect ratio. The mask stretches
+       (preserveAspectRatio="none"), so a viewBox in the wrong orientation
+       turns the arch into a blob. If the card ratio changes, re-proportion
+       this path with it.
+    2. One clean point, not a cusped multifoil. The artboard's arch has small
+       lobes along its edge; at card scale, and stretched, those read as a
+       cloud rather than as architecture.
+  -->
+  <path
+    fill="#000"
+    d="M0,120
+       L0,41
+       C0,24 16,10 38,3
+       C41,1 43,0 45,0
+       C47,0 49,1 52,3
+       C74,10 90,24 90,41
+       L90,120 Z"
+  />
+</svg>

@@ -1,0 +1,87 @@
+import Link from "next/link";
+import { cardImage, type Destination } from "@/content/destinations";
+import { Frame } from "@/components/media/Frame";
+import { Plaque } from "./Plaque";
+import { compactVisitors } from "@/lib/format";
+
+/**
+ * One cell of the /explore grid — photograph or plaque, identical otherwise.
+ *
+ * Uniform height is what stops a mixed grid looking broken, and it comes
+ * from two things: the arch is always 3:4, and the summary is always clamped
+ * to three lines. `firstSentence()` already caps summaries at 180 characters
+ * upstream, so three lines is the ceiling for effectively every entry. A
+ * photographed cell and a plaque cell are the same height to the pixel.
+ *
+ * A server component — no state, and keeping `<Frame>` server-side means the
+ * media manifest and its inline blur data URIs never reach the client.
+ */
+export function DestinationCard({
+  destination: d,
+  index,
+  sizes = "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1280px) 30vw, 23vw",
+}: {
+  destination: Destination;
+  index: number;
+  sizes?: string;
+}) {
+  // Our own photography if we have it, the department's thumbnail otherwise.
+  // Null is the plaque's cue.
+  const img = cardImage(d);
+
+  return (
+    <Link
+      href={`/explore/${d.slug}`}
+      className="group block focus-visible:outline-none"
+      aria-label={`${d.name}${d.taluk ? `, ${d.taluk} taluk` : ""}`}
+    >
+      <div className="relative overflow-hidden transition-transform duration-[600ms] group-hover:-translate-y-2 group-focus-visible:-translate-y-2"
+           style={{ transitionTimingFunction: "var(--ease-cine)" }}>
+        {img ? (
+          <div className="mask-arch relative aspect-[3/4] overflow-hidden">
+            <Frame
+              slug={img}
+              sizes={sizes}
+              className="transition-transform duration-[900ms] group-hover:scale-[1.06]"
+            />
+          </div>
+        ) : (
+          <div className="transition-transform duration-[900ms] group-hover:scale-[1.03]">
+            <Plaque destination={d} index={index} />
+          </div>
+        )}
+      </div>
+
+      <div className="relative pt-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="label text-moss">{d.taluk ?? "Belagavi District"}</span>
+          {/* Only on photographed cards. A plaque already carries the figure
+              as its whole subject, and printing it twice, two lines apart, in
+              two formats, reads as a mistake. */}
+          {d.annualVisitors !== null && img && (
+            <span className="label shrink-0 tabular-nums text-sandstone">
+              {compactVisitors(d.annualVisitors)} visitors
+            </span>
+          )}
+        </div>
+
+        <h3
+          className="mt-2.5 font-serif text-[1.5rem] font-medium leading-tight text-forest transition-colors duration-[700ms] group-hover:text-ghats sm:text-[1.65rem]"
+          style={{ transitionTimingFunction: "var(--ease-cine)" }}
+        >
+          {d.name}
+        </h3>
+
+        <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-charcoal/75">
+          {d.summary}
+        </p>
+
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-3 left-0 h-[2px] w-full origin-left scale-x-0 bg-turmeric transition-transform duration-[800ms] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+          style={{ transitionTimingFunction: "var(--ease-cine)" }}
+        />
+      </div>
+    </Link>
+  );
+}

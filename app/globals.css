@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  /* Belagavi palette — Western Ghats + district heritage.
+     Ivory is the page. Green and gold are accents, never fields. */
+  --color-forest: #173a2a;
+  --color-ghats: #2f5d3a;
+  --color-moss: #64734a;
+  --color-turmeric: #d4a72c;
+  --color-warm: #e6c45f;
+  --color-sandstone: #b99a70;
+  --color-ivory: #f5f1e7;
+  --color-charcoal: #18201b;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-kannada: var(--font-noto-kannada), "Noto Sans Kannada", sans-serif;
+
+  /* One easing for the whole site. Long, decelerating, cinematic. */
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    /* Base weight is 400, not 300. Manrope at 300 reads as grey smudge at
+       body sizes, and Cormorant at 300 all but disappears — the first pass
+       used light weights throughout and was genuinely hard to read. */
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    /* The page is one continuous journey — never a sideways one. */
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-turmeric) 32%, transparent);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-turmeric);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+}
+
+/* Caption lines enter with a short staggered rise, replayed on each slide. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The masthead nudge dropping in from the top edge, with a little overshoot
+   so it lands rather than appears. */
+@keyframes nudge-drop {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Hero entrance. The title's letters arrive one at a time, each unblurring
+   as it settles; everything around them follows. Suppressed wholesale by the
+   reduced-motion block at the foot of this file. */
+@keyframes hero-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.42em) scale(0.94);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The scroll cue's travelling dot. */
+@keyframes trickle {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(240%);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  /* Small caps-ish label used across nav, kickers and category numerals.
+     Uppercase at small sizes needs real weight behind it — 500 at 11px was
+     too faint to read against photography. */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  /* Kannada script has no glyphs in Cormorant or Manrope. */
+  .font-kannada {
+    font-family: var(--font-kannada);
+  }
+
+  /* Temple-arch silhouette, taken from the district pattern artboards.
+     Used as an image mask so a photograph reads as a considered object
+     without needing a border or a card around it. */
+  .mask-arch {
+    -webkit-mask-image: url("/patterns/arch.svg");
+    mask-image: url("/patterns/arch.svg");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+/* On short viewports — landscape phones, mostly — the centred masthead and
+   the bottom-left caption run into each other. The caption is the thing that
+   yields; the title and the call to action are the point of the frame. */
+@media (max-height: 640px) {
+  [data-hero-caption] {
+    display: none;
+  }
+}
+
+/* Anything that moves does so because it was asked to. If the visitor has
+   asked it not to, it doesn't — including the hero's autoplay and Ken Burns. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Manrope, Noto_Sans_Kannada } from "next/font/google";
+import "./globals.css";
+import { Nav } from "@/components/site/Nav";
+import { AskBelagavi } from "@/components/ask/AskBelagavi";
+import { Footer } from "@/components/site/Footer";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+/**
+ * Activated now that the hero shows the district's name in Kannada script.
+ * Latin faces have no Kannada glyphs, so without this the word falls back to
+ * whatever the OS happens to have — which is inconsistent and usually ugly.
+ */
+const kannada = Noto_Sans_Kannada({
+  subsets: ["kannada"],
+  weight: ["400", "500", "600"],
+  variable: "--font-noto-kannada",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Belagavi — Karnataka Tourism",
+    template: "%s · Belagavi Tourism",
+  },
+  description:
+    "Forts, basadis and the Western Ghats. Discover Belagavi district: its heritage, its landscapes and its food.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${cormorant.variable} ${manrope.variable} ${kannada.variable}`}>
+      {/* `suppressHydrationWarning` is for browser extensions, not for us.
+          Grammarly and friends write attributes onto <body> (
+          `data-gr-ext-installed`, `data-new-gr-c-s-check-loaded`) before React
+          hydrates, which React then reports as a mismatch. It applies one level
+          deep — this element's own attributes only — so real mismatches in the
+          tree below are still reported. */}
+      {/* Nav and the assistant live in the layout, not on each page.
+          The App Router keeps a layout mounted across navigations, so a
+          visitor mid-conversation with Ask Belagavi can click through to a
+          destination page and the conversation is still there. Rendered per
+          page (or linked with plain <a>) it would be destroyed on every
+          click, which on this site would be the worst possible trade. */}
+      <body suppressHydrationWarning>
+        <Nav />
+        {children}
+        <Footer />
+        <AskBelagavi />
+      </body>
+    </html>
+  );
+}

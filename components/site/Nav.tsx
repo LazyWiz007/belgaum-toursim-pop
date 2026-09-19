@@ -1,0 +1,228 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Masthead } from "./Masthead";
+
+/**
+ * Real routes, in the order the site reads.
+ *
+ * "Experiences" stays an anchor because the carousel lives on the homepage
+ * and has no page of its own; from anywhere else it has to carry the path
+ * or it scrolls nowhere.
+ */
+const LINKS = [
+  { label: "Explore", href: "/explore" },
+  { label: "Plan Your Trip", href: "/plan" },
+  { label: "Experiences", href: "/#experiences" },
+  { label: "Events", href: "/events" },
+  { label: "Stories", href: "/stories" },
+  { label: "About", href: "/about" },
+];
+
+/**
+ * Over the hero, bare ivory text needs a shadow for the same reason the
+ * caption does — bright daylight frames swallow it.
+ *
+ * Applied to the link row and the utilities, NOT to the <nav> itself. The
+ * masthead sits on its own opaque plate, and when the shadow was set on the
+ * container it inherited down into the wordmark, putting a dark halo behind
+ * dark green type on a light background. `Masthead.tsx` has always said it
+ * takes no shadow; this is what lets that hold.
+ */
+const OVER_HERO_SHADOW = {
+  textShadow: "0 2px 16px rgba(10,24,17,0.95), 0 1px 3px rgba(10,24,17,0.75)",
+} as const;
+
+export function Nav() {
+  // Transparent over the hero, ivory once past it. Tracked against the hero's
+  // own height rather than a fixed pixel value so it stays correct on any
+  // viewport.
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+  // Only the homepage has a hero to be transparent over. Everywhere else the
+  // bar is solid from the first paint — otherwise it is ivory-on-ivory and
+  // the whole header disappears.
+  const overHero = usePathname() === "/";
+
+  useEffect(() => {
+    if (!overHero) {
+      setSolid(true);
+      return;
+    }
+    const onScroll = () => setSolid(window.scrollY > window.innerHeight - 96);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overHero]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <>
+      <header
+        className={[
+          "fixed inset-x-0 top-0 z-50 transition-all duration-700",
+          solid
+            ? "bg-ivory/95 backdrop-blur-sm border-b border-sandstone/25"
+            : "bg-transparent border-b border-transparent",
+        ].join(" ")}
+        style={{ transitionTimingFunction: "var(--ease-cine)" }}
+      >
+        {/* Scrim over the hero.
+            Deeper and taller than the first attempt, which left the links
+            washing out against bright sky. Three stops rather than two so it
+            falls away smoothly instead of ending in a visible band edge —
+            and tinted forest rather than black, so it reads as part of the
+            palette and not as a grey bar laid over the photograph. */}
+        {!solid && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-44"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgba(14,34,25,0.82) 0%, rgba(14,34,25,0.52) 34%, rgba(14,34,25,0.2) 64%, rgba(14,34,25,0) 100%)",
+            }}
+          />
+        )}
+
+        <nav
+          aria-label="Primary"
+          className={[
+            "relative mx-auto flex max-w-[1600px] items-start justify-between gap-8 px-6 sm:px-8",
+            "transition-all duration-700",
+          ].join(" ")}
+          style={{ transitionTimingFunction: "var(--ease-cine)" }}
+        >
+          <Masthead />
+
+          {/* Links */}
+          <ul
+            className="hidden shrink-0 items-center gap-6 self-center pt-1 xl:flex 2xl:gap-8"
+            style={solid ? undefined : OVER_HERO_SHADOW}
+          >
+            {LINKS.map((link) => (
+              <li key={link.label} className="shrink-0">
+                <Link
+                  href={link.href}
+                  className={[
+                    "label group relative inline-block whitespace-nowrap py-1.5 text-[0.8125rem] transition-colors duration-500",
+                    solid
+                      ? "text-charcoal/85 hover:text-forest"
+                      : "text-ivory hover:text-warm",
+                  ].join(" ")}
+                >
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-turmeric transition-transform duration-500 group-hover:scale-x-100"
+                    style={{ transitionTimingFunction: "var(--ease-cine)" }}
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* Utilities */}
+          <div
+            className="flex shrink-0 items-center gap-5 self-center pt-1"
+            style={solid ? undefined : OVER_HERO_SHADOW}
+          >
+            <Link
+              href="/explore#find"
+              aria-label="Search places"
+              className={[
+                "label hidden items-center gap-2 text-[0.8125rem] transition-colors duration-500 sm:inline-flex",
+                solid ? "text-charcoal/85 hover:text-forest" : "text-ivory hover:text-warm",
+              ].join(" ")}
+            >
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.3" />
+                <path d="M11 11l4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
+              Search
+            </Link>
+
+            {/* The EN / ಕನ್ನಡ toggle lived here and did nothing. On a
+                government site a dead language control is worse than no
+                control — it promises a Kannada site that does not exist. The
+                font stack (--font-kannada, Noto Sans Kannada) stays loaded
+                and ready; the button comes back when there is content behind
+                it. */}
+
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={open}
+              className={[
+                "xl:hidden transition-colors duration-500",
+                solid ? "text-forest" : "text-ivory",
+              ].join(" ")}
+            >
+              <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true">
+                <path d="M0 1h22M0 7h22M0 13h14" stroke="currentColor" strokeWidth="1.3" />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Mobile overlay */}
+      <div
+        className={[
+          "fixed inset-0 z-[60] bg-ivory transition-opacity duration-500 xl:hidden",
+          open ? "opacity-100" : "pointer-events-none opacity-0",
+        ].join(" ")}
+        aria-hidden={!open}
+        // Same reason as the Ask Belagavi panel: keep the closed overlay's
+        // links out of the tab order, not just out of sight.
+        inert={!open}
+      >
+        <div className="flex h-full flex-col px-6 py-5">
+          <div className="flex items-center justify-between">
+            <span className="font-serif text-2xl font-medium text-forest">
+              Belagavi<span className="text-turmeric">.</span>
+            </span>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="text-forest">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M2 2l16 16M18 2L2 18" stroke="currentColor" strokeWidth="1.3" />
+              </svg>
+            </button>
+          </div>
+
+          <ul className="mt-14 flex flex-col gap-1">
+            {LINKS.map((link, i) => (
+              <li key={link.label} className="shrink-0">
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-baseline gap-4 py-3 font-serif text-[2.125rem] font-medium text-forest"
+                >
+                  <span className="label text-turmeric">{String(i + 1).padStart(2, "0")}</span>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-auto flex items-center gap-6 border-t border-sandstone/30 pt-5">
+            <Link href="/explore#find" onClick={() => setOpen(false)} className="label text-charcoal/85">
+              Search
+            </Link>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

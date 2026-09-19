@@ -1,0 +1,710 @@
+{
+  "kamal-basadi": {
+    "name": "Kamal Basadi",
+    "taluk": "Belagavi",
+    "files": [
+      "kamal-basadi.jpg"
+    ]
+  },
+  "sri-ramakrishna-ashram": {
+    "name": "Sri Ramakrishna Ashram",
+    "taluk": "Belagavi",
+    "files": [
+      "sri-ramakrishna-ashram.jpg"
+    ]
+  },
+  "kapileshwar-temple": {
+    "name": "Kapileshwar Temple",
+    "taluk": "Belagavi",
+    "files": [
+      "kapileshwar-temple.jpg"
+    ]
+  },
+  "veera-soudha-congress-well": {
+    "name": "Veera Soudha, Congress Well",
+    "taluk": "Belagavi",
+    "files": [
+      "veera-soudha-congress-well.jpg"
+    ]
+  },
+  "post-office-museum-the-iconic-postman-circle-statue": {
+    "name": "Post Office Museum- & The Iconic Postman Circle & Statue",
+    "taluk": "Belagavi",
+    "files": [
+      "post-office-museum-the-iconic-postman-circle-statue-1.jpg",
+      "post-office-museum-the-iconic-postman-circle-statue-2.jpg"
+    ]
+  },
+  "pant-balekundri-kshetra": {
+    "name": "Pant Balekundri Kshetra",
+    "taluk": "Belagavi",
+    "files": [
+      "pant-balekundri-kshetra.jpg"
+    ]
+  },
+  "sulebhavi-mahalakshmi-temple": {
+    "name": "Sulebhavi Mahalakshmi Temple",
+    "taluk": "Belagavi",
+    "files": [
+      "sulebhavi-mahalakshmi-temple.jpg"
+    ]
+  },
+  "kakati-fort": {
+    "name": "Kakati Fort",
+    "taluk": "Belagavi",
+    "files": [
+      "kakati-fort.jpg"
+    ]
+  },
+  "rajahamsagad-fort": {
+    "name": "Rajahamsagad Fort",
+    "taluk": "Belagavi",
+    "files": [
+      "rajahamsagad-fort.jpg"
+    ]
+  },
+  "st-marys-church": {
+    "name": "St. Mary's Church",
+    "taluk": "Belagavi",
+    "files": [
+      "st-marys-church.jpg"
+    ]
+  },
+  "kittur-rani-chennamma-zoo-bhutaramanahatti": {
+    "name": "Kittur Rani Chennamma Zoo, Bhutaramanahatti",
+    "taluk": "Belagavi",
+    "files": [
+      "kittur-rani-chennamma-zoo-bhutaramanahatti-1.jpg",
+      "kittur-rani-chennamma-zoo-bhutaramanahatti-2.jpg"
+    ]
+  },
+  "uchagaon": {
+    "name": "Uchagaon",
+    "taluk": "Belagavi",
+    "files": [
+      "uchagaon-1.jpg",
+      "uchagaon-2.jpg"
+    ]
+  },
+  "sri-gangambike-kshetra": {
+    "name": "Sri Gangambike Kshetra",
+    "taluk": "Kittur",
+    "files": [
+      "sri-gangambike-kshetra.jpg"
+    ]
+  },
+  "kittur-fort": {
+    "name": "Kittur Fort",
+    "taluk": "Kittur",
+    "files": [
+      "kittur-fort.jpg"
+    ]
+  },
+  "degaonvi": {
+    "name": "Degaonvi",
+    "taluk": "Kittur",
+    "files": [
+      "degaonvi.jpg"
+    ]
+  },
+  "sangolli-rayanna-rock-garden": {
+    "name": "Sangolli Rayanna Rock Garden",
+    "taluk": "Kittur",
+    "files": [
+      "sangolli-rayanna-rock-garden.jpg"
+    ]
+  },
+  "bailhongal-kittur-rani-chennamma-samadhi": {
+    "name": "Bailhongal Kittur Rani Chennamma Samadhi",
+    "taluk": "Bailhongal",
+    "files": [
+      "bailhongal-kittur-rani-chennamma-samadhi.jpg"
+    ]
+  },
+  "hanabarahatti": {
+    "name": "Hanabarahatti",
+    "taluk": "Bailhongal",
+    "files": [
+      "hanabarahatti.jpg"
+    ]
+  },
+  "deshanur": {
+    "name": "Deshanur",
+    "taluk": "Bailhongal",
+    "files": [
+      "deshanur.jpg"
+    ]
+  },
+  "belawadi": {
+    "name": "Belawadi",
+    "taluk": "Bailhongal",
+    "files": [
+      "belawadi.jpg"
+    ]
+  },
+  "vakkund-kalgudi-jain-temple-vakkund": {
+    "name": "Vakkund Kalgudi Jain Temple, Vakkund",
+    "taluk": "Bailhongal",
+    "files": [
+      "vakkund-kalgudi-jain-temple-vakkund.jpg"
+    ]
+  },
+  "chachadi": {
+    "name": "Chachadi",
+    "taluk": "Saundatti",
+    "files": [
+      "chachadi-1.jpg"
+    ]
+  },
+  "sri-sogal-kshetra": {
+    "name": "Sri Sogal Kshetra",
+    "taluk": "Saundatti",
+    "files": [
+      "sri-sogal-kshetra.jpg"
+    ]
+  },
+  "naviluteertha": {
+    "name": "Naviluteertha",
+    "taluk": "Saundatti",
+    "files": [
+      "naviluteertha.jpg"
+    ]
+  },
+  "saundatti-fort": {
+    "name": "Saundatti Fort",
+    "taluk": "Saundatti",
+    "files": [
+      "saundatti-fort.jpg"
+    ]
+  },
+  "hooli": {
+    "name": "Hooli",
+    "taluk": "Saundatti",
+    "files": [
+      "hooli.jpg"
+    ]
+  },
+  "saundatti-yellamma": {
+    "name": "Saundatti Yellamma",
+    "taluk": "Saundatti",
+    "files": [
+      "saundatti-yellamma.jpg"
+    ]
+  },
+  "parasgad": {
+    "name": "Parasgad",
+    "taluk": "Saundatti",
+    "files": [
+      "parasgad.jpg"
+    ]
+  },
+  "munavalli-panchalingeshwar-temple": {
+    "name": "Munavalli Panchalingeshwar Temple",
+    "taluk": "Saundatti",
+    "files": [
+      "munavalli-panchalingeshwar-temple.jpg"
+    ]
+  },
+  "sirasangi": {
+    "name": "Sirasangi",
+    "taluk": "Saundatti",
+    "files": [
+      "sirasangi.jpg"
+    ]
+  },
+  "gokak-falls": {
+    "name": "Gokak Falls",
+    "taluk": "Gokak",
+    "files": [
+      "gokak-falls.jpg"
+    ]
+  },
+  "godachinmalki-falls": {
+    "name": "Godachinmalki Falls",
+    "taluk": "Gokak",
+    "files": [
+      "godachinmalki-falls.jpg"
+    ]
+  },
+  "dhupadal-bird-sanctuary": {
+    "name": "Dhupadal Bird Sanctuary",
+    "taluk": "Gokak",
+    "files": [
+      "dhupadal-bird-sanctuary.jpg"
+    ]
+  },
+  "arabhavi": {
+    "name": "Arabhavi",
+    "taluk": "Gokak",
+    "files": [
+      "arabhavi.jpg"
+    ]
+  },
+  "sunadholli": {
+    "name": "Sunadholli",
+    "taluk": "Gokak",
+    "files": [
+      "sunadholli.jpg"
+    ]
+  },
+  "udagatti": {
+    "name": "Udagatti",
+    "taluk": "Gokak",
+    "files": [
+      "udagatti.jpg"
+    ]
+  },
+  "kulagod": {
+    "name": "Kulagod",
+    "taluk": "Gokak",
+    "files": [
+      "kulagod.jpg"
+    ]
+  },
+  "masaguppi": {
+    "name": "Masaguppi",
+    "taluk": "Gokak",
+    "files": [
+      "masaguppi.jpg"
+    ]
+  },
+  "kallolli": {
+    "name": "Kallolli",
+    "taluk": "Gokak",
+    "files": [
+      "kallolli.jpg"
+    ]
+  },
+  "yogikolla": {
+    "name": "Yogikolla",
+    "taluk": "Gokak",
+    "files": [
+      "yogikolla.jpg"
+    ]
+  },
+  "konnur": {
+    "name": "Konnur",
+    "taluk": "Gokak",
+    "files": [
+      "konnur.jpg"
+    ]
+  },
+  "savalagi": {
+    "name": "Savalagi",
+    "taluk": "Gokak",
+    "files": [
+      "savalagi.jpg"
+    ]
+  },
+  "ankalagi": {
+    "name": "Ankalagi",
+    "taluk": "Gokak",
+    "files": [
+      "ankalagi.jpg"
+    ]
+  },
+  "halasi": {
+    "name": "Halasi",
+    "taluk": "Khanapur",
+    "files": [
+      "halasi-1.jpg",
+      "halasi-2.jpg"
+    ]
+  },
+  "vajrapoha-waterfall": {
+    "name": "Vajrapoha Waterfall",
+    "taluk": "Khanapur",
+    "files": [
+      "vajrapoha-waterfall.jpg"
+    ]
+  },
+  "handibadaganatha-matha": {
+    "name": "Handibadaganatha Matha",
+    "taluk": "Khanapur",
+    "files": [
+      "handibadaganatha-matha.jpg"
+    ]
+  },
+  "nandgad": {
+    "name": "Nandgad",
+    "taluk": "Khanapur",
+    "files": [
+      "nandgad.jpg"
+    ]
+  },
+  "suralu-waterfall": {
+    "name": "Suralu Waterfall",
+    "taluk": "Khanapur",
+    "files": [
+      "suralu-waterfall.jpg"
+    ]
+  },
+  "kasamalagi": {
+    "name": "Kasamalagi",
+    "taluk": "Khanapur",
+    "files": [
+      "kasamalagi.jpg"
+    ]
+  },
+  "asoga": {
+    "name": "Asoga",
+    "taluk": "Khanapur",
+    "files": [
+      "asoga.jpg"
+    ]
+  },
+  "nagaragali": {
+    "name": "Nagaragali",
+    "taluk": "Khanapur",
+    "files": [
+      "nagaragali.jpg"
+    ]
+  },
+  "parwad": {
+    "name": "Parwad",
+    "taluk": "Khanapur",
+    "files": [
+      "parwad.jpg"
+    ]
+  },
+  "chorla": {
+    "name": "Chorla",
+    "taluk": "Khanapur",
+    "files": [
+      "chorla.jpg"
+    ]
+  },
+  "kakkeri": {
+    "name": "Kakkeri",
+    "taluk": "Khanapur",
+    "files": [
+      "kakkeri.jpg"
+    ]
+  },
+  "sri-mavuli-devi-temple-kankumbi": {
+    "name": "Sri Mavuli Devi Temple, Kankumbi",
+    "taluk": "Khanapur",
+    "files": [
+      "sri-mavuli-devi-temple-kankumbi.jpg"
+    ]
+  },
+  "shabari-kolla": {
+    "name": "Shabari Kolla",
+    "taluk": "Ramdurg",
+    "files": [
+      "shabari-kolla.jpg"
+    ]
+  },
+  "godachi": {
+    "name": "Godachi",
+    "taluk": "Ramdurg",
+    "files": [
+      "godachi.jpg"
+    ]
+  },
+  "doddmallur-gudda-ashokavana-shiva-statue": {
+    "name": "Doddmallur Gudda – / Ashokavana Shiva Statue",
+    "taluk": "Ramdurg",
+    "files": [
+      "doddmallur-gudda-ashokavana-shiva-statue.jpg"
+    ]
+  },
+  "mudakavi": {
+    "name": "Mudakavi",
+    "taluk": "Ramdurg",
+    "files": [
+      "mudakavi.jpg"
+    ]
+  },
+  "killathoragal": {
+    "name": "Killathoragal",
+    "taluk": "Ramdurg",
+    "files": [
+      "killathoragal.jpg"
+    ]
+  },
+  "nidasoshi-durdhundeshwar-matha": {
+    "name": "Nidasoshi Durdhundeshwar Matha",
+    "taluk": "Hukkeri",
+    "files": [
+      "nidasoshi-durdhundeshwar-matha.jpg"
+    ]
+  },
+  "jodu-gummata-hukkeri": {
+    "name": "Jodu Gummata, Hukkeri",
+    "taluk": "Hukkeri",
+    "files": [
+      "jodu-gummata-hukkeri.jpg"
+    ]
+  },
+  "mudaga": {
+    "name": "Mudaga",
+    "taluk": "Hukkeri",
+    "files": [
+      "mudaga.jpg"
+    ]
+  },
+  "sonnatti": {
+    "name": "Sonnatti",
+    "taluk": "Hukkeri",
+    "files": [
+      "sonnatti.jpg"
+    ]
+  },
+  "hidkal-dam": {
+    "name": "Hidkal Dam",
+    "taluk": "Hukkeri",
+    "files": [
+      "hidkal-dam.jpg"
+    ]
+  },
+  "sankeshwar": {
+    "name": "Sankeshwar",
+    "taluk": "Hukkeri",
+    "files": [
+      "sankeshwar.jpg"
+    ]
+  },
+  "yamanakamaradi": {
+    "name": "Yamanakamaradi",
+    "taluk": "Hukkeri",
+    "files": [
+      "yamanakamaradi.jpg"
+    ]
+  },
+  "daddi": {
+    "name": "Daddi",
+    "taluk": "Hukkeri",
+    "files": [
+      "daddi.jpg"
+    ]
+  },
+  "badakundri": {
+    "name": "Badakundri",
+    "taluk": "Hukkeri",
+    "files": [
+      "badakundri.jpg"
+    ]
+  },
+  "ammanagi": {
+    "name": "Ammanagi",
+    "taluk": "Hukkeri",
+    "files": [
+      "ammanagi.jpg"
+    ]
+  },
+  "hattargi": {
+    "name": "Hattargi",
+    "taluk": "Hukkeri",
+    "files": [
+      "hattargi.jpg"
+    ]
+  },
+  "chinchali": {
+    "name": "Chinchali",
+    "taluk": "Raibag",
+    "files": [
+      "chinchali.jpg"
+    ]
+  },
+  "mugalakhod": {
+    "name": "Mugalakhod",
+    "taluk": "Raibag",
+    "files": [
+      "mugalakhod.jpg"
+    ]
+  },
+  "kudachi": {
+    "name": "Kudachi",
+    "taluk": "Raibag",
+    "files": [
+      "kudachi.jpg"
+    ]
+  },
+  "alakanur": {
+    "name": "Alakanur",
+    "taluk": "Raibag",
+    "files": [
+      "alakanur.jpg"
+    ]
+  },
+  "savasuddi": {
+    "name": "Savasuddi",
+    "taluk": "Raibag",
+    "files": [
+      "savasuddi.jpg"
+    ]
+  },
+  "harugeri": {
+    "name": "Harugeri",
+    "taluk": "Raibag",
+    "files": [
+      "harugeri.jpg"
+    ]
+  },
+  "yalparahatti": {
+    "name": "Yalparahatti",
+    "taluk": "Raibag",
+    "files": [
+      "yalparahatti.jpg"
+    ]
+  },
+  "paramanandawadi": {
+    "name": "Paramanandawadi",
+    "taluk": "Raibag",
+    "files": [
+      "paramanandawadi.jpg"
+    ]
+  },
+  "rajawada": {
+    "name": "Rajawada",
+    "taluk": "Raibag",
+    "files": [
+      "rajawada.jpg"
+    ]
+  },
+  "koligudda": {
+    "name": "Koligudda",
+    "taluk": "Raibag",
+    "files": [
+      "koligudda.jpg"
+    ]
+  },
+  "athani": {
+    "name": "Athani",
+    "taluk": "Athani",
+    "files": [
+      "athani-1.jpg",
+      "athani-2.jpg",
+      "athani-3.jpg"
+    ]
+  },
+  "ramateertha": {
+    "name": "Ramateertha",
+    "taluk": "Athani",
+    "files": [
+      "ramateertha.jpg"
+    ]
+  },
+  "kokatanur": {
+    "name": "Kokatanur",
+    "taluk": "Athani",
+    "files": [
+      "kokatanur-1.jpg",
+      "kokatanur-2.jpg"
+    ]
+  },
+  "saptasagar": {
+    "name": "Saptasagar",
+    "taluk": "Athani",
+    "files": [
+      "saptasagar.jpg"
+    ]
+  },
+  "satti": {
+    "name": "Satti",
+    "taluk": "Athani",
+    "files": [
+      "satti-1.jpg",
+      "satti-2.jpg"
+    ]
+  },
+  "khilegaon": {
+    "name": "Khilegaon",
+    "taluk": "Kagwad",
+    "files": [
+      "khilegaon.jpg"
+    ]
+  },
+  "mangasuli": {
+    "name": "Mangasuli",
+    "taluk": "Kagwad",
+    "files": [
+      "mangasuli.jpg"
+    ]
+  },
+  "kagwad": {
+    "name": "Kagwad",
+    "taluk": "Kagwad",
+    "files": [
+      "kagwad.jpg"
+    ]
+  },
+  "parate": {
+    "name": "Parate",
+    "taluk": "Chikkodi",
+    "files": [
+      "parate.jpg"
+    ]
+  },
+  "yaksamba": {
+    "name": "Yaksamba",
+    "taluk": "Chikkodi",
+    "files": [
+      "yaksamba.jpg"
+    ]
+  },
+  "kerur": {
+    "name": "Kerur",
+    "taluk": "Chikkodi",
+    "files": [
+      "kerur.jpg"
+    ]
+  },
+  "sadalga": {
+    "name": "Sadalga",
+    "taluk": "Chikkodi",
+    "files": [
+      "sadalga.jpg"
+    ]
+  },
+  "kothali": {
+    "name": "Kothali",
+    "taluk": "Chikkodi",
+    "files": [
+      "kothali.jpg"
+    ]
+  },
+  "yadur": {
+    "name": "Yadur",
+    "taluk": "Chikkodi",
+    "files": [
+      "yadur.jpg"
+    ]
+  },
+  "nej": {
+    "name": "Nej",
+    "taluk": "Chikkodi",
+    "files": [
+      "nej.jpg"
+    ]
+  },
+  "sendur": {
+    "name": "Sendur",
+    "taluk": "Nippani",
+    "files": [
+      "sendur.jpg"
+    ]
+  },
+  "nippani-wada": {
+    "name": "Nippani Wada",
+    "taluk": "Nippani",
+    "files": [
+      "nippani-wada.jpg"
+    ]
+  },
+  "sthavanidhi": {
+    "name": "Sthavanidhi",
+    "taluk": "Nippani",
+    "files": [
+      "sthavanidhi.jpg"
+    ]
+  },
+  "adi": {
+    "name": "Adi",
+    "taluk": "Nippani",
+    "files": [
+      "adi.jpg"
+    ]
+  }
+}

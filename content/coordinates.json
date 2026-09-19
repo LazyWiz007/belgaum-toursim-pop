@@ -1,0 +1,713 @@
+{
+  "adi": {
+    "lat": 16.49462,
+    "lng": 74.37185,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Adi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "alakanur": {
+    "lat": 16.49162,
+    "lng": 74.77413,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Raibag, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~18 km from Raibag, geocoded 0.0 km straight-line"
+  },
+  "ammanagi": {
+    "lat": 16.29209,
+    "lng": 74.55364,
+    "source": "osm",
+    "confidence": "high",
+    "query": "Ammanagi, Hukkeri taluk, Belagavi district, Karnataka",
+    "osmType": "village"
+  },
+  "ankalagi": {
+    "lat": 15.73035,
+    "lng": 74.59271,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Ankalagi, Belagavi, Karnataka",
+    "osmType": "village",
+    "note": "stated ~29 km from Gokak, geocoded 54.6 km straight-line"
+  },
+  "arabhavi": {
+    "lat": 16.21936,
+    "lng": 74.82132,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Arabhavi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "asoga": {
+    "lat": 15.62614,
+    "lng": 74.48213,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Asoga, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "athani": {
+    "lat": 16.727,
+    "lng": 75.06314,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Athani, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "badakundri": {
+    "lat": 16.23086,
+    "lng": 74.60298,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Hukkeri, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~10 km from Hukkeri, geocoded 0.0 km straight-line"
+  },
+  "bailhongal-kittur-rani-chennamma-samadhi": {
+    "lat": 15.81642,
+    "lng": 74.85687,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Bailhongal, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "belawadi": {
+    "lat": 15.71834,
+    "lng": 74.92098,
+    "source": "osm",
+    "confidence": "high",
+    "query": "Belawadi, Bailhongal taluk, Belagavi district, Karnataka",
+    "osmType": "centre"
+  },
+  "chachadi": {
+    "lat": 15.92207,
+    "lng": 74.86061,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Chachadi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "chinchali": {
+    "lat": 16.56547,
+    "lng": 74.81567,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Chinchali, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "chorla": {
+    "lat": 15.65961,
+    "lng": 74.14434,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Chorla, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "daddi": {
+    "lat": 16.06433,
+    "lng": 74.43894,
+    "source": "osm",
+    "confidence": "high",
+    "query": "Daddi, Hukkeri taluk, Belagavi district, Karnataka",
+    "osmType": "village"
+  },
+  "degaonvi": {
+    "lat": 15.59933,
+    "lng": 74.78789,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Kittur, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "deshanur": {
+    "lat": 15.81642,
+    "lng": 74.85687,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Bailhongal, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "dhupadal-bird-sanctuary": {
+    "lat": 16.1693,
+    "lng": 74.82243,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Gokak, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "doddmallur-gudda-ashokavana-shiva-statue": {
+    "lat": 15.94495,
+    "lng": 75.29678,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Ramdurg, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "godachi": {
+    "lat": 16.00804,
+    "lng": 75.19583,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Godachi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "godachinmalki-falls": {
+    "lat": 16.1693,
+    "lng": 74.82243,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Gokak, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "gokak-falls": {
+    "lat": 16.19238,
+    "lng": 74.77699,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Gokak Falls, Belagavi, Karnataka",
+    "osmType": "waterfall"
+  },
+  "halasi": {
+    "lat": 15.53866,
+    "lng": 74.58614,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Halasi, Belagavi, Karnataka",
+    "osmType": "centre"
+  },
+  "hanabarahatti": {
+    "lat": 15.94628,
+    "lng": 74.78073,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Hanabarahatti, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "handibadaganatha-matha": {
+    "lat": 15.63878,
+    "lng": 74.5061,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Khanapur, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~45 km from Khanapur, geocoded 0.0 km straight-line"
+  },
+  "harugeri": {
+    "lat": 16.51679,
+    "lng": 74.95182,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Harugeri, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "hattargi": {
+    "lat": 16.12841,
+    "lng": 74.51642,
+    "source": "osm",
+    "confidence": "high",
+    "query": "Hattargi, Hukkeri taluk, Belagavi district, Karnataka",
+    "osmType": "college"
+  },
+  "hidkal-dam": {
+    "lat": 16.23086,
+    "lng": 74.60298,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Hukkeri, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "hooli": {
+    "lat": 15.76582,
+    "lng": 75.11658,
+    "source": "osm",
+    "confidence": "high",
+    "query": "Hooli, Saundatti taluk, Belagavi district, Karnataka",
+    "osmType": "clinic",
+    "note": "stated ~9 km from Saundatti, geocoded 0.2 km straight-line"
+  },
+  "jodu-gummata-hukkeri": {
+    "lat": 16.23086,
+    "lng": 74.60298,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Hukkeri, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "kagwad": {
+    "lat": 16.69608,
+    "lng": 74.71872,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Kagwad, Belagavi, Karnataka",
+    "osmType": "centre"
+  },
+  "kakati-fort": {
+    "lat": 15.93267,
+    "lng": 74.52555,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Kakati, Belagavi, Belagavi, Karnataka",
+    "osmType": "village",
+    "note": "stated ~42 km from Kakati, geocoded 0.0 km straight-line"
+  },
+  "kakkeri": {
+    "lat": 15.48535,
+    "lng": 74.71699,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Kakkeri, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "kallolli": {
+    "lat": 16.1693,
+    "lng": 74.82243,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Gokak, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~11 km from Gokak, geocoded 0.0 km straight-line"
+  },
+  "kamal-basadi": {
+    "lat": 15.85801,
+    "lng": 74.52139,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Kamal, Belagavi, Belagavi, Karnataka",
+    "osmType": "place_of_worship"
+  },
+  "kapileshwar-temple": {
+    "lat": 15.85727,
+    "lng": 74.50693,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Belagavi, Belagavi, Karnataka",
+    "osmType": "city"
+  },
+  "kasamalagi": {
+    "lat": 15.57935,
+    "lng": 74.68188,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Kasamalagi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "kerur": {
+    "lat": 16.46658,
+    "lng": 74.6431,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Kerur, Belagavi, Karnataka",
+    "osmType": "bank"
+  },
+  "khilegaon": {
+    "lat": 16.93132,
+    "lng": 74.97123,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Khilegaon, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "killathoragal": {
+    "lat": 15.94495,
+    "lng": 75.29678,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Ramdurg, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "kittur-fort": {
+    "lat": 15.59933,
+    "lng": 74.78789,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Kittur, Karnataka",
+    "osmType": "town"
+  },
+  "kittur-rani-chennamma-zoo-bhutaramanahatti": {
+    "lat": 15.85727,
+    "lng": 74.50693,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Belagavi, Belagavi, Karnataka",
+    "osmType": "city",
+    "note": "stated ~15 km from Belagavi, geocoded 0.0 km straight-line"
+  },
+  "kokatanur": {
+    "lat": 16.727,
+    "lng": 75.06314,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Athani, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "koligudda": {
+    "lat": 16.56708,
+    "lng": 74.99245,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Koligudda, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "konnur": {
+    "lat": 16.20177,
+    "lng": 74.74898,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Konnur, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "kothali": {
+    "lat": 16.42341,
+    "lng": 74.50593,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Kothali, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "krishnapur": {
+    "lat": 15.56318,
+    "lng": 74.27339,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Krishnapur, Belagavi, Karnataka",
+    "osmType": "hamlet",
+    "note": "stated ~9 km from Krishnapur, geocoded 0.0 km straight-line"
+  },
+  "kudachi": {
+    "lat": 16.62802,
+    "lng": 74.85326,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Kudachi, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "kulagod": {
+    "lat": 16.1693,
+    "lng": 74.82243,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Gokak, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~32 km from Gokak, geocoded 0.0 km straight-line"
+  },
+  "mangasuli": {
+    "lat": 16.73272,
+    "lng": 74.83544,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Mangasuli, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "masaguppi": {
+    "lat": 16.1693,
+    "lng": 74.82243,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Gokak, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~22 km from Gokak, geocoded 0.0 km straight-line"
+  },
+  "mudaga": {
+    "lat": 16.23086,
+    "lng": 74.60298,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Hukkeri, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~30 km from Hukkeri, geocoded 0.0 km straight-line"
+  },
+  "mudakavi": {
+    "lat": 15.96903,
+    "lng": 75.38493,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Mudakavi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "mugalakhod": {
+    "lat": 16.49162,
+    "lng": 74.77413,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Raibag, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "munavalli-panchalingeshwar-temple": {
+    "lat": 15.76718,
+    "lng": 75.11748,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Saundatti, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~14 km from Saundatti, geocoded 0.0 km straight-line"
+  },
+  "nagaragali": {
+    "lat": 15.41616,
+    "lng": 74.61163,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Nagaragali, Belagavi, Karnataka",
+    "osmType": "village",
+    "note": "stated ~4 km from Nagaragali, geocoded 0.0 km straight-line"
+  },
+  "nandgad": {
+    "lat": 15.63878,
+    "lng": 74.5061,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Khanapur, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~14 km from Khanapur, geocoded 0.0 km straight-line"
+  },
+  "naviluteertha": {
+    "lat": 15.76718,
+    "lng": 75.11748,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Saundatti, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "nej": {
+    "lat": 16.42653,
+    "lng": 74.58613,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Chikkodi, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~20 km from Chikkodi, geocoded 0.0 km straight-line"
+  },
+  "nidasoshi-durdhundeshwar-matha": {
+    "lat": 16.23086,
+    "lng": 74.60298,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Hukkeri, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "nippani-wada": {
+    "lat": 16.40204,
+    "lng": 74.38424,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Nippani, Nippani, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "pant-balekundri-kshetra": {
+    "lat": 15.85727,
+    "lng": 74.50693,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Belagavi, Belagavi, Karnataka",
+    "osmType": "city"
+  },
+  "paramanandawadi": {
+    "lat": 16.59086,
+    "lng": 74.91772,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Paramanandawadi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "parasgad": {
+    "lat": 15.80563,
+    "lng": 75.1018,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Parasgad, Belagavi, Karnataka",
+    "osmType": "administrative"
+  },
+  "parate": {
+    "lat": 16.42653,
+    "lng": 74.58613,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Chikkodi, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~10 km from Chikkodi, geocoded 0.0 km straight-line"
+  },
+  "parwad": {
+    "lat": 15.63878,
+    "lng": 74.5061,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Khanapur, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "post-office-museum-the-iconic-postman-circle-statue": {
+    "lat": 15.85727,
+    "lng": 74.50693,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Belagavi, Belagavi, Karnataka",
+    "osmType": "city"
+  },
+  "rajahamsagad-fort": {
+    "lat": 15.75727,
+    "lng": 74.52642,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Rajahamsagad, Belagavi, Belagavi, Karnataka",
+    "osmType": "peak"
+  },
+  "rajawada": {
+    "lat": 16.39991,
+    "lng": 74.38169,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Rajawada, Belagavi, Karnataka",
+    "osmType": "castle"
+  },
+  "ramateertha": {
+    "lat": 16.727,
+    "lng": 75.06314,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Athani, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "sadalga": {
+    "lat": 16.42653,
+    "lng": 74.58613,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Chikkodi, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~17 km from Chikkodi, geocoded 0.0 km straight-line"
+  },
+  "sangolli-rayanna-rock-garden": {
+    "lat": 15.59933,
+    "lng": 74.78789,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Kittur, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~15 km from Kittur, geocoded 0.0 km straight-line"
+  },
+  "sankeshwar": {
+    "lat": 16.25918,
+    "lng": 74.48533,
+    "source": "osm",
+    "confidence": "high",
+    "query": "Sankeshwar, Hukkeri taluk, Belagavi district, Karnataka",
+    "osmType": "bus_station"
+  },
+  "saptasagar": {
+    "lat": 16.727,
+    "lng": 75.06314,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Athani, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~16 km from Athani, geocoded 0.0 km straight-line"
+  },
+  "satti": {
+    "lat": 16.57494,
+    "lng": 75.0839,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Satti, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "saundatti-fort": {
+    "lat": 15.76723,
+    "lng": 75.11554,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Saundatti, Saundatti, Belagavi, Karnataka",
+    "osmType": "place_of_worship"
+  },
+  "saundatti-yellamma": {
+    "lat": 15.76718,
+    "lng": 75.11748,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Saundatti, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "savalagi": {
+    "lat": 16.21674,
+    "lng": 74.7018,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Savalagi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "savasuddi": {
+    "lat": 16.40499,
+    "lng": 74.87934,
+    "source": "osm",
+    "confidence": "medium",
+    "query": "Savasuddi, Belagavi, Karnataka",
+    "osmType": "village"
+  },
+  "sendur": {
+    "lat": 16.40204,
+    "lng": 74.38424,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Nippani, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~10 km from Nippani, geocoded 0.0 km straight-line"
+  },
+  "shabari-kolla": {
+    "lat": 15.94495,
+    "lng": 75.29678,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Ramdurg, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "sirasangi": {
+    "lat": 15.76718,
+    "lng": 75.11748,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Saundatti, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~20 km from Saundatti, geocoded 0.0 km straight-line"
+  },
+  "sonnatti": {
+    "lat": 16.23086,
+    "lng": 74.60298,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Hukkeri, Belagavi, Karnataka",
+    "osmType": "town",
+    "note": "stated ~10 km from Hukkeri, geocoded 0.0 km straight-line"
+  },
+  "sri-gangambike-kshetra": {
+    "lat": 15.59933,
+    "lng": 74.78789,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Kittur, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "sri-mavuli-devi-temple-kankumbi": {
+    "lat": 15.63878,
+    "lng": 74.5061,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Khanapur, Belagavi, Karnataka",
+    "osmType": "town"
+  },
+  "sri-ramakrishna-ashram": {
+    "lat": 15.85727,
+    "lng": 74.50693,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Belagavi, Belagavi, Karnataka",
+    "osmType": "city"
+  },
+  "sri-sogal-kshetra": {
+    "lat": 15.76718,
+    "lng": 75.11748,
+    "source": "osm",
+    "confidence": "taluk-only",
+    "query": "Saundatti, Belagavi, Karnataka",
+    "osmType": "town"
+  }
+}

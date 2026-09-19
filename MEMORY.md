@@ -1,0 +1,1012 @@
+# MEMORY.md — Belagavi District Tourism Website
+
+Living record of this project. Read at the start of every session, updated as work
+happens. Rules live in `CLAUDE.md` §2.
+
+---
+
+## Project Snapshot
+
+Tourism website for **Belagavi district, Karnataka**. Client: Karnataka Tourism
+Department, via Dharma. Purpose: present the district's destinations, heritage,
+culture, festivals, food and travel information to prospective visitors.
+
+**Current stage (2026-09-19):** homepage built; **Ask Belagavi is live** against
+Claude Opus 5 and answering from all 101 destinations; a **public MCP server**
+runs at `/api/mcp` with five tools. Location-aware itineraries and Google Maps
+links work. Next.js + Tailwind v4, typechecks and production-builds clean.
+
+The homepage is hero carousel, Top Experiences, Plan Your Trip, Heritage and
+Events & Stories. Every other *page* (per-destination, heritage, events,
+stories, plan sub-pages, search) is not started — the homepage links to them
+and they are dead today.
+
+**Waiting on:** a `GOOGLE_MAPS_API_KEY` for accurate geocoding, live
+restaurant lookup and traffic-aware drive times. Everything degrades cleanly
+without it.
+
+---
+
+## Concept & Positioning
+
+**"The district unfolds."** The page behaves like a slow camera move rather than a
+stack of sections. The hero holds you inside one place at a time; the scroll opens
+onto ivory, where photography runs off the right edge in an arch-masked carousel
+that reads as a colonnade rather than a grid of cards.
+
+- Deliberately *not* a government portal. No card grids, no stock imagery.
+- Photography and natural light are the dominant visual language. Green and gold
+  are accents only.
+- Tone: unhurried, factual, quietly confident. No marketing superlatives.
+
+---
+
+## Design System
+
+**Palette** (Tailwind v4 `@theme` tokens in `app/globals.css`):
+
+| Token | Hex | Role |
+|---|---|---|
+| `--color-ivory` | `#F5F1E7` | The page. Dominant surface. |
+| `--color-forest` | `#173A2A` | Scrims, nav-on-scroll, Ask Belagavi pill |
+| `--color-ghats` | `#2F5D3A` | Secondary green |
+| `--color-moss` | `#64734A` | Muted labels, secondary headings |
+| `--color-turmeric` | `#D4A72C` | Accent **only** — hairlines, active states, arrows |
+| `--color-warm` | `#E6C45F` | Kickers over photography |
+| `--color-sandstone` | `#B99A70` | Hairline rules on ivory |
+| `--color-charcoal` | `#18201B` | Body text |
+
+**Type:** Cormorant Garamond (serif — destination names, headings, editorial) and
+Manrope (sans — nav, descriptions, labels, all UI), via `next/font/google`. Sizes
+and weights are in the scale below. Kannada (`Noto Sans Kannada`) is **not** wired
+up yet — the language toggle is a UI placeholder.
+
+**Motion:** one shared easing, `--ease-cine: cubic-bezier(0.16, 1, 0.3, 1)`.
+Everything respects `prefers-reduced-motion`, including hero autoplay and Ken Burns.
+
+**The Patterns are structural, not decoration.** The six artboards in `Patterns/`
+are ivory line art on transparency — a lotus, a mandala medallion, a leafy vine, a
+temple arch. They are used as: an arch **CSS mask** on every carousel card (so an
+image reads as a considered object with no border, and a row reads as a
+colonnade), a vine **section divider**, and low-opacity **hover watermarks**.
+The arch SVG's viewBox must match the card's aspect ratio — it stretches, so a
+mismatched orientation turns it into a blob. It is 3:4 today.
+
+**Cards are borderless by rule.** No border, no shadow, no card background
+anywhere — the arch mask gives a card its shape instead. The hover state carries
+the design: image push (1.06 over 900ms), a turmeric rule drawing under the whole
+card, a district motif surfacing in the corner, the title lifting, "Explore →"
+rising, and every sibling card dropping to 50% opacity so the row focuses like
+a lens.
+
+**Type scale** (raised after the first pass read as too thin and small — nothing
+on the homepage uses `font-light` any more):
+
+| Role | Size | Weight |
+|---|---|---|
+| Body base | 1.0625rem | 400 |
+| `.label` (nav, kickers, numerals) | 0.75rem | 600 |
+| Hero destination name | clamp(2.5rem, 4.4vw, 3.75rem) | 500 |
+| Hero description | 1.125rem | 500 |
+| Section heading | clamp(2.5rem, 5.2vw, 4rem) | 500 |
+| Card title | 1.65rem | 500 |
+| Card summary | 0.9375rem | 400 |
+
+Ivory type over photography also carries a soft `text-shadow` — weight alone
+was not enough on bright daylight frames.
+
+---
+
+## Site Structure
+
+Homepage only, at `app/page.tsx`:
+
+1. `Nav` — fixed, transparent over the hero, ivory once past it
+2. `HeroCarousel` — 100vw × 100svh, 5 slides, 7s dwell
+3. `TopExperiences` — category index + horizontal card carousel
+4. `PlanYourTrip` — full-bleed forest band over photography; 5 entry points
+   + a featured itinerary card. The only dark section on the page.
+5. `Heritage` — image running off the left edge, sourced copy on ivory
+6. `EventsStories` — heading left, three cards right, date badges
+7. `AskBelagavi` — floating assistant, bottom-right
+
+Nav links (`Explore / Plan Your Trip / Experiences / Events / Stories / About`)
+are anchors to sections that don't exist yet. Destination links point at
+`/explore/<slug>`, which is **not built** — these are dead links today.
+
+---
+
+## Tech Stack
+
+| Choice | Why |
+|---|---|
+| **Next.js 15 (App Router) + TypeScript** | Route Handlers give a first-class streaming endpoint in the same repo for the phase-2 chatbot — no separate backend, no CORS. This was the deciding factor over static HTML. |
+| **Tailwind v4** | `@theme` tokens keep the palette in one place; no config file needed. |
+| **`motion`** (framer-motion) | Installed, currently unused — CSS transitions covered everything so far. Remove if it stays unused. |
+| **`sharp`** | Build-time image pipeline. Not `next/image` — see below. |
+| **`@anthropic-ai/sdk`** 0.127 | The chat backend. Called directly — no provider abstraction, so prompt caching and tool use stay reachable. |
+| **`mcp-handler`** 2.2 + **`@modelcontextprotocol/server`** 2.0 + **`zod`** 4 | The public MCP server. `mcp-handler` returns a Web-standard handler, so it mounts in a Next.js Route Handler; the MCP SDK's own HTTP transport is Express-shaped and does not. |
+| **Own `<picture>` over `next/image`** | The pipeline already emits exactly the widths and formats wanted; running them through the optimiser again would re-encode finished work. |
+
+**Deliberately NOT used:** the Vercel AI SDK or any provider abstraction — a
+wrapper buys a `useChat` hook and costs direct access to prompt caching, which
+is the entire cost model here. Also not used: `@vercel/mcp-adapter`, stale
+since Feb 2026.
+
+**No vector database.** The whole corpus is ~13,900 tokens against a 1M context
+window, so it sits in a cache-controlled system prompt. The model sees all 111
+places at once and can compare them, which retrieval could not do.
+
+---
+
+## Content & Assets
+
+### The pipeline
+`npm run media` reads a **hand-curated** list (`scripts/media-manifest.mjs` — not a
+glob) and emits AVIF + WebP at 640/1280/1920/2560 into `public/media/`, plus a 24px
+blur placeholder, writing `content/media.generated.ts`. Originals are never touched.
+
+**Quality falls as width rises** (AVIF 70→40). A flat quality left 1920px heroes at
+~660 KB; these aerials are detailed enough that it mattered. Largest hero is now
+~490 KB at 1920, most under 300 KB; typical delivery is the 1280 derivative.
+
+### What's in the archive
+- `photos/` — 195 images, 40 folders, **1.1 GB**. Best are 8064×4536 drone frames
+  and 6000×4000 DSLR work (single files up to 38 MB).
+- `bmgtrsm ALL videos/` — 30 named MP4s, **9.3 GB**, 104–722 MB each. Unusable on
+  the web without transcoding; ffmpeg is not installed on this machine.
+- Loose root JPGs are only 900×620–1700×950 — **too small for a full-screen hero**.
+- `Patterns/` — 6× 1000×1000 PNGs (see Design System).
+- `karnataka toursim logo.png` — official mark, 2170×725. The pipeline emits it
+  to `public/brand/logo.png` + `@2x`. Never recoloured or cropped; its
+  "Department of Tourism" line is near-black, so the nav sits it on an ivory
+  plate instead of inverting it.
+
+### Asset gaps — real findings, need the department
+1. **Not every photo is publishable.** Rejected during curation: Shabari Valley
+   (powerlines, parked motorbikes), the Savadatti town aerial (corrugated roofs,
+   clutter). Curation is a required step for any new section.
+2. **Nature is the thinnest category.** The district's headline nature sites —
+   Gokak Falls, Godachinmalki/Markandeya Falls, Naviluteertha, Dhupadal Bird
+   Sanctuary — are all in the department's list but have **no stills** in `photos/`.
+   There is video (`Falls.mp4`, `Gokak 1.mp4`). Nature currently runs on Sogal,
+   Shabari Valley, Durga Doud and farmland.
+3. **No cafe photography exists** — hence Food & Flavours (see Decision Log).
+4. **7 of 19 destinations are unsourced** (see below).
+5. **Photography rights/credits are still unconfirmed** for everything in `photos/`.
+
+### Content sourcing rule
+`content/destinations.ts` carries a `sourced: boolean` on every entry. `true` means
+the fact came from `Belagavi_District_New_Tourist_Places_English_Official (1).pdf`.
+`false` means photography exists but the department's list has no entry — copy
+describes only what the photograph shows, factual fields are `null`, and a `todo`
+names what to confirm. **Unsourced entries carry an explicit instruction into the
+chatbot corpus telling it not to state timings, fees or history for them.**
+
+Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
+`shabari-valley`, `durga-doud` (plus the non-destination food/craft entries).
+
+---
+
+## Progress Log
+
+### 2026-09-20 — masthead wordmark shadow removed
+
+The `textShadow` that keeps the nav legible over the hero was set on the
+`<nav>` element, so it **inherited** into the masthead and put a dark halo
+behind dark green type on the wordmark's own light plate. `Masthead.tsx` has
+always documented "no shadow"; it simply could not escape its parent.
+
+Moved the shadow off the container and onto the two things that are actually
+bare text over photography — the link row and the utilities. Verified:
+wordmark and tagline compute `text-shadow: none`, nav links keep theirs.
+
+### 2026-09-20 — the PDF had photographs all along: 20 → 108 illustrated
+
+**My error, caught by the user.** The official PDF's table has six columns.
+`scripts/extract-destinations.mjs` reads five. The sixth is headed
+`ಛಾಯಾಚಿತ್ರ (Photographs)` and holds **109 embedded images**, roughly one per
+place. I ran `pdftotext` against that file for months and never once checked
+it for images, and meanwhile built an entire typeset-plaque design around a
+scarcity that was not real.
+
+**`scripts/extract-pdf-photos.mjs`** (`npm run photos`) now pulls them out.
+
+**Mapping is by name, not position.** Images are *not* 1:1 with rows — seven
+of thirty pages disagree, because some places carry two photographs and some
+rows straddle a page break. Assigning the Nth image to the Nth row would
+slide out of alignment and caption the wrong temple, which is worse than no
+photograph at all. Instead each image is matched to the row band containing
+its vertical centre (via `pdftohtml -xml`, which gives image coordinates),
+and that row is then **identified by reading its Tourist Place cell** and
+slugifying it exactly as the text extractor does. Geometry finds the row;
+the name proves it.
+
+Result: **101 rows found — exactly the known row count — 101 identified,
+100 of 101 destinations matched, 108 images written.**
+
+**Verified against an independent source.** The PDF's `st-marys-church`
+photograph is unmistakably the same building as the one curated by hand from
+`photos/Church/` earlier the same day, shot from the other side. Also
+spot-checked `gokak-falls` (waterfall with the hanging bridge) and
+`kamal-basadi` (matches the raw page-1 row-1 image).
+
+**Coverage: 20 → 108 of 111.** Every taluk that had zero photographs is now
+complete. The three remaining are honest gaps: `krishnapur` (page 17 has
+three images for four rows — the department simply did not include one),
+plus `sri-kshetra` and `western-ghats`, which exist only as hero footage.
+
+**Cards only, by decision.** These are thumbnails — 225–735px, averaging
+~500, and *none* reaches 1280. They are fine on a card and would look poor
+stretched across a full-bleed hero, so `Destination` gained a separate
+`officialPhoto` field and a `cardImage()` helper. `DestinationHero` still
+reads `media` alone, so a destination needs high-resolution photography of
+its own before it gets a photographic banner; otherwise the plaque stands.
+The plaque design was not wasted — it still carries three destinations and
+every future gap.
+
+**Zero corpus change.** `officialPhoto` is not rendered into the prompt, and
+`check:corpus` still passes against the original golden hash.
+
+**A third-party watermark is baked into at least one departmental
+photograph** — `athani` carries `www.Roaring-India.com`. The department did
+not shoot everything in its own list. This materially sharpens the
+photography-rights open question: it is no longer only "may we use the
+client's photos", it is "did the client have the right to these".
+
+Also corrected: `/explore`, both taluk pages and `/about` were all counting
+only high-resolution photography and would have under-reported by 88.
+
+Verified: 145 pages build, `tsc` clean, `check:corpus` PASS, Athani taluk
+renders five photographs where the user's screenshot showed four plaques.
+
+### 2026-09-20 — a second source: karnatakatourism.org, and a real About page
+
+Read the department's own Belagavi pages
+(`karnatakatourism.org/en/destinations/belagavi`, plus About Us and the
+Kittur Utsava page) and used them to fill `/about` — which until now could
+only describe the site's provenance, because the 2024 PDF is a table of
+visitor counts and contains no narrative about the district at all.
+
+**New source recorded in `content/about.ts`.** Facts are re-expressed in our
+own words rather than pasted: their marketing voice is not this site's, and
+republishing another site's prose wholesale needs sign-off even when the
+publisher is the same client.
+
+**What it gave us:**
+- Belagavi was **Venugrama / Velugrama** — "bamboo village", for the *venu*
+  that grew here. Among Karnataka's oldest cities, largest by area, recorded
+  antiquity to the **2nd century AD**.
+- A **zone of cultural transition** between Karnataka, Maharashtra and Goa.
+- Rani Chennamma's 1824 revolt; the **39th Congress session, December 1924**,
+  the only one Gandhi presided over; the **Congress Well** that watered the
+  delegates.
+- **Visvesvaraya Technological University** is based here.
+- **Department contact details** — head office, phone and email. `/about`
+  had been explicitly asking for these; it now publishes them and asks only
+  for a *Belagavi district* office, which their site does not list.
+- **Transport**: Belagavi Airport (IXG) at Sambra 10–12 km out; Belagavi
+  (BGM) on the South Western Railway; highways to Bengaluru, Pune, Goa,
+  Hubballi. Fed into `/plan/how-to-reach` and `/plan/getting-around`, which
+  now show facts instead of only asking for them.
+
+**Two conflicts on their own site, both surfaced rather than resolved:**
+- **Best time to visit** — their Belagavi page says November to February,
+  the practical-advice panel on the same page says October to March.
+  `/plan/best-time` prints both, attributed, and notes the overlap is the
+  safe answer. Picking one would invent a certainty the source lacks.
+- **Kittur Utsava** — their event calendar lists **22–24 October 2026**;
+  their Kittur Utsava page says "around 23 to 25 October" and adds that the
+  schedule is announced locally. `content/events.ts` shows the calendar date
+  and flags the disagreement.
+
+**Photography.** Added two images from `photos/`:
+- `st-marys-church` — **this is one of the department's 101**, so a real
+  destination moved from plaque to photograph. Pictured count 19 → 20.
+- `belagavi-city` (City Ankonde) — the full-bleed band on `/about`.
+
+**An AI-generated image is sitting in the repo root.** `congress_well_park.jpg`
+is not a photograph: its signage reads "HISTOBIC CONGRESS WELL - 1SU4
+SESSION" and the Kannada is malformed — generative artefacts. It was the
+obvious illustration for the 1924 Congress story and I did not use it.
+`chennamma_circle.jpg` and `safa_masjid.jpg` were checked and **are** real.
+The other loose root images are unaudited. Nothing from `photos/` showed
+this problem.
+
+Also noted: `photos/V park` is a **commercial trampoline park**, not a civic
+garden — not suitable for a government heritage page without a policy on
+listing private venues.
+
+**The corpus guard earned itself.** Wiring St Mary's Church initially also
+overrode its `category` and `summary`, which are in the cached prompt —
+`check:corpus` failed with the new hash. Rather than accept the churn, the
+`CURATED` overlay's fields are now **all optional**, so an entry supplying
+only `media` changes nothing the model reads. Corpus is byte-identical to
+before (55,726 chars, same hash). **Curating photography is now free;
+only rewriting the department's words has a price.**
+
+Also fixed: `/about`'s stat list had an sr-only `<dt>` duplicating a visible
+label, so screen readers heard each figure's label twice. Now a proper
+`<dt>`/`<dd>` pair with `flex-col-reverse`.
+
+Verified: 145 pages build, `tsc` clean, `check:corpus` PASS against the
+original golden hash, all new routes 200, both seasons render on
+`/plan/best-time`.
+
+### 2026-09-20 — every link resolves: detail pages, content pages, chrome, SEO
+
+Completed P2–P6 of the approved plan. **The site went from 1 page and 16 dead
+links to 140 pages and none.**
+
+**P2 — destination and taluk pages.** 111 destination pages + 13 taluk pages
++ a taluk index, all statically generated, 687 B of page JS each. Each page
+carries the department's description as its editorial hero, the "about N km
+from X" fact hoisted from that description (50 of 101 match), visitor rank
+within the district, nearby places where measurable, and the rest of its
+taluk. `AskAbout` is the only client JS on the page.
+
+**The three coordinate states are enforced and verified.** A "Directions"
+button that delivers someone to a taluk town 18 km from the place is the
+worst thing this site could do, so:
+- 42 real points → Directions + Open in Maps + `geo` in JSON-LD
+- 44 taluk-only → **no Directions, no `geo`**, a Maps *search* instead, and a
+  sentence saying we hold a point for the town and not the place
+- 25 with no coordinate → same, worded for the absent case
+
+Verified across **all 44 taluk-only pages: zero violations**, and `geo`
+appears on exactly 42 pages — matching the rankable count exactly.
+
+**P3 — content pages.** `/plan` + 5 + the weekend itinerary, `/heritage`,
+`/events` + 2, `/stories`, `/about`. Each shows only sourced facts and a
+`ToBeConfirmed` block listing precisely what was asked of the department, so
+the block doubles as the brief. `/heritage` reuses the already-provenanced
+`HERITAGE` object; `/about` computes every figure from the data so none can
+drift. **No contact details were invented anywhere** — `/about` asks for them
+in the open instead.
+
+**P4 — chrome.** `Footer` (its real job: 13 taluk links on every page),
+`not-found.tsx` inheriting nav and footer and showing the three busiest
+places, and it also catches unknown `/explore/<slug>` via
+`dynamicParams = false`.
+
+**P5 — SEO.** `metadataBase` + title template, per-route `generateMetadata`,
+canonicals, `TouristAttraction` JSON-LD, `sitemap.ts` (no `lastModified` —
+the clock would churn it every build), `robots.ts` disallowing `/api/`.
+
+**Two bugs found by reading rendered output rather than trusting the code:**
+- **"2003K VISITORS"** on Chinchali — `Math.round(n/1000)` breaks past a
+  lakh, and Chinchali is in the Temples carousel, so this was live on the
+  homepage. New `lib/format.ts` uses the same Indian units as the full
+  figures: `51K`, `1.9 lakh`, `20 lakh`, `2.6 crore`.
+- The two Ramateerthas still collided in `<title>` because the photo-only one
+  has `taluk: null` and fell back to a bare name. Now falls back to the
+  district. **All 112 titles verified unique.**
+
+Also corrected: I read `.next-verify/…/explore.html` as rendered markup when
+it is the RSC flight payload, which made `data-photo` and `<picture>` look
+absent. The *served* HTML has 111 `<li data-place>`, 19 `<picture>` and 111
+headings — the no-JS claim holds.
+
+**Verified end to end:**
+- Crawl from 10 seeds: 105 URLs, 103×200 and exactly the 2 deliberate 404
+  probes. **Zero unintentional dead links.**
+- All **140 sitemap URLs return 200**, no duplicates.
+- **The assistant survives navigation** — typed a marker into Ask Belagavi on
+  `/explore`, clicked through to `/explore/adi`, marker still there. This was
+  the whole justification for moving it into the layout, now proven.
+- Footer: 13 taluk links, 5 plan links, **0 invented contact details**.
+- `npx tsc --noEmit` clean, `npm run verify` builds 140 pages,
+  `npm run check:corpus` passes against the golden hash.
+
+**Not done, and still needed:** `GOOGLE_MAPS_API_KEY` (would shrink the 44
+taluk-only coordinates, the biggest remaining quality gap); photography
+rights, which now matter more because 19 images are in Open Graph cards that
+third parties cache; Kannada; Lighthouse pass.
+
+### 2026-09-19 — /explore built: the other 92 destinations become visible
+
+The site showed 19 destinations; the assistant knew 111. Every fact for the
+other 92 was already in `content/destinations.generated.ts` with nowhere to
+render, and all 16 internal links on the homepage were 404s. Approved plan:
+`~/.claude/plans/i-like-what-is-linked-stallman.md`.
+
+**P0 — data layer (no visible change).**
+- **One `officialCategory` was corrupt and `trim()` does not fix it.**
+  `post-office-museum-…` held `"Heritage \uF0B7 \uF0B7 \uF0B7"` — three
+  U+F0B7 Symbol-font bullets from the PDF's private-use area. Verified
+  `.trim()` returns it unchanged. `cleanOfficialCategory()` strips
+  `[\uE000-\uF8FF]`, applied in `fromOfficial()` so website, corpus and MCP
+  all get the fix at once.
+- `byCategory` → **`picturedByCategory`**. It drops 92 of 111; a function
+  with the plain name sitting beside `allByCategory` would get called by
+  mistake within a month. Return type deliberately NOT widened.
+- Added `allByCategory`, `byTaluk`, `withPhotography`, `talukSlug`/
+  `talukFromSlug`; new `lib/relations.ts` and `lib/og.ts`; `MOTIF_CYCLE`
+  lifted into `Pattern.tsx`; `NEXT_PUBLIC_SITE_URL` in `.env.example`.
+- **`scripts/check-corpus.mts` now asserts a golden hash.** It only tested
+  determinism across five runs in one process, which by construction cannot
+  catch a commit that changes the bytes — the failure that costs every
+  visitor a cold cache. Corpus went 55,732 → 55,726 chars; new hash recorded.
+- `lib/geo.ts` and `lib/relations.ts` use relative imports so they run under
+  bare node, matching `lib/corpus.ts`.
+
+**P1 — `/explore`.** All 111 destinations, statically rendered, 2.25 kB of
+page JS and 30 kB gzipped HTML (my plan estimated 12 kB — it was optimistic;
+the RSC payload duplicates the markup. Homepage is 20 kB for 7 cards, so this
+is in proportion).
+
+- **The plaque.** 92 of 111 is the majority, so the photo-less treatment is
+  the design, not a fallback. Every cell is the same `mask-arch` 3:4 box —
+  photographs fill it with light, plaques with ink. Ground by category, every
+  third reversed to break up the 76-strong temples run.
+- **Taluk is the browse axis**, not category: the department classifies 62%
+  of the district as Heritage/Religious, so the four site categories split
+  76/17/14/4 and a category-first filter looks broken.
+- Filtering walks the server-rendered `<li>`s by ref setting `hidden` and
+  `order`. No destination data crosses into the client bundle, all 111 are in
+  the static HTML for crawlers and no-JS, and the URL round-trips.
+- Nav rewired to real routes; **the dead `EN / ಕನ್ನಡ` button removed** — on a
+  government site a language control that does nothing promises a Kannada
+  site that does not exist. Font stack stays loaded.
+- **`Nav` and `AskBelagavi` moved into `app/layout.tsx`.** Not for prefetch:
+  the App Router keeps a layout mounted across navigation, so a conversation
+  in progress survives a click through to another page.
+
+**Three things found by measuring rather than trusting the screen:**
+- The plaque's classification label was clipped by the arch's curve
+  ("…GE / RELIGIOUS"). The arch narrows sharply at the top; everything moved
+  into the lower inscription block.
+- The reversed plaque's 1px hairline rendered as a rectangle, not an arch —
+  masking a border is unreliable. Replaced with a `sandstone/15` ground, which
+  gives the arch silhouette for free and keeps cards borderless by rule.
+- A filtered URL appeared not to apply on load. The code was correct; the dev
+  server was serving a webpack chunk compiled before the rename, from a cache
+  corrupted when `.next` was deleted under a running server. Cleared and
+  restarted — filter and sort now apply on first paint.
+
+Verified: `npx tsc --noEmit` clean, `npm run verify` builds, `npm run
+check:corpus` passes. 111 cells (19 photographs, 92 plaques) present in the
+static HTML; 13 taluk links; 111 detail links; filter/sort/search and the
+guaranteed-empty state all behave; no horizontal overflow at 375.
+
+Still dead until P2/P3: `/explore/<slug>`, `/plan/*`, `/events/*`, `/stories`,
+`/heritage`, `/about`.
+
+### 2026-09-19 — Top Experiences rebuilt: alignment, edge fades, quick view
+
+User rejected the section as built: *"I did not like how this section has
+been done… Make good carousels, and when we have that particular section, it
+can be popped out… On the sides, maybe we can add some white gradient so it
+would look like it's coming from the clouds, and we don't have empty spaces
+when the cards are less."*
+
+**The real defect was alignment, and it was measurable.** At 1900px the
+heading began at x=182 (container inset) while the first card began at x=32
+(full-bleed track) — a **150px misalignment**. That is what made the section
+read as unconsidered. The track's left padding is now *measured* off a
+zero-width probe sitting at the container's content edge, not computed from
+`100vw`, because `100vw` includes the scrollbar and the container's inset
+does not. Verified: heading and first card both at 182px, and the last card
+now stops exactly on the container's right edge (1718px).
+
+**Cards resize to the category.** A fixed 24% basis suited Historic Places
+(7 cards) and left half a screen of empty ivory on the 4-card categories.
+`widthFor(count)` picks narrow / mid / wide, so all four categories now
+overflow and none has dead space. Verified per category at 1900px.
+
+**Edge fades** — ivory→transparent overlays on both sides of the track,
+each shown only when there is more to see in that direction. This is the
+"coming from the clouds" ask.
+
+**Cards now open instead of dead-linking.** Every card pointed at
+`/explore/<slug>`, which does not exist — 111 dead links. The card is now a
+button opening `QuickView`: the department's description verbatim, the 2024
+visitor count, Directions where coordinates are good enough, and **"Ask about
+this place"**, which hands the place to Ask Belagavi via `lib/ask-bus`. That
+last button is the point — it turns browsing into planning without retyping.
+This is the interpretation of "popped out"; confirm it is what was meant.
+
+**Two diagnoses I got wrong and corrected by measuring:**
+- Concluded `snap-mandatory` was pinning the track at scrollLeft 0. It was
+  not — the Browser pane was not compositing frames, so smooth-scroll
+  animations and `scroll` events were frozen. Both `mandatory` and
+  `proximity` reach the end identically; `snap-mandatory` was kept.
+- Read the mobile sheet as transparent from a screenshot. Computed styles
+  showed opaque ivory at the right size — the screenshot caught the
+  transition mid-flight.
+
+**Accessibility:** the modal traps Tab (verified with real key presses:
+Close → Ask about this place → Close, shift+Tab reverses, focus never leaves
+the panel), closes on Escape, restores body scroll, and is `inert` when shut.
+Reduced motion is already handled globally in `globals.css`.
+
+`npx tsc --noEmit` clean; `npm run verify` builds (homepage 37.4 kB /
+140 kB First Load JS).
+
+### 2026-09-19 — location-aware itineraries, Google Maps, tool loop
+
+**Ask Belagavi is live.** With `ANTHROPIC_API_KEY` set, verified against the
+real model: it answers from the corpus, refuses dates and fees it does not
+have, places Hampi outside the district, and plans inside a stated time
+budget including the return journey.
+
+**Measured, not assumed:** `cache_read=25146` on every request after the
+first, with only **~91 uncached input tokens** per question. The cache also
+**survives tool calls** — `toolCalls=2, cache_read=25146` — which was the
+check that mattered, because Google content entering the cached prefix would
+be both a cost bug and a terms breach.
+
+#### Coordinates
+
+`npm run geocode` (`scripts/geocode-destinations.mjs`) — Google Geocoding when
+a key is present, OpenStreetMap otherwise. District bounding box is the hard
+check; the distances 69 of 101 descriptions already state are a soft flag.
+`source: "manual"` entries are never overwritten.
+
+**OSM performed badly, and the numbers matter:** 86 of 101 resolved, but only
+6 high-confidence and **44 landed on the taluk town centre** — which is not
+the place. Those are excluded from distance ranking entirely, because a
+"nearest" list built on town centres would confidently send someone to the
+wrong village. **Only 42 of 111 destinations are currently rankable.** A
+Google key should fix most of that.
+
+#### Google Maps — and the terms that shaped the code
+
+Verified today: Geocoding 10,000 free/month then $5/1,000; Routes the same;
+**Places $32/1,000 after 5,000 free** — the SKU that can run up a bill.
+
+Two corrections to the initial assumption:
+- **Maps Grounding Lite** (`mapstools.googleapis.com`) is Google's product for
+  grounding an LLM, and is MCP-native. It gives places, weather and routes.
+- **It does NOT include live traffic.** Traffic-aware times need the Routes
+  API separately (`routingPreference: TRAFFIC_AWARE`).
+
+Terms with architectural consequences:
+- *"Google Maps Content is not cached by, stored by, or used to improve the
+  LLM."* Google results therefore arrive as tool results in `messages` and
+  **must never carry `cache_control`**. Nothing persists them.
+- **Attribution is mandatory** — appended to any reply that used Google data.
+- **Our MCP server does not proxy Google content**, only our own 101.
+  Redistributing it is not permitted.
+
+#### Architecture
+
+`/api/chat` is now a **tool loop** (`client.beta.messages.toolRunner`, streaming)
+with three static tools — `find_places_nearby`, `get_travel_time`,
+`get_weather`. The tool list must stay static: the cache prefix renders
+`tools` → `system` → `messages`, so a varying tool list would stop the corpus
+caching.
+
+The cost control is the tool *descriptions*: they state that the 101
+destinations need no lookup. Verified — an ordinary question logs
+`toolCalls=0`.
+
+Location arrives in the request body and becomes a **third system block after
+the cached corpus**, never before.
+
+#### Client
+
+- `UseMyLocation` — consent on tap only, never on load; coordinates rounded to
+  ~100 m; component state only, no storage; denial falls back to "which town
+  are you in".
+- `RichText` — renders markdown links as anchors, **allowlisted to
+  google.com/maps and our own paths**. An assistant that can emit arbitrary
+  clickable links on a government site is an open redirect with extra steps.
+- Mobile: full-height sheet (verified 812 = 812 at 375×812), 44×44 tap
+  targets, `enterKeyHint`.
+
+#### Fixed in review
+
+Text from consecutive tool turns ran together — "…laying out the day.Five
+hours from where you are". Now separated, and the prompt tells the model not
+to narrate that it is about to use a tool.
+
+**Blocked on the Google key:** real traffic times, live restaurant lookup, and
+a Google-quality geocode pass.
+
+### 2026-09-19 — AI backend + public MCP server + all 101 destinations
+
+**The content model went from 22 destinations (13 sourced) to 111 (101 official).**
+The department's PDF is 30 pages and lists 101 places across 13 taluks; we had
+been working from a fraction of it.
+
+`npm run content` (`scripts/extract-destinations.mjs`) extracts them:
+
+- Uses `pdftotext -bbox-layout` and clusters words by coordinate. Plain
+  `-layout` was tried first and **shears the text** — column positions shift
+  between pages, so fixed offsets splice the category through the description.
+- Column boundaries come from **each page's own header line**. Taking the
+  first matching word anywhere on the page silently dropped four rows: page 1's
+  title contains "…List of **Tourist** Places…" at x≈324, which was picked up
+  instead of the column heading at x≈132.
+- Page headers are skipped explicitly. Left in, they append to whichever row
+  spans the page break — which is how "Gokak Falls" became
+  "Gokak Falls Tourist Place".
+- **Asserts hard**: not 101 rows, or any empty name / sub-25-character
+  description, and it exits non-zero. This file is what the assistant believes;
+  a silent parse regression would teach it wrong things rather than break a build.
+
+**Two content layers now.** `content/destinations.generated.ts` is the verbatim
+official base, never hand-edited. `content/destinations.ts` is the editorial
+overlay (hand-written summaries, media slugs, site categories) keyed by
+**official** slug, plus ten photo-only entries the list does not cover. The
+overlay mapping had to be worked out by hand — almost none of the old slugs
+matched (`savadatti-fort` → `saundatti-fort`, `yellur-fort` →
+`rajahamsagad-fort`, `shantigiri` → `kothali`, `chinchli` → `chinchali`).
+
+Two deliberate non-mappings, found by checking rather than assuming:
+`museum` maps to nothing — the department lists a **Post Office** Museum, but
+our photography is of the District Museum, a different institution. And
+`western-ghats` is not one entry; the listed sites *within* the Ghats are.
+
+Corpus is now **~13,900 tokens** and still byte-deterministic.
+
+#### The chat backend — `app/api/chat/route.ts`
+
+`@anthropic-ai/sdk` (0.127.0) called directly, Node runtime, streaming plain
+text. `claude-opus-5`, overridable by `BELAGAVI_CHAT_MODEL`.
+
+The corpus goes in a **second** system block carrying
+`cache_control: {type:"ephemeral", ttl:"1h"}` — instructions first, corpus
+second, because caching is a prefix match and putting the volatile block ahead
+of the stable one means the cache never hits. Usage is logged per request so
+`cache_read_input_tokens` can be watched; **zero on a second question means the
+cost model is wrong**.
+
+Grounding rules are explicit in the prompt: answer only from the corpus; never
+state opening hours, fees, contacts or festival dates (the source has none);
+treat `sourced: false` entries as summary-only. A confident wrong answer sends
+a real person on a long drive.
+
+**Without a key the route returns 503** and `lib/chat-transport.ts` falls back
+to canned replies, with the panel labelled "Preview — not yet connected".
+Verified working.
+
+#### Rate limiting — `lib/rate-limit.ts`
+
+12 requests/minute per IP. **Ordering bug caught in testing:** the key check
+came first, so an unconfigured deployment had no limit at all and the limiter
+was untestable. Rate limiting now runs before everything — it is the cheapest
+thing in the handler. Verified: 12 through, then 429 with `retry-after: 60`,
+other IPs unaffected.
+
+**Still in-memory.** On serverless the real limit is `12/min × instances`.
+`/api/chat` spends money per request, so this needs Vercel KV or Upstash before
+public traffic. `check()` is the whole interface, so that swap is one file.
+
+#### Public MCP server — `app/api/mcp/route.ts`
+
+`mcp-handler@2.2.0` + `@modelcontextprotocol/server@2.0.0` + `zod@4.6.5`.
+Stateless Streamable HTTP, read-only, unauthenticated — it serves published
+government data and makes no model calls, so it costs bandwidth only.
+
+Chosen after checking npm rather than recalling: `@vercel/mcp-adapter` is stale
+(Feb 2026), and the MCP SDK's own `StreamableHTTPServerTransport` is
+Express-shaped so it does not fit a Next.js Route Handler. `mcp-handler` returns
+a Web-standard `(Request) => Response`.
+
+Four tools, all `readOnlyHint`, with `outputSchema` and `structuredContent`:
+`belagavi_district_overview`, `belagavi_search_destinations`,
+`belagavi_get_destination`, `belagavi_list_taluks`. Bad slugs return
+suggestions rather than a bare error. `serverInfo` is set — the library
+otherwise announces itself as "mcp-typescript server on vercel".
+
+Eval set at `evals/belagavi-mcp.xml`: 12 questions, every answer computed from
+the data, not written from memory.
+
+#### Verified
+
+101/101 rows extracted; corpus deterministic at ~13,900 tokens; typecheck and
+production build clean; homepage unchanged (5 slides, 7 cards, 5 sections, no
+horizontal scroll); MCP handshake, all four tools and the error path exercised
+over HTTP; rate limiter confirmed; graceful degradation without a key confirmed.
+
+**Not verified — blocked on the key:** a real model response, and the
+cache-hit measurement. Those are the first things to check once
+`ANTHROPIC_API_KEY` is in `.env.local`.
+
+#### Known, not fixed
+
+`npm audit` reports 3 vulnerabilities, all **pre-existing and build-time only**:
+postcss (via Next) and sharp (via libvips). Fixing either means a breaking
+major bump — Next 16 — which was not worth doing mid-feature. sharp runs only
+in the offline media scripts; postcss only at build.
+
+### 2026-09-19 — hero is video; five destinations newly sourced
+
+**The hero now plays video instead of stills.** Five clips, per the user's
+list: Saundatti Fort, Yellur Fort, Western Ghats, Shanthi Giri, Sri Kshetra.
+
+The sources are 4K, 60–83 s, and **1.9 GB for the five**. `npm run media:video`
+(`scripts/prepare-video.mjs`, needs `brew install ffmpeg`) cuts them to
+**52 MB total**:
+
+- **The first 10 s are dropped at encode time, not by seeking on playback.**
+  Seeking would still download the skipped portion; trimming means the
+  browser never fetches it.
+- 20 s kept — a background loops, so beyond that is footage nobody reaches.
+- Two widths (1920 / 1280), audio stripped, `+faststart`.
+- A poster frame from the first kept frame, so a slide never shows black.
+
+**Only the showing slide and the next one carry a `src`.** Five 1920px clips
+mounted at once is ~34 MB of downloads nobody asked for. Inactive slides are
+paused and rewound. The rendition is picked in JS on mount — `<source
+media="...">` inside `<video>` is not reliably honoured, unlike in `<picture>`.
+
+Slide dwell went 7 s → **11 s**; cutting away after seven made footage feel
+like a flicker rather than a shot.
+
+**Five destinations moved from unsourced to sourced.** Reading the rest of the
+department's PDF (it runs to 30 pages) turned up:
+
+| Was | Now |
+|---|---|
+| `halasi` — "confirm the site" | **Halasi**, Khanapur — Kadamba capital c. 500 AD, Goa Kadamba capital 980–1025; 91,462 visitors |
+| `shabari-valley` — "confirm name" | **Shabari Kolla**, Ramdurg — from "Shabari Vana"; 87,343 visitors |
+| `chinchli` — "likely Mayakka Devi" | **Chinchali**, Raibag — Sri Mayakka Devi Kshetra, an active Shakti Peetha, **20,03,095 visitors**: the district's second-busiest site after Saundatti Yellamma |
+| `mudalkavi` — "confirm name" | **Mudakavi**, Ramdurg — ancient fort, 15 km from Ramdurg |
+| (new) | **Sri Shantigiri Tirtha, Kothali**, Chikkodi — birthplace of Deshabhushan Maharaj, 21-ft marble Shantinath; 95,000 visitors |
+
+`Destination.media` is now nullable, for places the assistant should know
+about that have no still in the archive (`western-ghats`, `shantigiri`,
+`sri-kshetra`). `byCategory()` filters them out of carousels and returns a
+narrowed `PicturedDestination`. Corpus grew to ~2,554 tokens, still
+deterministic.
+
+`ExperienceTile.tsx` deleted — superseded by `ExperienceCard.tsx`.
+
+**Still unresolved:** `sri-kshetra` — the footage is labelled only "SRI
+KSHETRA", which prefixes many pilgrimage sites, and it is not identifiable in
+the department's list. The slide runs with observational copy only.
+`raamtheerth` also stays unsourced: the list names Ramateertha twice and says
+there are **five** in the district, so which one the photography shows is
+unknown.
+
+**Deployment note:** `public/media/video/` is no longer gitignored — the hero
+is broken without it. 52 MB in the repo is workable but a CDN would be better;
+the files regenerate from the source drive with one command.
+
+### 2026-09-19 — hero masthead + AI call to action + responsive pass
+
+**Hero restructured around the assistant.** The centre of the frame now holds
+only "Welcome to / **Belagavi**" (up to 8.5rem) and one primary action, "Ask AI
+to plan itinerary". The photograph's caption went back to bottom-left, the
+progress bars to bottom-right, the scroll cue to bottom-centre.
+
+- **The CTA is wired, not decorative.** It fires a window event
+  (`lib/ask-bus.ts`) that Ask Belagavi listens for; the panel opens with the
+  question already asked and the reply streams. A context provider would have
+  meant turning the page into a client component for one button.
+- **Load animation:** the title's letters arrive one at a time, each
+  unblurring as it settles (`hero-letter`), then the flourish and the button.
+  Killed wholesale under `prefers-reduced-motion`.
+- **The button is ivory, not turmeric.** The first version was a flat gold
+  pill, which broke this file's own palette rule — turmeric is for hairlines
+  and accents, never a fill behind a large area — and looked cheap for exactly
+  that reason. Gold is now the ring, the mark and the arrow only.
+
+**The masthead is a "nudge"** (`components/site/Masthead.tsx`): an ivory tab
+hanging from the top edge, bottom corners rounded, with a **concave fillet on
+each side** where it meets the bar, so it reads as grown out of the page
+rather than pasted on. CSS has no inverse radius — each fillet is a small
+ivory square with a quarter-disc masked out. It drops in with a slight
+overshoot. **No shadow** — ivory on photography separates on its own, and a
+shadow made it look like a floating sticker.
+
+**Responsive pass.** Breakpoints verified at 375 / 768 / 1024 / 1440 / 1920:
+
+- Masthead gets `shrink-0`; flex was squashing it from 400px to 215px once the
+  link row appeared.
+- The desktop link row moved from `lg` to **`xl`**. The full lockup (400px) plus
+  utilities (215px) leaves ~380px at 1024 for a row needing ~550px — the links
+  were overlapping each other. The hamburger covers everything below 1280.
+- Language toggle hides below `sm` (it already exists in the mobile menu);
+  the tagline hides below `sm`; the wordmark now shows at every size.
+- Fillet radius steps down on small screens so it stays inside the gutter
+  instead of clipping at the viewport edge.
+- Under `max-height: 640px` (landscape phones) the hero caption hides — the
+  centred masthead and the bottom caption were colliding.
+
+Also: **Noto Sans Kannada** is now loaded, for the `ಕನ್ನಡ` in the nav.
+
+**TODO:** the masthead tagline "Land of Living Stories" comes from the user's
+reference layout, not from the department. Needs sign-off before launch.
+
+### 2026-09-19 — nav legibility pass
+
+The nav over the hero was hard to read and the logo looked pasted on. Fixed:
+
+- **Scrim deepened and made taller** — 0.82 → 0 forest over 176px in four
+  stops, rather than 0.45 black over 128px in two. Tinted forest so it belongs
+  to the palette, and stopped in stages so there is no visible band edge.
+- **Per-element text-shadow doubled** on the links and wordmark.
+- **"Plan Your Trip" was wrapping onto three lines** at ~1080px. Links now
+  `whitespace-nowrap`, gaps tightened, and the "Belagavi." wordmark hides
+  between `lg` and `xl` — the official logo already carries the department's
+  name, so the wordmark is what yields when space runs out.
+- **Logo plate refined** — the gold ring read as fussy and the hard white edge
+  made it look like a sticker. Now a soft, wide, warm shadow that seats it on
+  the photograph, and a thin sandstone ring only in the solid nav state.
+- Links up to 13px; hover underline to 2px.
+
+The plate stays in both nav states. Fading it out on scroll made the lockup
+jump, and against the ivory bar it costs nothing.
+
+### 2026-09-19 (later still) — Plan Your Trip, Heritage, Events & Stories
+
+Three sections added below Top Experiences, adapted from a reference layout the
+user supplied. Where the reference and the brand disagreed, the brand won:
+
+- **Full-bleed bands, not floating rounded cards.** The reference used rounded
+  panels with shadows; the page reads as one continuous journey, so Plan Your
+  Trip runs edge to edge and every card stays borderless.
+- **Script accents are Cormorant italic, not a script face.** The reference has
+  handwritten annotations ("Short trips, big stories"). Adding a third font for
+  four short phrases would be a change to the design system, not a detail —
+  Cormorant's italic already has the marginal, annotated quality. See
+  `components/ornament/ScriptNote.tsx`.
+- **The reference's "Belagavi Heritage Marathon 2026 — 27 SEP" is not real.**
+  Replaced with the two events the department's own list actually names: Kittur
+  Utsava and Kannada Rajyotsava. Neither has dates in the source, so the badge
+  has two states — a real date, or "DATES TBC". Rajyotsava carries 1 November
+  with a caveat that it is the statewide date. A wrong festival date sends
+  someone on a long drive for nothing.
+- **The temple line-drawing** in the reference became the district's own arch
+  artboard at 7% — we have the department's patterns, so no need to invent one.
+
+Heritage copy is fully sourced: Rattas, Kadambas, Yadavas, Hoysalas, Bahmani
+Sultans, Adil Shahis, Marathas, the British (Kittur 1824, Congress 1924), and
+the Chalukyan/Rashtrakuta/Dravidian styles at Saundatti — provenance for each is
+in `content/plan.ts`.
+
+New media: `plan-band` (Torgal), `heritage` (Degaon colonnade), `kittur-utsava`,
+`rajyotsava`. The pipeline gained `bands` and `features` groups.
+
+Fixed in review: the itinerary card's text was illegible over bright rock (same
+failure as the hero — scrim strengthened and a text-shadow added); the script
+note was first hidden behind the fixed nav, then collided with the last icon,
+and now sits in the gap beside the heading.
+
+Page is now 4334px at 1440×900. Production build 120 kB First Load JS.
+
+**TODO carried forward:** the featured "Weekend in Belagavi" itinerary names real
+places but its day-by-day routing is not sourced and the page does not exist.
+
+### 2026-09-19 (later) — carousel, type weight, official logo
+
+Three changes on the user's feedback:
+
+1. **Top Experiences is now a carousel, not an infinite column.** The editorial
+   collage scrolled down forever; it's now a horizontal snap-scroll track of
+   arch-masked portrait cards with prev/next arrows beside the heading. Page
+   height dropped from 5057px to ~2370px. The track breaks out of the padded
+   container so cards run to the screen edge and read as continuing off-screen.
+2. **Typography weight and size lifted across the whole page** — the first pass
+   was too thin to read. Base body is now 400 weight / 17px (was 300 / 16px);
+   `.label` is 12px/600 (was 11px/500); hero name 2.5–3.75rem medium (was
+   1.75–2.75rem light); hero description 1.125rem medium; section heading up to
+   4rem medium; card titles 1.65rem medium. **No `font-light` remains on the
+   homepage.**
+3. **Official Karnataka Tourism logo in the header**, emitted by the pipeline at
+   1x/2x into `public/brand/`. It sits on an ivory plate over the hero — its
+   "Department of Tourism" line is near-black and vanishes on dark photography,
+   and the mark must not be recoloured or cropped. The plate fades out once the
+   nav turns ivory.
+
+Also: `npm run verify` builds into `.next-verify` so a production check can run
+against a live dev server. Sharing `.next` between `next dev` and `next build`
+killed the running dev server earlier with "Cannot find module './577.js'".
+
+Arch mask re-proportioned again — to 3:4 portrait for the cards, and the crown
+softened. At 3:4 the previous path came out as a spike; it now reads as a
+temple arch, and a row of them as a colonnade.
+
+Verified: carousel scrolls and arrows disable at the ends, hover fires (image
+push, motif, turmeric rule, siblings to 50%), category switch resets the track,
+no horizontal scroll at 1440×900 or 375×812, typecheck and production build clean.
+
+### 2026-09-19 — homepage built
+- Set up `CLAUDE.md` + `MEMORY.md`; inventoried source material.
+- Agreed concept, palette, typography, stack (see Decision Log).
+- Built the media pipeline; processed 21 images + 6 patterns from 1.1 GB of source.
+- Extracted facts from the department's English PDF for 12 destinations.
+- Built: `Nav`, `HeroCarousel` (+ slide/caption/progress/scroll cue),
+  `TopExperiences` (+ category index, tiles), `AskBelagavi`, `Frame`, `Pattern`.
+- **Verified in browser:** hero carousel advances and crossfades, progress tracks
+  the dwell, nav transitions at the hero boundary, tile hover fires (image push,
+  turmeric hairline, motif watermark, sibling dim to 55%), category switching
+  rebuilds the collage, Ask Belagavi opens and streams a reply token by token.
+- **Verified no horizontal scroll** at 1440×900 and 375×812 (`scrollWidth ===
+  clientWidth`). Typecheck and `next build` both clean; 119 kB First Load JS.
+- **`npm run check:corpus` passes** — `buildCorpus()` is byte-identical across
+  runs and the whole corpus is **~2,000 tokens**.
+
+**Fixed during the build** (all were wrong on the first attempt — worth remembering):
+- Hero captions were illegible over bright daylight frames. The scrim was not the
+  problem — 300-weight ivory at 75% opacity was. Body copy now runs at normal
+  weight, 90% opacity, with a soft text-shadow.
+- The arch mask rendered as a **cloud**: the SVG viewBox was portrait but stretched
+  onto a 4:3 tile, and the cusped multifoil turned to mush. Now a 4:3 viewBox with
+  a single broad ogee.
+- The hover motif was clipped by the `overflow-hidden` the image zoom needs
+  (it used negative offsets). Moved inside the frame bounds.
+- 1px hairlines were sub-pixel and invisible; progress bars and the tile hairline
+  are now 2px.
+- Closed Nav overlay and Ask panel kept their controls in the tab order — added
+  `inert`.
+
+**Next:** the user's call. Candidates: per-destination `/explore/<slug>` pages (the
+links are dead today), the remaining homepage sections, or the phase-2 chatbot.
+
+---
+
+## Decision Log
+
+| Date | Decision | Reasoning |
+|------|----------|-----------|
+| 2026-09-19 | Track progress in `MEMORY.md`, governed by `CLAUDE.md` | Work spans sessions; context resets. Keeps decisions and their reasoning from being re-litigated. |
+| 2026-09-19 | Next.js + Tailwind over Vite or static HTML | Chosen specifically for the phase-2 chatbot: Route Handlers give a streaming server endpoint in-repo that can hold the API key. |
+| 2026-09-19 | Fourth category is **Food & Flavours**, not "Cafes" | No cafe photography exists. `photos/Food` is dishes — misal pav, bhel, alepak, kunda. Honest to the assets, and a better tourism story. |
+| 2026-09-19 | Hero ships image-only; slide model supports video + YouTube from day one | User will add hosted video later. Switching a slide is a one-line change in `content/hero.ts` — no component changes. Local video is gitignored. |
+| 2026-09-19 | Destination content lives in typed objects, never prose in JSX | The same objects become the chatbot's corpus. Content in markup is invisible to it. |
+| 2026-09-19 | **No vector DB / RAG for the chatbot** | Measured: the whole corpus is ~2,000 tokens against a 1M context window. It goes in the system prompt under `cache_control`. Simpler *and* more accurate than chunked retrieval, which can miss the one paragraph that answers the question. Revisit only if the corpus grows by orders of magnitude. |
+| 2026-09-19 | Ask Belagavi built as a real streaming chat behind `lib/chat-transport.ts` | A disabled "coming soon" input would be thrown away in phase 2. The states that take time to build (streaming, loading, error) are built now against a replayed stream; phase 2 changes one file. |
+| 2026-09-19 | Carousel left padding **measured in JS**, not `calc(100vw …)` | `100vw` includes the scrollbar; the `mx-auto max-w-[1600px]` container's inset does not. A CSS-only version is off by half a scrollbar width — which is exactly the kind of near-miss that made the section look sloppy in the first place. |
+| 2026-09-19 | Card width varies with the number of cards in the category | Fixed 24% left the 4-card categories with half a screen of empty ivory. Rejected the alternative of centring a short row: it breaks alignment with the heading, which was the original complaint. |
+| 2026-09-19 | Cards open a **quick view**, not `/explore/<slug>` | Those 111 pages do not exist and are not in this phase; every card was a dead link. The panel also carries the place into Ask Belagavi, which is more useful than a detail page would have been. Revisit if `/explore` is built. |
+| 2026-09-19 | Kept `snap-mandatory` after a wrong diagnosis | Suspected it pinned short rows at scroll 0. Measured both modes with instant scrolling: identical. The apparent bug was the Browser pane not compositing frames. Recorded so it is not "fixed" again. |
+| 2026-09-19 | `suppressHydrationWarning` on `<body>` in `app/layout.tsx` | Grammarly writes `data-gr-ext-installed` / `data-new-gr-c-s-check-loaded` onto `<body>` before React hydrates, producing a dev-only mismatch. Our `<body>` renders with no attributes, so nothing in the diff is ours. The flag applies one level deep — mismatches below `<body>` are still reported. **Do not remove it thinking it masks a real bug.** |
+| 2026-09-19 | The photo-less **plaque** is the design, not a fallback | 92 of 111 destinations have no photograph and most never will. Treating it as a fallback would make the majority of the district's own tourism site look broken. The arch was never a photo frame — it is the shape of a card, and ink fills it as well as light does. |
+| 2026-09-19 | **Taluk** is the browse axis; category is a secondary facet | Measured: temples 76, nature 17, historic 14, food 4 — the department classifies 62% of the district as Heritage/Religious. 13 taluks spread 3–14. Rejected fixing `inferCategory()` instead: `d.category` feeds the prompt cache and the public MCP tool schema. |
+| 2026-09-19 | `/explore` filters client-side over server-rendered cells | Keeps all 111 in the static HTML for crawlers and no-JS, keeps `<Frame>` and the media manifest server-side, and makes filtering 111 attribute writes rather than 111 hydrated subtrees. Same pragmatism as the hand-rolled `<picture>` and the `ask-bus` window event. |
+| 2026-09-19 | `byCategory` renamed to `picturedByCategory`, return type unchanged | It silently drops 83% of the dataset. Widening it would either break the build or render 92 invisible holes, because `ExperienceCard`/`QuickView` pass `d.media` straight into `<Frame>`. |
+| 2026-09-19 | Dead `EN / ಕನ್ನಡ` toggle removed from the nav | It had no handler. A language control that does nothing promises a bilingual site that does not exist — worse on a government site than no control. `--font-kannada` and the Noto face stay loaded for when there is content. |
+| 2026-09-19 | `Nav` + `AskBelagavi` live in `app/layout.tsx` | The App Router keeps a layout mounted across navigations, so a visitor mid-conversation can open a destination page and the conversation survives. Per-page rendering or `<a>` navigation destroys it on every click. |
+| 2026-09-19 | Golden-hash assertion added to `check:corpus` | The existing test hashed five runs in one process — determinism, not stability. It cannot catch a commit that changes the corpus, which is the failure that silently costs every visitor a cold-cache request. |
+| 2026-09-20 | Pages that need facts we lack ship with a `ToBeConfirmed` block | An empty page reads as unfinished; this reads as unanswered, which is true. Each item is phrased as a specific request, so the block is also the brief for the department. Rejected leaving the links out — the homepage already advertises these sections. |
+| 2026-09-20 | `/plan/itineraries/weekend` exists but publishes no itinerary | `content/plan.ts` always said the day-by-day routing was never sourced. A plausible two-day plan under the state government's name, built on coordinates we distrust and hours we do not have, is worse than saying so and handing it to the assistant. |
+| 2026-09-20 | No contact details anywhere in the footer | We have no department phone, address or email. In a footer they read as official. `/about` asks for them visibly instead. Also no social links and no newsletter, for the same reason. |
+| 2026-09-20 | Visitor counts use Indian units (`lib/format.ts`) | `Math.round(n/1000) + "K"` rendered Chinchali's 20,03,000 as "2003K", live on the homepage. The full figures already use `toLocaleString("en-IN")`, so the compact form now matches: K, lakh, crore. |
+| 2026-09-20 | `sitemap.ts` omits `lastModified` | `new Date()` would rewrite every entry on every build for content that has not changed — the same silent churn `lib/corpus.ts` is engineered to avoid. A hand-bumped constant if a date is ever needed. |
+| 2026-09-20 | JSON-LD `geo` is published only for high/medium coordinates | A wrong coordinate in Google's index outlives any fix to the page. Enforced in three places — the Maps link label, the structured data, and `nearest()` — and verified across all 44 taluk-only pages. |
+| 2026-09-20 | `karnatakatourism.org` adopted as a second source, recorded in `content/about.ts` | The 2024 PDF has no narrative about the district. The department's own site does, and it is the same client, so it clears the no-invented-content rule. Facts are re-expressed rather than pasted — their voice is not this site's, and verbatim reuse needs sign-off regardless. |
+| 2026-09-20 | Where the department's own pages disagree, publish both | Best time to visit (Nov–Feb vs Oct–Mar) and Kittur Utsava (22–24 vs 23–25 Oct) conflict *within* their own site. Choosing one would manufacture a certainty the source does not have, under the state government's name. |
+| 2026-09-20 | Every `CURATED` field is optional | `category` and `summary` are rendered into the cached prompt; `media` is not. Making the fields optional means adding a photograph to a destination costs zero cache invalidation, so curating imagery is cheap and only rewriting the department's words is expensive. Found because the golden-hash guard failed on exactly this. |
+| 2026-09-20 | `congress_well_park.jpg` (repo root) must not be published | It is AI-generated, not a photograph — garbled signage ("HISTOBIC… 1SU4 SESSION") and malformed Kannada. Publishing a synthetic image of a real memorial on a government tourism site would be indefensible. The other loose root images are unaudited; `photos/` is clean. |
+| 2026-09-20 | Department photographs extracted from the PDF, mapped **by name** | Images are not 1:1 with rows (7 of 30 pages disagree; some places have two, some rows cross a page break). Positional assignment would silently caption the wrong place. Geometry locates the row; reading its Tourist Place cell proves it. 101 of 101 rows identified. |
+| 2026-09-20 | PDF photographs go on cards only, never heroes — `officialPhoto` + `cardImage()` | They are 225–735px and none reaches 1280. Separating the field from `media` makes the constraint structural rather than a convention someone can forget: anything full-bleed reads `media` and falls back to the plaque. |
+| 2026-09-20 | The plaque design stays | It still carries `krishnapur`, `sri-kshetra` and `western-ghats`, and every future gap. Coverage went 20 → 108, but "no photograph" remains a state the site must render well. |
+| 2026-09-20 | Watermarked image found in the department's own PDF (`athani`) | `www.Roaring-India.com` is baked into the photograph. The department did not shoot everything it publishes, so photography rights are now a question about the department's own sourcing, not just ours. Escalate before launch. |
+| 2026-09-19 | Own `<picture>` + build-time `sharp` pipeline over `next/image` | The pipeline emits exactly the widths and formats wanted; re-optimising would redo finished work. |
+
+| 2026-09-19 | Script accents set in Cormorant italic rather than a script font | Four short decorative phrases do not justify a third typeface. Adding one would be a change to the design system, not a detail. |
+| 2026-09-19 | Events are Kittur Utsava and Kannada Rajyotsava, with a "DATES TBC" badge state | These are the only two district events the department's list names. The reference layout's marathon and its date were invented; a wrong festival date sends a visitor on a long drive for nothing. |
+| 2026-09-19 | `npm run verify` builds to `.next-verify` | Dev and production sharing `.next` killed the running dev server mid-session ("Cannot find module './577.js'"). |
+
+**Rejected / superseded:**
+- *Vercel AI SDK* — rejected for phase 2. An abstraction layer that costs direct
+  access to prompt caching and tool use for a `useChat` hook we don't need.
+- *Cusped multifoil arch mask* — superseded by a single broad ogee; the cusps read
+  as a cloud once stretched to tile proportions.
+- *Radial bottom-left hero scrim* — superseded by a two-part linear scrim; the
+  radial version left the lower-right controls with no ground to sit on.
+- *Rounded floating panels for the Plan band and event cards* (as in the
+  reference layout) — rejected; the page is full-bleed and borderless throughout.
+
+---
+
+## Open Questions
+
+1. **Photography rights** — are all `photos/` assets cleared for public use, and do
+   any need a credit line?
+2. **The 7 unsourced destinations** (list above) — can the department confirm
+   names, taluks and history, or should they be dropped from the homepage?
+3. **Nature imagery** — can stills be sourced for Gokak Falls, Godachinmalki Falls
+   and Naviluteertha? They're the district's headline nature sites and currently
+   have video only.
+4. **Video hosting** — YouTube, or department-hosted? Determines whether the
+   `youtube` or a new `hosted` media kind is used.
+5. **Kannada** — full translation, or English with Kannada place names? Affects
+   whether the corpus and content model need a second language field.
+6. **Deployment** — any departmental constraint (existing hosting, procurement)?
+7. **Timeline** — any fixed review or launch date?
