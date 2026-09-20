@@ -40,8 +40,14 @@ export function HeroCaption({ slide }: { slide: HeroSlide }) {
         {slide.name}
       </h2>
 
+      {/* Phones get the name and nothing else. There is one column of space
+          between the masthead's call to action and the bottom of the frame,
+          and two lines of description spend all of it — the caption grew
+          upwards into the button. The name plus "Explore this place" is the
+          whole job of a caption anyway; the description is on the page it
+          links to. */}
       <p
-        className="mt-2 max-w-[28rem] text-[0.9375rem] font-normal leading-relaxed text-ivory/80 animate-[rise_900ms_var(--ease-cine)_both]"
+        className="mt-2 hidden max-w-[28rem] text-[0.9375rem] font-normal leading-relaxed text-ivory/80 animate-[rise_900ms_var(--ease-cine)_both] sm:block"
         style={{
           animationDelay: "220ms",
           textShadow: "0 1px 16px rgba(10,24,17,0.85), 0 1px 2px rgba(10,24,17,0.6)",

@@ -126,64 +126,84 @@ export function HeroCarousel() {
         }}
       />
 
-      {/* The masthead owns the centre of the frame, and nothing else does. */}
-      <div className="pointer-events-none relative z-10 flex h-full items-center justify-center px-4 sm:px-8">
-        <div className="pointer-events-auto w-full max-w-[52rem] pb-24 sm:pb-16">
-          <HeroIntro />
+      {/* Below `lg` the masthead and the caption share ONE column, instead of
+          the masthead being centred in the whole frame while the caption is
+          pinned to its bottom edge. Two independently positioned blocks in a
+          100svh box collide once the box is short enough, and measured on a
+          phone they did: 49px of clearance at 812px tall, and overlapping
+          below about 720px — which is an ordinary phone with the browser's
+          bars showing. In one column they cannot overlap at any height.
+
+          From `lg` the caption returns to the bottom edge and the masthead to
+          the true centre of the frame. That is the intended composition and
+          there is height enough for it to be safe. */}
+      <div className="relative z-10 flex h-full flex-col">
+        <div className="pointer-events-none flex flex-1 items-center justify-center px-4 sm:px-8">
+          <div className="pointer-events-auto w-full max-w-[52rem] pb-6 sm:pb-16">
+            <HeroIntro />
+          </div>
         </div>
-      </div>
 
-      {/* Foot of the frame: the photograph's caption on the left, the
-          carousel's progress on the right. Extra bottom padding on phones so
-          the row clears the floating Ask Belagavi pill. */}
-      <div className="absolute inset-x-0 bottom-0 z-10">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6 px-4 pb-24 sm:px-8 sm:pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <HeroCaption slide={slide} />
+        {/* Foot of the frame: the photograph's caption on the left, the
+            carousel's progress on the right. Extra bottom padding on phones
+            so the row clears the floating Ask Belagavi pill. */}
+        <div className="shrink-0 lg:absolute lg:inset-x-0 lg:bottom-0">
+          <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 px-4 pb-20 sm:gap-6 sm:px-8 sm:pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <HeroCaption slide={slide} />
 
-          {/* Transport controls: pause sits WITH the progress indicator, not
-              on its own line.
- 
-              It was `order-first` on mobile, which stacked it above the
-              caption — where it landed alone in the gap between the hero's
-              call to action and the caption and read as stray debris.
-              Grouping it with progress is also where a viewer expects a
-              pause control to be. */}
-          <div className="flex items-center gap-4">
-            {/* WCAG 2.2.2: the clips loop well past five seconds, so there
-                has to be a way to stop them. Hidden under reduced motion —
-                nothing is moving, so there is nothing to pause. */}
-            {!reduced && (
-              <button
-                type="button"
-                onClick={() => setUserPaused((p) => !p)}
-                aria-pressed={userPaused}
-                aria-label={userPaused ? "Play the hero slideshow" : "Pause the hero slideshow"}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full
-                           border border-ivory/35 text-ivory transition-colors duration-500
-                           hover:border-warm hover:text-warm"
-                style={{ transitionTimingFunction: "var(--ease-cine)" }}
-              >
-                {userPaused ? (
-                  <svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true">
-                    <path d="M2 1.5v11l9-5.5z" />
-                  </svg>
-                ) : (
-                  <svg width="11" height="14" viewBox="0 0 11 14" fill="currentColor" aria-hidden="true">
-                    <rect x="0.5" y="1" width="3.5" height="12" rx="0.5" />
-                    <rect x="7" y="1" width="3.5" height="12" rx="0.5" />
-                  </svg>
-                )}
-              </button>
-            )}
+            {/* Transport controls: pause sits WITH the progress indicator,
+                not on its own line.
 
-            <HeroProgress
-              count={HERO_SLIDES.length}
-              index={index}
-              duration={SLIDE_DURATION}
-              paused={timerPaused}
-              onSelect={go}
-              labels={HERO_SLIDES.map((s) => s.name)}
-            />
+                It was `order-first` on mobile, which stacked it above the
+                caption — where it landed alone in the gap between the hero's
+                call to action and the caption and read as stray debris.
+                Grouping it with progress is also where a viewer expects a
+                pause control to be. */}
+            <div className="flex items-center gap-3 sm:gap-4">
+              {/* WCAG 2.2.2: the clips loop well past five seconds and the
+                  slides advance on their own, so there has to be a way to
+                  stop them — on a phone most of all, since that is where
+                  most of this site's visitors are. Hidden under reduced
+                  motion only: nothing is moving, so there is nothing to
+                  pause.
+
+                  On a phone it drops the ring and reads as one more mark in
+                  the progress row instead of a button floating over the
+                  photograph. The 44px target is unchanged. */}
+              {!reduced && (
+                <button
+                  type="button"
+                  onClick={() => setUserPaused((p) => !p)}
+                  aria-pressed={userPaused}
+                  aria-label={userPaused ? "Play the hero slideshow" : "Pause the hero slideshow"}
+                  className="-ml-2.5 flex h-11 w-9 shrink-0 items-center justify-center rounded-full
+                             text-ivory/70 transition-colors duration-500 hover:text-warm
+                             sm:ml-0 sm:w-11 sm:border sm:border-ivory/35 sm:text-ivory
+                             sm:hover:border-warm"
+                  style={{ transitionTimingFunction: "var(--ease-cine)" }}
+                >
+                  {userPaused ? (
+                    <svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true">
+                      <path d="M2 1.5v11l9-5.5z" />
+                    </svg>
+                  ) : (
+                    <svg width="11" height="14" viewBox="0 0 11 14" fill="currentColor" aria-hidden="true">
+                      <rect x="0.5" y="1" width="3.5" height="12" rx="0.5" />
+                      <rect x="7" y="1" width="3.5" height="12" rx="0.5" />
+                    </svg>
+                  )}
+                </button>
+              )}
+
+              <HeroProgress
+                count={HERO_SLIDES.length}
+                index={index}
+                duration={SLIDE_DURATION}
+                paused={timerPaused}
+                onSelect={go}
+                labels={HERO_SLIDES.map((s) => s.name)}
+              />
+            </div>
           </div>
         </div>
       </div>
