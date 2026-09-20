@@ -54,7 +54,7 @@ export const UI: Strings = {
   // Shared
   "common.skipToContent": { en: "Skip to content", kn: "ವಿಷಯಕ್ಕೆ ಹೋಗಿ" },
   "common.askBelagavi": { en: "Ask Belagavi", kn: "ಬೆಳಗಾವಿಯನ್ನು ಕೇಳಿ" },
-  "common.allPlaces": { en: "All 111 places", kn: "ಎಲ್ಲಾ 111 ಸ್ಥಳಗಳು" },
+  "common.allPlaces": { en: "All tourist places", kn: "ಎಲ್ಲಾ ಪ್ರವಾಸಿ ಸ್ಥಳಗಳು" },
   "common.taluk": { en: "Taluk", kn: "ತಾಲ್ಲೂಕು" },
   "common.district": { en: "Belagavi District", kn: "ಬೆಳಗಾವಿ ಜಿಲ್ಲೆ" },
 

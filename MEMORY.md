@@ -190,6 +190,93 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-20 — The header drops to three links; the site stops counting itself
+
+**Header is now Explore / Events / About.** Stories and Experiences removed,
+on top of Plan Your Trip earlier the same day. All three stay reachable:
+Stories from the footer's "The district" column, Experiences from the hero's
+scroll cue (it is a homepage anchor, never a page), Plan from the footer's
+"Plan" heading. Search indexes all three.
+
+**No more place totals in copy.** The site was advertising a number, and two
+different ones: **101** (entries sourced from the department's 2024 list) and
+**111** (the full corpus, including places added from photography). They
+appeared side by side — `/stories` said "101 places" one paragraph above
+"Browse all 111 places".
+
+Both are a snapshot of one list. The department revises it and every figure on
+the site is silently wrong. Replaced with open phrasing — "every tourist
+place", "all tourist places", "every place" — in fourteen places: the Ask
+Belagavi panel header, `common.allPlaces` (English and Kannada), the search
+placeholder, the search index's district entry, the three "Browse all 111
+places" links, `/explore`'s intro and meta description, `/plan`'s intro,
+`/stories`, `how-to-reach` ("fifty of the 101" → "about half"), and the
+assistant's own self-description.
+
+The assistant is now told explicitly **not** to quote a total, and the count
+is out of its system prompt and tool descriptions so it has nothing to parrot.
+
+**Kept, deliberately:**
+- **The filtered count.** "Showing 42 places" is feedback on the filter you
+  just used and the only way to know it caught anything. The *unfiltered*
+  state says "All tourist places" and quotes nothing.
+- **Per-taluk counts** in Browse by taluk and on taluk pages. Those are
+  navigation ("Gokak 13"), not a claim about the district's size.
+- **"Thirteen taluks."** An administrative fact, not a snapshot.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS
+(corpus untouched). Swept every prerendered page and the client chunks —
+**zero** occurrences of a district-wide count remain, including in the RSC
+payloads. Header ships `/`, `/explore`, `/events`, `/about` and nothing else.
+Filter line reads "All tourist places" → "Showing 108 places" → "Showing 8
+places" as expected.
+
+### 2026-09-20 — Explore is usable on a phone; "Plan Your Trip" leaves the header
+
+**Header.** "Plan Your Trip" is out of the nav. `/plan` would then have had
+**zero** inbound internal links while still sitting in the sitemap, so the
+footer's "Plan" heading is now a link to it. The homepage section and the
+`/plan/*` footer list were already there; only the index was at risk.
+
+**Explore on mobile.** Three problems, all density:
+
+- **Thirteen taluk links wrapped to four lines.** Below `sm` they are now a
+  native `<details>` disclosure — 46px collapsed, a two-column list of real
+  links when open. Not a `<select>`: one that navigates on change is a WCAG
+  3.2.2 (On Input) failure, and a "Go" button to fix that is worse than the
+  problem. Zero JS, works before hydration.
+  The desktop list and the mobile disclosure render the same array twice, so
+  thirteen anchors appear twice in the HTML. There is no CSS that reliably
+  forces a closed `<details>` open, so that is the price; duplicate same-page
+  links to the same URLs cost nothing, and all 13 are in the static HTML.
+- **"With photographs" / "Most visited" ate the control row.** Every control
+  now carries an icon and shows its words only from `sm`; `aria-label` keeps
+  the full wording at every size. The two "Show" pills collapsed into one
+  camera toggle — "All places" was never a filter, it was the absence of one.
+  Category numerals hidden below `sm` (decorative, and they cost width).
+- **One card per row.** The grid is two columns below `sm`. The card loses its
+  summary there — at ~157px the line is twenty characters and three lines of
+  that is broken phrases, not a description — the title drops to 1.1875rem,
+  and the taluk/visitors row stacks instead of colliding. `sizes` corrected
+  from 92vw to 46vw in all three places that set it, or phones would have
+  pulled images at twice the width they render.
+
+Measured at 375×812: page height **76,517px → 22,351px, a 71% cut** — 94
+screens of scroll down to 28.
+
+Applied to every grid holding a `DestinationCard`, not just `/explore`:
+`/explore/taluk/*`, `/heritage`, related-places on a detail page, and
+`not-found`. Leaving those at one column would have shown a full-width card
+with no summary.
+
+Caught in review: hiding the pill labels left the buttons **17px wide**, under
+the WCAG 2.5.8 24px minimum. `min-w-11` below `sm`; all three now 44×44.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS.
+In the prerendered `/explore` markup: one grid, 111 cards, 13 taluk links,
+`/plan` linked, no "Plan Your Trip". Filters, sort and the URL mirror all
+still work (111 → 108 on photographs-only; `?photos=only&sort=visitors`).
+
 ### 2026-09-20 — Publication covers, and a second frame shape
 
 **Covers.** The two publication cards were borrowing unrelated photographs

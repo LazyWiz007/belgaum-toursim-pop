@@ -37,7 +37,7 @@ export function buildTools(sink: AttributionSink, userLocation: LatLng | null) {
     name: "find_places_nearby",
     description:
       "Look up places Google knows about that the Department of Tourism's list does NOT contain: restaurants, cafes, sweet shops, hotels, fuel, ATMs, hospitals. " +
-      "Do NOT use this for the 101 tourist destinations — those are already in your reference and need no lookup. " +
+      "Do NOT use this for the district's tourist destinations — those are already in your reference and need no lookup. " +
       "Use it when the visitor asks where to eat, stay, or find a service.",
     inputSchema: z.object({
       query: z

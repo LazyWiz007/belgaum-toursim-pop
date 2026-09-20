@@ -284,13 +284,13 @@ export default async function DestinationPage({
               </Link>
             </div>
 
-            <ul className="mt-12 grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-14 lg:grid-cols-3">
               {alsoHere.slice(0, 3).map((o, i) => (
                 <li key={o.slug}>
                   <DestinationCard
                     destination={o}
                     index={i}
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                    sizes="(max-width: 640px) 46vw, (max-width: 1024px) 46vw, 31vw"
                   />
                 </li>
               ))}

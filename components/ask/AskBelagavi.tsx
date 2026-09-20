@@ -210,7 +210,7 @@ export function AskBelagavi() {
                 {live === null
                   ? "Your guide to the district"
                   : live
-                    ? "All 101 places in the district"
+                    ? "Every tourist place in the district"
                     : "Preview — not yet connected"}
               </p>
             </div>

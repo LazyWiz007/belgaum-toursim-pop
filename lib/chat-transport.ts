@@ -100,7 +100,7 @@ export async function isLive(): Promise<boolean> {
 const CANNED: Record<string, string> = {
   default:
     "I'm not connected on this deployment yet — an API key hasn't been configured. " +
-    "Once it is, I'll know all 101 destinations the Department of Tourism lists for Belagavi district.",
+    "Once it is, I'll know every destination the Department of Tourism lists for Belagavi district.",
   savadatti:
     "Saundatti Yellamma sits on a hilltop above the Malaprabha. The temple dates to 1514 and draws the largest crowds in the district by a wide margin. " +
     "I'm running on canned answers right now, so check with the department before planning around that.",

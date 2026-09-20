@@ -44,7 +44,10 @@ export function DestinationGrid({
   const visitorRankOf = new Map(byVisitors.map((d, i) => [d.slug, i]));
 
   return (
-    <ul id={id} className="grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <ul
+      id={id}
+      className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    >
       {byName.map((d, i) => (
         <li
           key={d.slug}

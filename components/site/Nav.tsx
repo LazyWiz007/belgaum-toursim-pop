@@ -18,12 +18,22 @@ import { LANGUAGES } from "@/content/ui-strings";
  */
 const LINKS = [
   { key: "nav.explore", href: "/explore" },
-  { key: "nav.plan", href: "/plan" },
-  { key: "nav.experiences", href: "/#experiences" },
   { key: "nav.events", href: "/events" },
-  { key: "nav.stories", href: "/stories" },
   { key: "nav.about", href: "/about" },
 ];
+
+/*
+ * Three things deliberately NOT in the header, and how each stays reachable:
+ *
+ *  - Plan Your Trip — the homepage section, and the footer's "Plan" heading,
+ *    which links to `/plan` itself. Without that heading link the index would
+ *    have no inbound link at all while still sitting in the sitemap.
+ *  - Experiences — an anchor on the homepage, not a page. The hero's scroll
+ *    cue points at it, which is how it was always meant to be found.
+ *  - Stories — the footer's "The district" column.
+ *
+ * Search indexes all three, so they are still one keystroke away.
+ */
 
 /**
  * Over the hero, bare ivory text needs a shadow for the same reason the

@@ -91,7 +91,16 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Plan your trip">
-            <h2 className="label text-warm">{t("footer.plan")}</h2>
+            {/* A link, not just a heading: this is the only thing pointing at
+                `/plan` now that the header does not. */}
+            <h2 className="label text-warm">
+              <Link
+                href="/plan"
+                className="transition-colors duration-500 hover:text-turmeric"
+              >
+                {t("footer.plan")}
+              </Link>
+            </h2>
             <ul className="mt-5 space-y-2.5">
               {PLAN_ORDER.map((slug) => (
                 <li key={slug}>

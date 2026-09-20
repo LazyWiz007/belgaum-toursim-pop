@@ -39,9 +39,29 @@ type Props = {
 type Sort = "name" | "visitors";
 type Photos = "all" | "only";
 
-const SORTS: { id: Sort; label: string }[] = [
-  { id: "name", label: "A–Z" },
-  { id: "visitors", label: "Most visited" },
+const SORTS: { id: Sort; label: string; icon: ReactNode }[] = [
+  {
+    id: "name",
+    label: "A–Z",
+    // Letters over a down arrow: the one sort glyph that needs no legend.
+    icon: (
+      <>
+        <path d="M2 6.5L4 1.5l2 5M2.6 5h2.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M2.2 9.5h3.6L2.2 14.5h3.6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M11 2v12m0 0l-2.2-2.4M11 14l2.2-2.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  {
+    id: "visitors",
+    label: "Most visited",
+    // Ascending bars — the footfall figure these are ranked on.
+    icon: (
+      <>
+        <path d="M2 14V10M6.67 14V7M11.33 14V4.5M16 14V1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </>
+    ),
+  },
 ];
 
 export function ExploreFilters({ total, categories, gridId }: Props) {
@@ -115,8 +135,8 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
 
   return (
     <>
-      <div className="flex flex-col gap-8 border-y border-sandstone/30 py-8">
-        <fieldset className="flex flex-wrap items-baseline gap-x-8 gap-y-4 sm:gap-x-12">
+      <div className="flex flex-col gap-6 border-y border-sandstone/30 py-6 sm:gap-8 sm:py-8">
+        <fieldset className="flex flex-wrap items-baseline gap-x-5 gap-y-3 sm:gap-x-12 sm:gap-y-4">
           <legend className="sr-only">Filter by category</legend>
           <Toggle on={category === null} onClick={() => setCategory(null)} numeral="00">
             All
@@ -133,29 +153,42 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
           ))}
         </fieldset>
 
-        <div className="flex flex-wrap items-center gap-x-10 gap-y-5">
-          <fieldset className="flex items-center gap-5">
-            <legend className="sr-only">Filter by photography</legend>
-            <span className="label text-sandstone">Show</span>
-            <Pill on={photos === "all"} onClick={() => setPhotos("all")}>
-              All places
-            </Pill>
-            <Pill on={photos === "only"} onClick={() => setPhotos("only")}>
-              With photographs
-            </Pill>
-          </fieldset>
+        {/* Each control carries an icon and a label, and below `sm` only the
+            icon shows. The words are what made this row wrap to three lines
+            on a phone — "With photographs" and "Most visited" are most of
+            the width between them — and an icon with an `aria-label` says
+            the same thing to a screen reader as the text did. */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-10 sm:gap-y-5">
+          {/* One toggle, not two pills. "All places" was never a filter —
+              it was the absence of one — and spending a control on it cost
+              the row more than it was worth. */}
+          <Pill
+            on={photos === "only"}
+            onClick={() => setPhotos(photos === "only" ? "all" : "only")}
+            label="Photographs only"
+            icon={
+              <>
+                <path d="M1 5.5h3L5.5 3h5L12 5.5h3v9H1z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+                <circle cx="8" cy="9.5" r="2.75" stroke="currentColor" strokeWidth="1.4" />
+              </>
+            }
+          />
 
-          <fieldset className="flex items-center gap-5">
+          <fieldset className="flex items-center gap-4 sm:gap-5">
             <legend className="sr-only">Sort</legend>
-            <span className="label text-sandstone">Sort</span>
+            <span className="label hidden text-sandstone sm:inline">Sort</span>
             {SORTS.map((s) => (
-              <Pill key={s.id} on={sort === s.id} onClick={() => setSort(s.id)}>
-                {s.label}
-              </Pill>
+              <Pill
+                key={s.id}
+                on={sort === s.id}
+                onClick={() => setSort(s.id)}
+                label={s.label}
+                icon={s.icon}
+              />
             ))}
           </fieldset>
 
-          <div className="flex min-w-[15rem] flex-1 items-center gap-3 border-b border-sandstone/40 pb-1.5 focus-within:border-turmeric">
+          <div className="flex min-w-full flex-1 items-center gap-3 border-b border-sandstone/40 pb-1.5 focus-within:border-turmeric sm:min-w-[15rem]">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-moss">
               <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
               <path d="M11 11l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -173,8 +206,14 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
         </div>
       </div>
 
+      {/* The filtered count stays — it is feedback on what you just did, and
+          "showing 42" is the only way to know the filter caught anything.
+          The unfiltered state no longer quotes a total: that number is a
+          snapshot of one list, not a fact about the district. */}
       <p aria-live="polite" aria-atomic="true" className="label pt-8 text-moss">
-        {shown === total ? `All ${total} places` : `Showing ${shown} of ${total} places`}
+        {shown === total
+          ? "All tourist places"
+          : `Showing ${shown} ${shown === 1 ? "place" : "places"}`}
       </p>
 
       <div className="mt-10">
@@ -227,7 +266,8 @@ function Toggle({
       className="group flex items-baseline gap-2.5 text-left sm:gap-3.5"
     >
       <span
-        className={`label tabular-nums transition-colors duration-500 ${on ? "text-turmeric" : "text-moss/60 group-hover:text-moss"}`}
+        aria-hidden="true"
+        className={`label hidden tabular-nums transition-colors duration-500 sm:block ${on ? "text-turmeric" : "text-moss/60 group-hover:text-moss"}`}
       >
         {numeral}
       </span>
@@ -247,16 +287,51 @@ function Toggle({
   );
 }
 
-function Pill({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
+/**
+ * A filter control: icon always, words from `sm` up.
+ *
+ * `aria-label` carries the full wording at every size, so hiding the text
+ * visually costs a screen reader nothing. `title` gives a pointer user the
+ * same thing on hover — the icon alone is not self-evident on the sort
+ * controls, and a tooltip is the cheapest way to say so.
+ */
+function Pill({
+  on,
+  onClick,
+  label,
+  icon,
+}: {
+  on: boolean;
+  onClick: () => void;
+  label: string;
+  icon: ReactNode;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={`label min-h-[44px] transition-colors duration-500 ${on ? "text-forest" : "text-charcoal/45 hover:text-moss"}`}
+      aria-label={label}
+      title={label}
+      /* min-w-11 on phones: with the words hidden the button is only as wide
+         as its 17px icon, which is under the 24px WCAG 2.5.8 minimum and a
+         genuinely hard thing to hit. The label restores the width from `sm`. */
+      className={`label flex min-h-[44px] min-w-11 items-center justify-center gap-2.5
+                  transition-colors duration-500 sm:min-w-0 sm:justify-start ${
+                    on ? "text-forest" : "text-charcoal/45 hover:text-moss"
+                  }`}
     >
-      <span className={on ? "border-b-2 border-turmeric pb-1" : "border-b-2 border-transparent pb-1"}>
-        {children}
+      <span
+        className={`flex items-center gap-2.5 pb-1 ${
+          on ? "border-b-2 border-turmeric" : "border-b-2 border-transparent"
+        }`}
+      >
+        <svg width="17" height="17" viewBox="0 0 18 16" fill="none" aria-hidden="true" className="shrink-0">
+          {icon}
+        </svg>
+        {/* `sm:block`, not `sm:inline`: this is a flex item, so `inline`
+            would be blockified anyway and the class would be a lie. */}
+        <span className="hidden sm:block">{label}</span>
       </span>
     </button>
   );

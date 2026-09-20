@@ -20,9 +20,9 @@ export default function PlanPage() {
         <div className="relative mx-auto max-w-[1600px] px-4 pb-28 pt-32 sm:px-8 sm:pt-40">
           <PageIntro eyebrow="Belagavi District" title="Plan your" titleItalic="trip" motif="vine">
             <p>
-              Thirteen taluks, 101 recorded places and about 13,400 square
-              kilometres. These pages hold what the Department of Tourism&rsquo;s
-              list actually records — and say plainly where it records nothing.
+              Thirteen taluks and about 13,400 square kilometres. These pages
+              hold what the Department of Tourism&rsquo;s list actually records —
+              and say plainly where it records nothing.
             </p>
           </PageIntro>
 

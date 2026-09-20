@@ -227,7 +227,7 @@ export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
 
           {query.trim().length < 2 && (
             <p className="px-5 py-10 text-center text-[0.9375rem] leading-relaxed text-charcoal/55">
-              Search 111 places, 13 taluks and every page.
+              Search every place, all thirteen taluks and every page.
               <span className="mt-1 block">
                 Press <kbd className="font-sans">/</kbd> anywhere to open this.
               </span>

@@ -1,29 +1,25 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import type { Metadata } from "next";
 import {
   DESTINATIONS,
   CATEGORIES,
-  cardImage,
   taluks,
-  talukSlug,
 } from "@/content/destinations";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { DestinationGrid } from "@/components/explore/DestinationGrid";
 import { ExploreFilters } from "@/components/explore/ExploreFilters";
+import { TalukBrowse } from "@/components/explore/TalukBrowse";
 
 export const metadata: Metadata = {
   title: "Explore",
   description:
-    "Every place the Department of Tourism records in Belagavi district — 101 destinations across 13 taluks, with forts, basadis, temples and the Western Ghats.",
+    "Every place the Department of Tourism records in Belagavi district — forts, basadis, temples and the Western Ghats, across all thirteen taluks.",
   alternates: { canonical: "/explore" },
 };
 
 export default function ExplorePage() {
   const all = DESTINATIONS;
-  const pictured = DESTINATIONS.filter((d) => cardImage(d)).length;
   const list = taluks();
-  const official = all.filter((d) => d.sourced).length;
 
   return (
     <main>
@@ -46,11 +42,16 @@ export default function ExplorePage() {
               Every place
               <span className="block italic font-normal text-moss">in the district</span>
             </h1>
+            {/* No totals. The figure is a snapshot of one 2024 list and goes
+                stale the moment the department revises it — and the site was
+                quoting two different ones (the sourced count and the full
+                corpus) in different places. "Every place" is both truer and
+                the thing worth saying. */}
             <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-charcoal/75">
-              The Department of Tourism records {official} places across{" "}
-              {list.length} taluks. {pictured} of them carry a photograph —
-              most from the department&rsquo;s own list. The handful that do not
-              are here too: a place does not stop existing because nobody has
+              Every place the Department of Tourism records, across all{" "}
+              {list.length} taluks of the district. Most carry a photograph
+              from the department&rsquo;s own list. The handful that do not are
+              here too: a place does not stop existing because nobody has
               photographed it yet.
             </p>
           </header>
@@ -58,26 +59,9 @@ export default function ExplorePage() {
           {/* Taluk is the browse axis, not category: the department classifies
               62% of the district as one thing, so a category filter alone
               would put three quarters of the list in a single bucket. */}
-          <nav aria-label="Taluks" className="mt-14">
-            <h2 className="label text-sandstone">Browse by taluk</h2>
-            <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
-              {list.map((t) => (
-                <li key={t.taluk}>
-                  <Link
-                    href={`/explore/taluk/${talukSlug(t.taluk)}`}
-                    className="group inline-flex items-baseline gap-2"
-                  >
-                    <span className="font-serif text-[1.25rem] text-forest transition-colors duration-500 group-hover:text-turmeric">
-                      {t.taluk}
-                    </span>
-                    <span className="label tabular-nums text-moss/60">{t.count}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <TalukBrowse list={list} />
 
-          <div className="mt-14">
+          <div className="mt-8 sm:mt-14">
             {/* useSearchParams() needs a Suspense boundary for this page to
                 stay statically rendered. */}
             {/* Only the controls are suspended. The grid renders outside the

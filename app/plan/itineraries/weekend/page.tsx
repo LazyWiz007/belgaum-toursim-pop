@@ -53,7 +53,7 @@ export default function WeekendItineraryPage() {
             />
             <Link href="/explore" className="group inline-flex min-h-[44px] items-center gap-2.5">
               <span className="label text-forest transition-colors duration-500 group-hover:text-turmeric">
-                Browse all 111 places
+                Browse every place
               </span>
               <svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true" className="text-turmeric">
                 <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />

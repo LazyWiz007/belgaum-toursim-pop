@@ -106,7 +106,7 @@ export function buildSearchIndex(): SearchDoc[] {
   docs.push({
     id: "page:/explore#district",
     title: "Belagavi District",
-    context: `${DESTINATIONS.length} places across ${taluks().length} taluks`,
+    context: `Every tourist place, across ${taluks().length} taluks`,
     body: "district overview every place",
     href: "/explore",
     group: "Pages",

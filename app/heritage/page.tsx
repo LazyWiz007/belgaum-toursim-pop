@@ -98,7 +98,7 @@ export default function HeritagePage() {
             </Link>
           </div>
 
-          <ul className="mt-12 grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-14 lg:grid-cols-4">
             {historic.map((d, i) => (
               <li key={d.slug}>
                 <DestinationCard destination={d} index={i} />

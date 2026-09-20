@@ -36,7 +36,7 @@ export const PLAN_PAGES: Record<string, PlanPage> = {
     intro:
       "Belagavi sits in Karnataka's north-west, on the Maharashtra and Goa borders. The district has an airport, a railway junction and the NH-48 running through it.",
     have:
-      "The department sets out the three approaches below. Within the district, its 2024 list also records how far each place sits from its taluk town — fifty of the 101 entries state a distance, and those appear on each destination's page.",
+      "The department sets out the three approaches below. Within the district, its 2024 list also records how far each place sits from its taluk town — about half the entries state a distance, and those appear on each destination's page.",
     confirm: [
       "Which airlines serve Belagavi (Sambra), and on which routes — the department names the airport but not its carriers.",
       "Journey times by road from Bengaluru, Hubballi, Pune and Goa.",
