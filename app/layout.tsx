@@ -4,6 +4,7 @@ import "./globals.css";
 import { Nav } from "@/components/site/Nav";
 import { AskBelagavi } from "@/components/ask/AskBelagavi";
 import { Footer } from "@/components/site/Footer";
+import { LanguageProvider } from "@/components/site/LanguageProvider";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -67,19 +68,14 @@ export default function RootLayout({
             move the visual viewport on a fragment jump but leave focus in
             the link, so the next Tab goes back into the nav. The wrapper
             exists so this is one change rather than an id on all 17 pages. */}
-        <a
-          href="#main"
-          className="sr-only rounded-b-sm bg-forest px-5 py-3 text-ivory
-                     focus:not-sr-only focus:absolute focus:left-4 focus:top-0 focus:z-[100]"
-        >
-          Skip to content
-        </a>
-        <Nav />
-        <div id="main" tabIndex={-1} className="focus:outline-none">
-          {children}
-        </div>
-        <Footer />
-        <AskBelagavi />
+        <LanguageProvider>
+          <Nav />
+          <div id="main" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </div>
+          <Footer />
+          <AskBelagavi />
+        </LanguageProvider>
 
         {/* Vercel Analytics and Speed Insights.
  

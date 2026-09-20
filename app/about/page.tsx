@@ -258,7 +258,8 @@ export default function AboutPage() {
                 "Photography credits and licensing for the images used on this site.",
                 "Confirmation of the tagline “Land of Living Stories”, which came from a reference layout rather than from the department.",
                 "Which season is correct: the department's Belagavi page says November to February, its practical-advice panel says October to March.",
-                "Kannada translations — the font stack is in place, the content is not.",
+                "The SOURCE document behind the Kannada PDF — Word, InDesign or whatever it was made from. The published PDF's text extracts corrupted (character mapping, not spacing: ಕಪಿಲೇಶ್ವರ comes out as ಕಪಿಲೆೀಶವ ರ), so the department's own Kannada cannot be reused from it.",
+                "A native Kannada reader to check the interface translations, which were written without one.",
               ]}
             />
           </div>

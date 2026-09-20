@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Masthead } from "./Masthead";
+import { useLang } from "./LanguageProvider";
+import { LANGUAGES } from "@/content/ui-strings";
 
 /**
  * Real routes, in the order the site reads.
@@ -13,12 +15,12 @@ import { Masthead } from "./Masthead";
  * or it scrolls nowhere.
  */
 const LINKS = [
-  { label: "Explore", href: "/explore" },
-  { label: "Plan Your Trip", href: "/plan" },
-  { label: "Experiences", href: "/#experiences" },
-  { label: "Events", href: "/events" },
-  { label: "Stories", href: "/stories" },
-  { label: "About", href: "/about" },
+  { key: "nav.explore", href: "/explore" },
+  { key: "nav.plan", href: "/plan" },
+  { key: "nav.experiences", href: "/#experiences" },
+  { key: "nav.events", href: "/events" },
+  { key: "nav.stories", href: "/stories" },
+  { key: "nav.about", href: "/about" },
 ];
 
 /**
@@ -45,6 +47,7 @@ export function Nav() {
   // bar is solid from the first paint — otherwise it is ivory-on-ivory and
   // the whole header disappears.
   const overHero = usePathname() === "/";
+  const { lang, setLang, t } = useLang();
 
   // Derived, not stored: off the homepage the bar is always solid, so there
   // is nothing to synchronise and no first-paint flash of a transparent bar.
@@ -72,6 +75,16 @@ export function Nav() {
 
   return (
     <>
+      {/* First in the tab order, and language-aware — it is the first thing
+          a screen reader reads. */}
+      <a
+        href="#main"
+        className="sr-only rounded-b-sm bg-forest px-5 py-3 text-ivory
+                   focus:not-sr-only focus:absolute focus:left-4 focus:top-0 focus:z-[100]"
+      >
+        {t("common.skipToContent")}
+      </a>
+
       <header
         className={[
           "fixed inset-x-0 top-0 z-50 transition-all duration-700",
@@ -114,7 +127,7 @@ export function Nav() {
             style={solid ? undefined : OVER_HERO_SHADOW}
           >
             {LINKS.map((link) => (
-              <li key={link.label} className="shrink-0">
+              <li key={link.key} className="shrink-0">
                 <Link
                   href={link.href}
                   className={[
@@ -124,7 +137,7 @@ export function Nav() {
                       : "text-ivory hover:text-warm",
                   ].join(" ")}
                 >
-                  {link.label}
+                  {t(link.key)}
                   <span
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-turmeric transition-transform duration-500 group-hover:scale-x-100"
@@ -142,7 +155,7 @@ export function Nav() {
           >
             <Link
               href="/explore#find"
-              aria-label="Search places"
+              aria-label={t("nav.search")}
               className={[
                 "label hidden items-center gap-2 text-[0.8125rem] transition-colors duration-500 sm:inline-flex",
                 solid ? "text-charcoal/85 hover:text-forest" : "text-ivory hover:text-warm",
@@ -152,20 +165,39 @@ export function Nav() {
                 <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.3" />
                 <path d="M11 11l4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
               </svg>
-              Search
+              {t("nav.search")}
             </Link>
 
-            {/* The EN / ಕನ್ನಡ toggle lived here and did nothing. On a
-                government site a dead language control is worse than no
-                control — it promises a Kannada site that does not exist. The
-                font stack (--font-kannada, Noto Sans Kannada) stays loaded
-                and ready; the button comes back when there is content behind
-                it. */}
+            {/* The language toggle. It was removed when it did nothing;
+                it is back now that it does. It switches the INTERFACE —
+                destination text stays in the department's English until
+                they supply usable Kannada, and the toggle says so. */}
+            <button
+              type="button"
+              onClick={() => setLang(lang === "en" ? "kn" : "en")}
+              aria-label={lang === "en" ? "Switch to Kannada" : "Switch to English"}
+              className={[
+                "label hidden min-h-11 items-center border-l pl-5 text-[0.8125rem]",
+                "transition-colors duration-500 sm:inline-flex",
+                solid
+                  ? "border-sandstone/40 text-charcoal/85 hover:text-forest"
+                  : "border-ivory/35 text-ivory hover:text-warm",
+              ].join(" ")}
+            >
+              {LANGUAGES.map((l, i) => (
+                <span key={l.code}>
+                  {i > 0 && <span className="px-1.5 opacity-40">/</span>}
+                  <span className={l.code === lang ? "text-turmeric" : undefined}>
+                    {l.native}
+                  </span>
+                </span>
+              ))}
+            </button>
 
             <button
               type="button"
               onClick={() => setOpen(true)}
-              aria-label="Open menu"
+              aria-label={t("nav.openMenu")}
               aria-expanded={open}
               /* Negative margin + padding: the hit area grows to 44x44
                  without moving anything. The icon itself is 22x14, which is
@@ -204,7 +236,7 @@ export function Nav() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close menu"
+              aria-label={t("nav.closeMenu")}
               className="-m-3 flex h-11 w-11 items-center justify-center p-3 text-forest"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -215,14 +247,14 @@ export function Nav() {
 
           <ul className="mt-14 flex flex-col gap-1">
             {LINKS.map((link, i) => (
-              <li key={link.label} className="shrink-0">
+              <li key={link.key} className="shrink-0">
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="flex items-baseline gap-4 py-3 font-serif text-[2.125rem] font-medium text-forest"
                 >
                   <span className="label text-turmeric">{String(i + 1).padStart(2, "0")}</span>
-                  {link.label}
+                  {t(link.key)}
                 </Link>
               </li>
             ))}
@@ -230,7 +262,7 @@ export function Nav() {
 
           <div className="mt-auto flex items-center gap-6 border-t border-sandstone/30 pt-5">
             <Link href="/explore#find" onClick={() => setOpen(false)} className="label text-charcoal/85">
-              Search
+              {t("nav.search")}
             </Link>
           </div>
         </div>

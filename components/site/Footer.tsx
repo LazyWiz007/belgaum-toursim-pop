@@ -6,6 +6,7 @@ import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
 import { PUBLICATIONS } from "@/content/publications";
 import { DISTRICT_OFFICE } from "@/content/about";
 import { openAsk } from "@/lib/ask-bus";
+import { useLang } from "./LanguageProvider";
 
 /**
  * The footer.
@@ -26,6 +27,7 @@ import { openAsk } from "@/lib/ask-bus";
  */
 export function Footer() {
   const list = taluks();
+  const { lang, t } = useLang();
 
   return (
     <footer className="bg-forest text-ivory">
@@ -40,8 +42,8 @@ export function Footer() {
               height={48}
               className="h-12 w-auto bg-ivory p-2"
             />
-            <p className="label mt-6 text-ivory/70">Government of Karnataka</p>
-            <p className="label mt-1 text-ivory/70">Department of Tourism</p>
+            <p className="label mt-6 text-ivory/70">{t("footer.government")}</p>
+            <p className="label mt-1 text-ivory/70">{t("footer.department")}</p>
             <p className="mt-4 font-serif text-[1.5rem] leading-tight text-warm">
               Belagavi District
             </p>
@@ -66,7 +68,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Taluks">
-            <h2 className="label text-warm">Explore by taluk</h2>
+            <h2 className="label text-warm">{t("footer.exploreByTaluk")}</h2>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5">
               {list.map((t) => (
                 <li key={t.taluk}>
@@ -84,12 +86,12 @@ export function Footer() {
               href="/explore"
               className="label mt-6 inline-block text-warm transition-colors hover:text-ivory"
             >
-              All 111 places →
+              {t("common.allPlaces")} →
             </Link>
           </nav>
 
           <nav aria-label="Plan your trip">
-            <h2 className="label text-warm">Plan</h2>
+            <h2 className="label text-warm">{t("footer.plan")}</h2>
             <ul className="mt-5 space-y-2.5">
               {PLAN_ORDER.map((slug) => (
                 <li key={slug}>
@@ -105,7 +107,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="About this site">
-            <h2 className="label text-warm">The district</h2>
+            <h2 className="label text-warm">{t("footer.theDistrict")}</h2>
             <ul className="mt-5 space-y-2.5">
               {[
                 { href: "/heritage", label: "Heritage" },
@@ -146,7 +148,7 @@ export function Footer() {
               onClick={() => openAsk()}
               className="label mt-6 text-warm transition-colors hover:text-ivory"
             >
-              Ask Belagavi →
+              {t("common.askBelagavi")} →
             </button>
           </nav>
         </div>
@@ -157,8 +159,15 @@ export function Footer() {
             List of Tourist Places, January to December 2024. The list records
             no opening hours and no entry fees, so none are stated here.
           </p>
+          {lang === "kn" && (
+            /* Shown only in Kannada. In English there is nothing to
+               disclose — the content IS the department's English. */
+            <p className="mt-5 max-w-3xl border-l-2 border-warm/50 pl-4 text-[0.875rem] leading-relaxed text-warm/90">
+              {t("lang.contentNotice")}
+            </p>
+          )}
           <p className="label mt-6 text-ivory/45">
-            © Government of Karnataka · Karnataka Tourism
+            © {t("footer.government")} · Karnataka Tourism
           </p>
         </div>
       </div>
