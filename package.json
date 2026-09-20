@@ -13,7 +13,8 @@
     "verify": "NEXT_DIST_DIR=.next-verify NEXT_PUBLIC_SITE_URL=http://localhost:3000 next build",
     "content": "node scripts/extract-destinations.mjs",
     "geocode": "node --experimental-strip-types --no-warnings scripts/geocode-destinations.mjs",
-    "photos": "node --experimental-strip-types scripts/extract-pdf-photos.mjs"
+    "photos": "node --experimental-strip-types scripts/extract-pdf-photos.mjs",
+    "translate": "node --experimental-strip-types --no-warnings scripts/translate.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.127.0",
