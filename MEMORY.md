@@ -190,6 +190,60 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-20 — Kannada toggle ships; the official Kannada text does not
+
+The `EN / ಕನ್ನಡ` toggle is back and works. It switches the **interface** —
+nav, footer, skip link, menu labels — persists the choice, syncs it across
+tabs, and sets `<html lang>` so a screen reader announces Kannada as
+Kannada rather than mispronouncing it as English.
+
+**A recommendation of mine that turned out wrong, and how.** Asked to use
+Google Translate, I argued against it and recommended extracting the
+department's official Kannada PDF instead: authoritative text beats a
+machine guess, and it is free. I verified the file was real text (not a
+scan) with the same 101-row structure. **I did not verify the characters
+were correct.** That was the check that mattered.
+
+They are not. The font's character mapping is broken:
+
+| Extracted | Should be |
+|---|---|
+| `ಕಪಿಲೆೀಶವ ರ` | ಕಪಿಲೇಶ್ವರ |
+| `ದೀವಸ್ವಥ ನ` | ದೇವಸ್ಥಾನ |
+| `ಮ್ಯಯ ಸಿಯಂ` | ಮ್ಯೂಸಿಯಂ |
+| `ರಂರ್ಮAಟ್ಪ್ದ` | ರಂಗಮಂಟಪದ (a stray **Latin A** inside a Kannada word) |
+
+Measured across four pages: 83 words split by spurious spaces, 62 doubled
+vowel signs, 27 orphaned matras, 19 spaces after a virama. The spaces are
+repairable heuristically; **the wrong codepoints are not** — that
+information is gone. Publishing it would put visibly misspelled Kannada on
+a Karnataka government site, which is worse than English.
+
+**So:** destination text stays English, and the footer says so **in
+Kannada** when Kannada is selected rather than letting a reader discover
+it. `/about` now asks the department for the source document the PDF was
+built from — that is the only route to correct authoritative Kannada.
+
+**Architecture: client-side, NOT `/kn` routes** — a reversal of what was
+agreed, for a reason that only appeared afterwards. Route-based i18n is
+correct when there is translated *content*; prerendering 145 Kannada URLs
+whose body text is English would publish near-duplicate pages and tell
+search engines a Kannada site exists when it does not. All 145 pages stay
+static. The plumbing moves to routes the day real content arrives.
+
+`useSyncExternalStore` rather than useState + useEffect: localStorage is an
+external store, it reads the real value during hydration so there is no
+flash of the wrong language, and subscribing to `storage` syncs the choice
+across tabs.
+
+**Also recorded honestly:** the interface translations were written
+**without a Kannada speaker**. They are standard terms and more likely
+right than wrong, but that is not the standard for a state government site
+in the state's own language. `/about` asks for a native review.
+
+Google Cloud Translation was checked and is **not enabled** on the key
+(403), and remains declined for official text regardless.
+
 ### 2026-09-20 — pushed to GitHub
 
 Remote: `git@github.com:LazyWiz007/belgaum-toursim-pop.git` (**private**).
@@ -1184,6 +1238,9 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 | 2026-09-20 | Leaked Maps key: user declined to rotate | Recorded rather than argued. It is the department's billing account, the key is restricted to 55 APIs instead of 3, and no Cloud-side daily quota exists. Rotation and restriction remain outstanding. |
 | 2026-09-20 | The department's PDFs are linked, not mirrored | They live on the department's Drive, so a corrected edition replaces itself and the department keeps control. The trade-off is a dependency on those links staying public — if they become load-bearing, mirror into `public/` with the department's agreement. |
 | 2026-09-20 | `/plan/itineraries` points at the department's eleven circuits | The page was asking whether the department had published itineraries. It had. Leaving the question up once the answer was in hand would have been the site stating something untrue about its own source. |
+| 2026-09-20 | The official Kannada PDF cannot be used — broken character mapping | Not spacing noise: `ಕಪಿಲೇಶ್ವರ` extracts as `ಕಪಿಲೆೀಶವ ರ` and one word contains a Latin "A". Spurious spaces are repairable; wrong codepoints are not. **Do not attempt this extraction again without checking the characters, not just the structure.** Ask the department for the source document. |
+| 2026-09-20 | Kannada toggle is client-side, not `/kn` routes | Routes are right once there is translated content. With English bodies, 145 Kannada URLs would be near-duplicate pages claiming a Kannada site that does not exist. Keeps all pages static; becomes routes when real content lands. |
+| 2026-09-20 | Machine translation declined for official text, twice | Place names are what MT gets wrong, and these are the department's own published words on a government site. Cloud Translation is also not enabled on the key. Interface chrome is ours to translate; the department's descriptions are not. |
 | 2026-09-19 | Own `<picture>` + build-time `sharp` pipeline over `next/image` | The pipeline emits exactly the widths and formats wanted; re-optimising would redo finished work. |
 
 | 2026-09-19 | Script accents set in Cormorant italic rather than a script font | Four short decorative phrases do not justify a third typeface. Adding one would be a change to the design system, not a detail. |
