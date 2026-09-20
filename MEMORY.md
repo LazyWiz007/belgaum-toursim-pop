@@ -190,6 +190,77 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-20 — Publication covers, and a second frame shape
+
+**Covers.** The two publication cards were borrowing unrelated photographs
+(`heritage`, `belagavi-city`). They now use cover mockups the client supplied:
+`assets/publications/*.png` → `public/media/publications/*` via a new
+`PUBLICATION_COVERS` group in the media pipeline. 2.5 MB PNG in, ~110 KB AVIF
+out, three widths each.
+
+Sources sit in `assets/` and are **committed**, unlike `photos/`. `photos/` is
+gitignored because it is client-Drive material that can be fetched again;
+these cannot be regenerated from anything, so losing them would be permanent.
+
+⚠️ **These are AI-generated mockups showing an INVENTED cover for each real
+government publication.** Neither resembles what the department actually
+published, and small type in both is garbled — the second shows a map reading
+"Konald Fort". They are decorative and the department has not approved them.
+Raised with the client. The accurate replacement is page 1 of each PDF, which
+is the real cover and is already linked from these same cards; that needs the
+department's agreement. Same class of problem as `congress_well_park.jpg`,
+which is excluded for being AI-generated — flagged the same way here.
+
+**A second frame shape: `.clip-plate`.** The arch mask was doing every frame on
+the site — eight places — and had begun to read as a default rather than a
+choice, which is what the client said. The publications are the only landscape
+frames on the page and the portrait arch had to be squashed flat to fit them,
+so they were the right place to break the pattern.
+
+`.clip-plate` is a chamfered cut-corner plate: the district's other built form
+(the stone plinth), and a mounted-plate edge, which suits book covers.
+Implemented as `clip-path: polygon()` with the cut in `rem`, **not** as an SVG
+mask — a mask's viewBox stretches with its box, so one file gives a 45° chamfer
+on one card and a lopsided one on the next. In `rem` it is 45° at any size and
+scales with the reader's text-size setting. 1.75rem cut on phones, 2.75rem from
+`sm`. Available to any section that wants off the arch; the arch keeps the
+other seven.
+
+Verified: `tsc` clean, `eslint` clean, `npm run verify` builds 145 pages, all
+12 srcSet URLs resolve on disk, both covers present in the prerendered HTML,
+`check:corpus` PASS.
+
+### 2026-09-20 — Hero fits a phone: caption trimmed, masthead and caption unstacked
+
+The hero's call to action was sitting on top of the slide caption on a phone.
+It was not a text-length problem, it was a positioning one: the masthead was
+centred in the full `100svh` frame while the caption was pinned to that frame's
+bottom edge, two independently positioned blocks that collide once the box is
+short enough. Measured at 375px wide: **49px of clearance at 812px tall, and
+overlapping below about 720px** — which is an ordinary phone once the browser's
+bars are showing.
+
+- **Below `lg`, the masthead and caption now share one flex column.** They
+  cannot overlap at any height. Clearance is now positive from 560px up
+  (37px at 560, 163px at 812). From `lg` the caption goes back to
+  `absolute bottom-0` and the masthead to the true centre of the frame —
+  the intended composition, unchanged, and verified unchanged at 1440×900.
+- **The slide description is hidden below `sm`.** The visitor's ask. The name
+  plus "Explore this place" is the whole job of a caption; the description is
+  on the page it links to, one tap away.
+- **The pause control stays on mobile, but loses its ring.** It is now a bare
+  glyph inline with the progress bar rather than a bordered circle over the
+  photograph, at a 36×44 target (WCAG 2.5.8 wants 24×24). The visitor asked
+  for it removed; it was not, because it is the site's only WCAG 2.2.2
+  (Pause, Stop, Hide) control and the clips loop well past five seconds while
+  the slides advance on their own. Deleting it on mobile would put the
+  failure back on the platform most of this site's visitors use. Flagged to
+  the visitor with the alternative — no video autoplay and no auto-advance on
+  phones, which removes the *motion* rather than the control.
+
+Verified: `tsc --noEmit` clean, `eslint` clean, `npm run verify` builds,
+`check:corpus` PASS.
+
 ### 2026-09-20 — Kannada toggle ships; the official Kannada text does not
 
 The `EN / ಕನ್ನಡ` toggle is back and works. It switches the **interface** —

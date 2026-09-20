@@ -52,7 +52,10 @@ export function Publications() {
                 rel="noopener noreferrer"
                 className="group block"
               >
-                <div className="mask-arch relative aspect-[16/10] overflow-hidden">
+                {/* The plate, not the arch. These are the only two landscape frames on
+                    the page and the arch had to be squashed flat to fit them; see
+                    `.clip-plate` in globals.css. */}
+                <div className="clip-plate relative aspect-[16/10] overflow-hidden bg-forest/5">
                   <Frame
                     slug={p.media}
                     sizes="(max-width: 1024px) 92vw, 46vw"

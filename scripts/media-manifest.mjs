@@ -119,6 +119,32 @@ export const FEATURES = [
 ];
 
 /**
+ * Cover mockups for the department's two publications.
+ *
+ * NOT photography, and not the department's artwork: these are generated
+ * mockups supplied by the client, showing an invented cover design for each
+ * real publication. They stand in until the department provides its own
+ * cover images — or until the covers are lifted from page 1 of the two PDFs,
+ * which is the accurate option and needs the department's say-so.
+ *
+ * Sources live in `assets/` rather than `photos/`, because `photos/` is
+ * gitignored as client-Drive material and these are neither: they are not
+ * regenerable from anything, so they are committed.
+ */
+export const PUBLICATION_COVERS = [
+  {
+    slug: "coffee-table-book",
+    src: "assets/publications/coffee-table-book.png",
+    alt: "The Belagavi Coffee Table Book lying on a wooden table beside a cup of coffee, its cover showing fort ramparts above the city at sunrise",
+  },
+  {
+    slug: "complete-guide",
+    src: "assets/publications/complete-guide.png",
+    alt: "The Complete Guide to Belagavi Tourism on a desk with a map, compass and camera, its cover showing the fort walls above the city",
+  },
+];
+
+/**
  * Hero background video.
  *
  * Sources are 4K and 174-722 MB each; `scripts/prepare-video.mjs` cuts them

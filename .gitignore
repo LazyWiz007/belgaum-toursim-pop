@@ -29,4 +29,10 @@ photos/_from-pdf/
 
 # pdftohtml drops images beside its input. The extractor now runs in a
 # scratch dir, but this keeps a stray run out of a commit.
+#
+# Both source PDFs, not just the English one: a hand-run against the Kannada
+# PDF put three of these in a commit before anyone noticed. The loose
+# landmark photographs in the root (hero_bg.jpg and the rest) are real source
+# material and are deliberately NOT matched by these patterns.
 Belagavi_District_New_Tourist_Places_English_Official*-*.jpg
+Belagavi District_Tourist Places_in kannada*-*.jpg

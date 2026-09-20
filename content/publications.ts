@@ -25,7 +25,14 @@ export type Publication = {
   contents?: string[];
   href: string;
   cta: string;
-  /** Media slug for the card image. */
+  /**
+   * Media slug for the card image.
+   *
+   * These are generated cover mockups supplied by the client, not the
+   * department's artwork and not photographs — see PUBLICATION_COVERS in
+   * `scripts/media-manifest.mjs`. The accurate replacement is page 1 of
+   * each PDF, which needs the department's agreement.
+   */
   media: string;
 };
 
@@ -38,7 +45,7 @@ export const PUBLICATIONS: Publication[] = [
       "The department's photographic survey of the district — festivals, historical sites, eco-tourism and the places people actually go. Made to be looked at rather than searched, and the best single thing to read before a first visit.",
     href: "https://drive.google.com/file/d/1sK-B9hNfWP5ZkQz0-qGRRRulpxU0KCAp/view?usp=sharing",
     cta: "View the book",
-    media: "heritage",
+    media: "coffee-table-book",
   },
   {
     slug: "detailed-guide",
@@ -59,7 +66,7 @@ export const PUBLICATIONS: Publication[] = [
     ],
     href: "https://drive.google.com/file/d/1SfNg0-cYuyE7SvrEvaXZwo8tWav5jhZz/view?usp=sharing",
     cta: "Download the guide",
-    media: "belagavi-city",
+    media: "complete-guide",
   },
 ];
 

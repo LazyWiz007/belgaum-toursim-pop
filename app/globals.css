@@ -160,6 +160,39 @@
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
   }
+
+  /* A cut-corner plate — the second frame shape.
+ 
+     The arch is a portrait silhouette and it is doing the job in eight
+     places. On a landscape frame it has to be squashed to fit, and next to
+     everything else on the page it stops reading as a choice. This is the
+     other shape the district's own building actually uses: the chamfered
+     stone plinth, and the cut corner of a mounted plate.
+ 
+     `clip-path` rather than an SVG mask, because the cut is an absolute
+     length. A mask's viewBox stretches with its box, so the same file gives
+     a 45-degree chamfer on one card and a lopsided one on the next; a
+     polygon in `rem` is 45 degrees at every size, and scales with the
+     reader's text-size setting rather than ignoring it. */
+  .clip-plate {
+    --plate-cut: 1.75rem;
+    clip-path: polygon(
+      var(--plate-cut) 0,
+      calc(100% - var(--plate-cut)) 0,
+      100% var(--plate-cut),
+      100% calc(100% - var(--plate-cut)),
+      calc(100% - var(--plate-cut)) 100%,
+      var(--plate-cut) 100%,
+      0 calc(100% - var(--plate-cut)),
+      0 var(--plate-cut)
+    );
+  }
+
+  @media (min-width: 640px) {
+    .clip-plate {
+      --plate-cut: 2.75rem;
+    }
+  }
 }
 
 /* On short viewports — landscape phones, mostly — the centred masthead and

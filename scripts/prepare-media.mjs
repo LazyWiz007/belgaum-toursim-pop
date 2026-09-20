@@ -18,7 +18,14 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { HERO, EXPERIENCES, BANDS, FEATURES, OFFICIAL_PHOTOS } from "./media-manifest.mjs";
+import {
+  HERO,
+  EXPERIENCES,
+  BANDS,
+  FEATURES,
+  OFFICIAL_PHOTOS,
+  PUBLICATION_COVERS,
+} from "./media-manifest.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public", "media");
@@ -187,7 +194,7 @@ function serialise(images, patterns) {
 export type MediaAsset = {
   slug: string;
   alt: string;
-  group: "hero" | "experiences" | "bands" | "features" | "official";
+  group: "hero" | "experiences" | "bands" | "features" | "official" | "publications";
   width: number;
   height: number;
   aspectRatio: number;
@@ -252,6 +259,13 @@ async function main() {
     if (r) official.push(r);
   }
 
+  console.log("\nPublication covers");
+  const publications = [];
+  for (const e of PUBLICATION_COVERS) {
+    const r = await processImage(e, TILE_WIDTHS, "publications");
+    if (r) publications.push(r);
+  }
+
   console.log("\nPatterns");
   const patterns = await processPatterns();
 
@@ -262,7 +276,7 @@ async function main() {
   await mkdir(path.dirname(manifest), { recursive: true });
   await writeFile(
     manifest,
-    serialise([...hero, ...tiles, ...bands, ...features, ...official], patterns),
+    serialise([...hero, ...tiles, ...bands, ...features, ...official, ...publications], patterns),
     "utf8",
   );
 

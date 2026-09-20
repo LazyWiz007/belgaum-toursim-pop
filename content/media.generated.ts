@@ -4,7 +4,7 @@
 export type MediaAsset = {
   slug: string;
   alt: string;
-  group: "hero" | "experiences" | "bands" | "features" | "official";
+  group: "hero" | "experiences" | "bands" | "features" | "official" | "publications";
   width: number;
   height: number;
   aspectRatio: number;
@@ -32,6 +32,26 @@ export const MEDIA: Record<string, MediaAsset> = {
     aspectRatio: 1.5,
     widths: [640, 1280, 1920],
     blurDataURL: "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoAvQTPwa0xS7lWinWlpW6WAAP6opoboUfoVVl+hTi6tBNZ3KO0PJqHcb20q04Ye8qgK8H9rgwg6IyWlZCGd/9ghE9pw+ZP5TkQA+0eUwF1XzSbB3PjbwMpiYKJu/mURtjpYzv6I7FB7H4ipp5ABxroqzk9ggIP5//9tcSV4vJNA1Rpm1FEHLxfVbLXAkfgSZ8NAAA==",
+  },
+  "coffee-table-book": {
+    slug: "coffee-table-book",
+    alt: "The Belagavi Coffee Table Book lying on a wooden table beside a cup of coffee, its cover showing fort ramparts above the city at sunrise",
+    group: "publications",
+    width: 1536,
+    height: 1024,
+    aspectRatio: 1.5,
+    widths: [640, 1280, 1536],
+    blurDataURL: "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdMoAlxRgkTrJatJ8Zm7y59HnQAP7QzuKi7d6FvyowIaOIHmWxzERZ+Fxodd8XzD99Hkpodk6Yfv+tYUhStEkn4lu7yx+7h/J9297ZobakYbgudgpVnlSdkFMgcY6Kny8KEV6jCAvdQJFxjXQu9bHwAq1YBTHv8dqeiKD/+Ik3KIBfQAUPFCIQATJZYAA=",
+  },
+  "complete-guide": {
+    slug: "complete-guide",
+    alt: "The Complete Guide to Belagavi Tourism on a desk with a map, compass and camera, its cover showing the fort walls above the city",
+    group: "publications",
+    width: 1536,
+    height: 1024,
+    aspectRatio: 1.5,
+    widths: [640, 1280, 1536],
+    blurDataURL: "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCdMoMul0kVYqFFiChClto1bo98AP6sCzHJYbDWf5X4r7dywLplXl7ITPThWtk5DjD1IbWCxCMTDgZgZMiFPNEhO54w9OWPCGzOQ7muR3hSeVMoCf5rX7TA16wuisxOSIQNf5pVaiJpixZiYh6dBV0ukIa76BBlhbHmNXUhEpqfnemB2mJCC1JXtREhU9WgXyFSKq+Mv2yGAAA=",
   },
   "degaon": {
     slug: "degaon",
