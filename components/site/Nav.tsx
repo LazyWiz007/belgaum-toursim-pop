@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Masthead } from "./Masthead";
 import { useLang } from "./LanguageProvider";
+import { openSearch } from "@/lib/search-bus";
+import { TextSize } from "./TextSize";
 import { LANGUAGES } from "@/content/ui-strings";
 
 /**
@@ -153,8 +155,13 @@ export function Nav() {
             className="flex shrink-0 items-center gap-5 self-center pt-1"
             style={solid ? undefined : OVER_HERO_SHADOW}
           >
-            <Link
-              href="/explore#find"
+            <span className="hidden sm:flex">
+              <TextSize tone={solid ? "light" : "dark"} />
+            </span>
+
+            <button
+              type="button"
+              onClick={openSearch}
               aria-label={t("nav.search")}
               className={[
                 "label hidden items-center gap-2 text-[0.8125rem] transition-colors duration-500 sm:inline-flex",
@@ -166,7 +173,7 @@ export function Nav() {
                 <path d="M11 11l4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
               </svg>
               {t("nav.search")}
-            </Link>
+            </button>
 
             {/* The language toggle. It was removed when it did nothing;
                 it is back now that it does. It switches the INTERFACE —
@@ -260,10 +267,32 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="mt-auto flex items-center gap-6 border-t border-sandstone/30 pt-5">
-            <Link href="/explore#find" onClick={() => setOpen(false)} className="label text-charcoal/85">
+          <div className="mt-auto flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-sandstone/30 pt-5">
+            <TextSize tone="light" />
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openSearch();
+              }}
+              className="label min-h-11 text-charcoal/85"
+            >
               {t("nav.search")}
-            </Link>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setLang(lang === "en" ? "kn" : "en")}
+              aria-label={lang === "en" ? "Switch to Kannada" : "Switch to English"}
+              className="label min-h-11 text-charcoal/85"
+            >
+              {LANGUAGES.map((l, i) => (
+                <span key={l.code}>
+                  {i > 0 && <span className="px-1.5 opacity-40">/</span>}
+                  <span className={l.code === lang ? "text-turmeric" : undefined}>{l.native}</span>
+                </span>
+              ))}
+            </button>
           </div>
         </div>
       </div>

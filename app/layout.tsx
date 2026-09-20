@@ -5,6 +5,8 @@ import { Nav } from "@/components/site/Nav";
 import { AskBelagavi } from "@/components/ask/AskBelagavi";
 import { Footer } from "@/components/site/Footer";
 import { LanguageProvider } from "@/components/site/LanguageProvider";
+import { SiteSearch } from "@/components/search/SiteSearch";
+import { buildSearchIndex } from "@/lib/search-index";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -75,6 +77,9 @@ export default function RootLayout({
           </div>
           <Footer />
           <AskBelagavi />
+          {/* The index is built here, on the server, so the client gets
+              data rather than the modules that produce it. */}
+          <SiteSearch docs={buildSearchIndex()} />
         </LanguageProvider>
 
         {/* Vercel Analytics and Speed Insights.
