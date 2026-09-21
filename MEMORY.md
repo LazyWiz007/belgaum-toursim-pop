@@ -190,6 +190,39 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-21 — The Ask Belagavi pill goes gold and turns; the mobile menu clears it
+
+**Overlap.** The pill is `fixed bottom-5/7` at `z-70`, the mobile menu overlay
+is `z-60`, so the pill floats over the open menu — intended, but it was
+landing on the utilities row and clipping the language toggle to "ENGLIS".
+The row is lifted clear (`pb-24 sm:pb-28` on the overlay's column) rather than
+the pill being hidden, because the point of the pill is to stay reachable.
+28px of clearance now, and the row no longer intersects it at all.
+
+**Gold pill.** `bg-forest` → `bg-turmeric`. The label had to flip with it:
+ivory on turmeric measures about **2:1**, forest on turmeric **5.59:1**, which
+clears AA for this size. The ring went forest too — a turmeric ring on a
+turmeric pill is not a ring — and a drop shadow replaces the separation the
+dark fill used to give it over the hero video.
+
+**New: `<PatternMask>`** in `components/ornament/Pattern.tsx`. The ornament
+PNGs are ivory line drawings, right on a dark ground and nearly invisible on
+a light one, so the mandala dissolved into the gold. It renders the same file
+as a CSS mask over `bg-current` instead of as an `<img>`, so the ornament
+takes `currentColor` and can sit on anything. Available anywhere the ornament
+needs to be a colour other than ivory.
+
+**Rotation.** `@keyframes ornament-turn`, 18s linear infinite on the mandala.
+Slow on purpose: noticeable at the edge of vision, not enough to pull the eye
+off the page. **No pause control is needed** — the existing
+`prefers-reduced-motion` block sets `animation-iteration-count: 1 !important`
+on everything, which ends an infinite animation after a single turn. That
+block is load-bearing for this; do not narrow it to named animations.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS.
+Rotation checked by driving `currentTime` (the pane freezes animation clocks
+when hidden): 0° → 90° → 180° → 270° → 360° across 18s.
+
 ### 2026-09-20 — The header drops to three links; the site stops counting itself
 
 **Header is now Explore / Events / About.** Stories and Experiences removed,

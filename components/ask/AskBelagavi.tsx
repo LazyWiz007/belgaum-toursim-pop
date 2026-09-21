@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { sendMessage, isLive, RateLimited, type ChatMessage } from "@/lib/chat-transport";
 import { onAsk } from "@/lib/ask-bus";
-import { Pattern } from "@/components/ornament/Pattern";
+import { Pattern, PatternMask } from "@/components/ornament/Pattern";
 import { UseMyLocation } from "./UseMyLocation";
 import { RichText } from "./RichText";
 import type { LatLng } from "@/lib/geo";
@@ -158,19 +158,32 @@ export function AskBelagavi() {
         onClick={() => setOpen(true)}
         aria-label="Open Ask Belagavi"
         aria-expanded={open}
+        /* Gold, not forest. Forest text on turmeric measures 5.6:1, which
+           clears AA for this label's size; ivory on turmeric would have been
+           2:1, so the type had to flip with the fill. The ring goes forest
+           for the same reason — a turmeric ring on a turmeric pill is not a
+           ring. The shadow does the work the dark fill used to: this sits
+           over the hero video, and gold on a bright sky needs separating
+           from it. */
         className={[
           "group fixed bottom-5 right-5 z-[70] flex items-center gap-2.5 rounded-full",
-          "bg-forest py-3 pl-3.5 pr-5 ring-1 ring-turmeric/45",
-          "transition-all duration-500 hover:ring-turmeric hover:pr-6",
+          "bg-turmeric py-3 pl-3.5 pr-5 ring-1 ring-forest/20",
+          "transition-all duration-500 hover:bg-warm hover:ring-forest/40 hover:pr-6",
           open ? "pointer-events-none translate-y-3 opacity-0" : "opacity-100",
           "sm:bottom-7 sm:right-7",
         ].join(" ")}
-        style={{ transitionTimingFunction: "var(--ease-cine)" }}
+        style={{
+          transitionTimingFunction: "var(--ease-cine)",
+          boxShadow: "0 8px 28px rgba(10,24,17,0.32), 0 1px 4px rgba(10,24,17,0.22)",
+        }}
       >
-        <span className="relative block h-6 w-6 shrink-0">
-          <Pattern name="mandala" opacity={0.9} className="h-full w-full" />
-        </span>
-        <span className="label text-ivory">Ask Belagavi</span>
+        {/* Masked rather than drawn, so the ivory artwork takes the pill's
+            forest ink instead of vanishing into the gold. */}
+        <PatternMask
+          name="mandala"
+          className="h-6 w-6 shrink-0 text-forest/70 animate-[ornament-turn_18s_linear_infinite]"
+        />
+        <span className="label text-forest">Ask Belagavi</span>
       </button>
 
       {/* Panel */}

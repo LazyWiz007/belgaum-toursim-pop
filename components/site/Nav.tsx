@@ -245,7 +245,13 @@ export function Nav() {
         // links out of the tab order, not just out of sight.
         inert={!open}
       >
-        <div className="flex h-full flex-col px-6 py-5">
+        {/* The Ask Belagavi pill is `fixed bottom-5/7` at z-70 and this
+            overlay is z-60, so the pill floats over the menu — by design,
+            but it was landing squarely on the utilities row and clipping the
+            language toggle. The row is lifted clear of it rather than the
+            pill being hidden, because the point of the pill is to stay
+            reachable. 20px pill inset + 48px pill + breathing room. */}
+        <div className="flex h-full flex-col px-6 pb-24 pt-5 sm:pb-28">
           <div className="flex items-center justify-between">
             <span className="font-serif text-2xl font-medium text-forest">
               Belagavi<span className="text-turmeric">.</span>

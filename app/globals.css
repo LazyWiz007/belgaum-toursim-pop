@@ -117,6 +117,23 @@
 }
 
 /* The scroll cue's travelling dot. */
+/* A slow turn for the Ask Belagavi mandala, so the pill reads as live
+   rather than as a static badge. 18s is deliberate: fast enough to notice
+   at the edge of vision, slow enough not to pull the eye off the page.
+
+   No pause control, because the `prefers-reduced-motion` block at the foot
+   of this file already stops it dead — that rule sets
+   `animation-iteration-count: 1` on everything, which ends an infinite
+   animation after one turn. */
+@keyframes ornament-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes trickle {
   0% {
     transform: translateY(-100%);

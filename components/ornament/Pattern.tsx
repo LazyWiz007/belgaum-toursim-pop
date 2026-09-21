@@ -54,6 +54,42 @@ export function Pattern({ name, className = "", opacity = 0.07 }: Props) {
 }
 
 /**
+ * The same ornament as `<Pattern>`, painted in the current text colour
+ * rather than its own ivory.
+ *
+ * The PNGs are ivory line drawings. That is right on a dark ground and
+ * nearly invisible on a light one — measured, ivory on turmeric is about
+ * 2:1, so when the Ask Belagavi pill went gold the mandala dissolved into
+ * it. Using the file as a CSS mask instead of as an image lets the ornament
+ * take `currentColor`, so it stays legible on whatever it sits on.
+ */
+export function PatternMask({
+  name,
+  className = "",
+}: {
+  name: PatternName;
+  className?: string;
+}) {
+  const url = `url("${FILES[name]}")`;
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none block bg-current ${className}`}
+      style={{
+        WebkitMaskImage: url,
+        maskImage: url,
+        WebkitMaskSize: "contain",
+        maskSize: "contain",
+        WebkitMaskRepeat: "no-repeat",
+        maskRepeat: "no-repeat",
+        WebkitMaskPosition: "center",
+        maskPosition: "center",
+      }}
+    />
+  );
+}
+
+/**
  * A horizontal rule with the district's vine motif at its centre — used
  * between the hero and the first section, where a plain <hr> would feel
  * like an admin page.
