@@ -164,20 +164,7 @@
     font-family: var(--font-serif);
   }
 
-  /* Kannada has no glyphs in Cormorant or Manrope — not a thin set, none.
-     Left alone, every Kannada heading falls through to whatever the OS
-     supplies: inconsistent on Android, tofu on some Windows installs.
-
-     Scoped to `:lang(kn)`, which the Kannada root layout puts on <html>, so
-     an English document neither downloads these faces nor redefines a token.
-     Proper nouns stay in Latin script inside Kannada text, so the Latin
-     faces stay ahead of the Kannada ones in each stack. */
-  :lang(kn) {
-    --font-serif: var(--font-cormorant), var(--font-kannada-serif),
-      "Noto Serif Kannada", Georgia, serif;
-    --font-sans: var(--font-manrope), var(--font-kannada-sans),
-      "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
-  }
+  /* Kannada script has no glyphs in Cormorant or Manrope. */
 
   /* Temple-arch silhouette, taken from the district pattern artboards.
      Used as an image mask so a photograph reads as a considered object

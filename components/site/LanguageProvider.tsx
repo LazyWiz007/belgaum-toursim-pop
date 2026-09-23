@@ -1,29 +1,27 @@
 "use client";
 
-import { createContext, useCallback, useContext } from "react";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import { t, type Lang } from "@/content/ui-strings";
-import { swapLocale } from "@/lib/i18n";
 
 /**
- * Interface language, as decided by the route.
+ * Interface language.
  *
- * This used to be a localStorage store that switched the chrome and nothing
- * else, with a note saying the plumbing would move to `/kn` routes the day
- * real content arrived. It has.
+ * Client-side and localStorage-backed, deliberately — NOT `/kn` routes.
  *
- * The language is now a fact about the URL — `/explore` is English,
- * `/kn/explore` is Kannada — and it is handed in from the root layout rather
- * than read from the browser. That means it is already correct in the
- * server-rendered HTML: no flash of the wrong language on hydration, and no
- * possibility of the chrome disagreeing with the page it sits around.
+ * Route-based i18n is the right answer when there is translated *content*
+ * to serve, because each language gets its own indexable URL. We do not
+ * have that yet: the department's Kannada PDF extracts as corrupted text,
+ * so destination descriptions remain in English. Prerendering 145 Kannada
+ * URLs whose body text is English would publish near-duplicate pages and
+ * tell search engines there is a Kannada site when there is not.
  *
- * `<html lang>` is set by the root layout itself and is no longer written
- * here. A screen reader picks its voice from the document language, so it
- * has to be right in the markup, not corrected afterwards by an effect.
+ * So this switches the chrome only, leaves all 145 pages static, and the
+ * plumbing moves to `/kn` routes the day real content arrives.
  *
- * localStorage survives for one job only: remembering which language a
- * returning visitor last chose, so the toggle can be a real navigation and
- * still feel sticky.
+ * `<html lang>` is updated with the toggle. A screen reader announces text
+ * in the language the document declares, so leaving it at "en" while
+ * showing Kannada would make the navigation unintelligible — worse than
+ * not translating it at all.
  */
 
 const STORAGE_KEY = "belagavi:lang";
@@ -36,32 +34,55 @@ const LanguageContext = createContext<Ctx>({
   t: (key) => t(key, "en"),
 });
 
-export function LanguageProvider({
-  lang,
-  children,
-}: {
-  lang: Lang;
-  children: React.ReactNode;
-}) {
-  /**
-   * Switching language is a navigation, not a state change.
-   *
-   * The two languages are two different documents under two different root
-   * layouts, so this cannot be done by re-rendering — and should not be. A
-   * real navigation means the Kannada page has its own URL to share, its own
-   * entry in history, and `lang="kn"` in the markup rather than patched on
-   * afterwards.
-   *
-   * The preference is recorded on the way out so a returning visitor can be
-   * sent to the language they last picked.
-   */
+/**
+ * The stored preference, as an external store.
+ *
+ * `useSyncExternalStore` rather than useState + useEffect: localStorage IS
+ * an external store, so this is what the hook is for. It also reads the
+ * real value during hydration instead of rendering English and correcting
+ * on the next commit — no flash of the wrong language — and subscribing to
+ * `storage` means switching language in one tab switches it in the others.
+ */
+const listeners = new Set<() => void>();
+
+function subscribe(onChange: () => void): () => void {
+  listeners.add(onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function getSnapshot(): Lang {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === "kn" ? "kn" : "en";
+  } catch {
+    // Private browsing, or storage blocked. English is a fine default.
+    return "en";
+  }
+}
+
+/** The server cannot know a per-visitor preference. */
+function getServerSnapshot(): Lang {
+  return "en";
+}
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const setLang = useCallback((next: Lang) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Preference just will not persist; the navigation still happens.
+      // Preference just will not persist; the toggle still works this visit.
     }
-    window.location.assign(swapLocale(next === "kn" ? "en" : "kn", window.location.pathname));
+    // `storage` only fires in OTHER tabs, so this tab is told directly.
+    listeners.forEach((l) => l());
   }, []);
 
   return (

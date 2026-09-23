@@ -1,6 +1,0 @@
-{
-  "machine": false,
-  "target": "kn",
-  "note": "Empty until `npm run translate` runs. Committed so the import always resolves and a clone without a Google API key still builds — see lib/i18n.ts.",
-  "strings": {}
-}
