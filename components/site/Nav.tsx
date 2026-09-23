@@ -9,6 +9,7 @@ import { openSearch } from "@/lib/search-bus";
 import { TextSize } from "./TextSize";
 import { LANGUAGES } from "@/content/ui-strings";
 import { MoreMenu } from "./MoreMenu";
+import { OVER_HERO_SHADOW } from "./nav-shadow";
 import { MORE_MENU } from "@/content/official-links";
 
 /**
@@ -37,19 +38,7 @@ const LINKS = [
  * Search indexes all three, so they are still one keystroke away.
  */
 
-/**
- * Over the hero, bare ivory text needs a shadow for the same reason the
- * caption does — bright daylight frames swallow it.
- *
- * Applied to the link row and the utilities, NOT to the <nav> itself. The
- * masthead sits on its own opaque plate, and when the shadow was set on the
- * container it inherited down into the wordmark, putting a dark halo behind
- * dark green type on a light background. `Masthead.tsx` has always said it
- * takes no shadow; this is what lets that hold.
- */
-const OVER_HERO_SHADOW = {
-  textShadow: "0 2px 16px rgba(10,24,17,0.95), 0 1px 3px rgba(10,24,17,0.75)",
-} as const;
+
 
 export function Nav() {
   // Transparent over the hero, ivory once past it. Tracked against the hero's

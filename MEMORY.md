@@ -190,6 +190,37 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-24 — Shadows off the "More" panel, and the same trap caught again
+
+The dropdown's labels rendered dark-on-ivory with a black halo. Not a
+styling choice — the panel is a child of the header's link row, and over the
+hero `Nav` puts a heavy dark `text-shadow` on that row so ivory type survives
+a bright sky. The panel inherited it.
+
+This is the **third** time this shadow has caused a bug, so the constant now
+lives in `components/site/nav-shadow.ts` with the rules written down:
+
+1. It goes on the link row and the utilities, never on `<nav>` or `<header>`
+   — higher up it inherits into the masthead and halos dark green type on its
+   ivory plate. (Already known; the comment lived in `Nav`.)
+2. Anything opaque *inside* the row must set `textShadow: "none"` to opt out.
+   That is this bug.
+3. **A `<button>` does not inherit it the way an `<a>` does.** Found while
+   fixing the above: Explore/Events/About carried the shadow over the hero
+   and "More" alone did not, so it was the one header item washing out
+   against a bright sky. The button now sets it explicitly.
+
+Own module rather than an export from `Nav`, because `Nav` imports
+`MoreMenu` — importing it back would close a cycle.
+
+Also dropped the panel's `shadow-2xl`; the border carries it, and flat suits
+the rest of the site. Border nudged to `sandstone/40` to hold the edge
+without the drop shadow.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS.
+Over the hero all four header items now report a shadow; the panel and every
+link in it report `none`; no `text-shadow` on `<nav>` or `<header>`.
+
 ### 2026-09-24 — A "More" menu in the header
 
 Added `components/site/MoreMenu.tsx` and `MORE_MENU` in

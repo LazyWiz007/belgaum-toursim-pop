@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { MORE_MENU } from "@/content/official-links";
 import { useLang } from "./LanguageProvider";
+import { OVER_HERO_SHADOW } from "./nav-shadow";
 
 /**
  * The header's "More" menu.
@@ -71,6 +72,10 @@ export function MoreMenu({ solid }: { solid: boolean }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
+        /* Explicit, because a <button> does not inherit `text-shadow` from
+           the link row the way its <a> neighbours do — without this "More"
+           was the one item in the header washing out over a bright sky. */
+        style={solid ? undefined : OVER_HERO_SHADOW}
         className={[
           "label group relative inline-flex items-center gap-1.5 whitespace-nowrap py-1.5",
           "text-[0.8125rem] transition-colors duration-500",
@@ -100,12 +105,20 @@ export function MoreMenu({ solid }: { solid: boolean }) {
 
       {/* `hidden` rather than opacity: an invisible panel that is still in
           the tab order is worse than no panel, and this one sits over page
-          content that must stay clickable when it is shut. */}
+          content that must stay clickable when it is shut.
+ 
+          `textShadow: none` is not cosmetic. Over the hero, `Nav` puts a
+          heavy dark text-shadow on the link row so ivory type survives a
+          bright sky — and this panel is a child of that row, so every label
+          inherited it and rendered dark-on-ivory with a black halo. It is
+          the same trap `Nav` already documents for the masthead: an opaque
+          plate inside the shadowed row has to opt out. */}
       <div
         id={panelId}
         hidden={!open}
+        style={{ textShadow: "none" }}
         className="absolute right-0 top-[calc(100%+0.85rem)] z-[80] w-[17rem] overflow-hidden
-                   rounded-sm border border-sandstone/30 bg-ivory shadow-2xl"
+                   rounded-sm border border-sandstone/40 bg-ivory"
       >
         <ul>
           {MORE_MENU.map((l, i) => (
