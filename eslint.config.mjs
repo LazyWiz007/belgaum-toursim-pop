@@ -31,6 +31,7 @@ const eslintConfig = [
       "components/site/Masthead.tsx",
       "components/site/Footer.tsx",
       "components/ornament/Pattern.tsx",
+      "components/about/Portrait.tsx",
     ],
     rules: { "@next/next/no-img-element": "off" },
   },

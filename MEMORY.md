@@ -190,6 +190,47 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-24 — The office-holders are on /about
+
+Seven portraits with names and designations: the Chief Minister, Deputy Chief
+Minister, District In-charge Minister and Minister of Tourism under one
+heading; the Deputy Commissioner, Joint Director and Deputy Director under
+another. New `content/officials.ts` and `components/about/Portrait.tsx`.
+
+**Not shipped as the supplied image.** The client's file is one 900×496
+composite with the names baked into the picture. Dropped in as-is it would
+scale to 0.38 on a 343px phone, rendering the designations about **5px
+tall** — plus baked-in text ignores the site's own text-size control, cannot
+be translated, cannot be searched and gives a screen reader nothing at all.
+
+So the seven circles were located in the source and cut out (all exactly
+152×152; row 1 at x 32/261/491/720, row 2 at x 80/368/648) and the words
+retyped as real text. 91 KB composite → 37.6 KB for seven files. The original
+composite stays in the repo untouched.
+
+Each crop is a square containing a circle on white, so a circular alpha mask
+is baked into every file — otherwise the corners would read as white squares
+on ivory, the same trap as the state emblem earlier today. **Do not add
+`rounded-full`**: it would clip inside the existing ring and shave it.
+
+Names and designations are transcribed **verbatim**, including "D.K
+Shivakumar" with no space after the initials and "Dist. Incharge Minister".
+DTDC is left unexpanded — the source does not say what it stands for, and
+guessing at the name of a statutory committee is exactly the invention to
+avoid.
+
+`Portrait` is its own component rather than a function in the page, because
+the `no-img-element` lint exception is scoped file by file on purpose and
+widening it to a whole page would be broader than the reason for it.
+
+⚠️ **This list goes stale silently** — see Open Questions. Two entries added
+there: confirming the office-holders, and asking for higher-resolution
+portraits.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS.
+All seven names in the prerendered `/about`, seven portraits referenced, files
+serve, corner alpha 0 and centre alpha 255, no overflow at 375px.
+
 ### 2026-09-24 — The state emblem replaces the tourism wordmark
 
 Masthead and footer now use the Karnataka state emblem the client supplied
@@ -1597,6 +1638,17 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 ---
 
 ## Open Questions
+
+- **Confirm the seven office-holders on `/about` before launch, and again at
+  every cabinet reshuffle or district posting.** `content/officials.ts` names
+  the Chief Minister, Deputy Chief Minister, District In-charge Minister,
+  Minister of Tourism, Deputy Commissioner, Joint Director and Deputy
+  Director. Nothing in the build will notice when one of them changes, and a
+  wrong minister on a government site is not a cosmetic bug. `REVIEWED` in
+  that file is the last date a human checked: 2026-09-24.
+- **Ask the department for higher-resolution portraits.** The seven supplied
+  are 152×152, cut from one composite. They render at 88px, so only ~1.7×
+  density — slightly soft on a retina screen, and they cannot be shown larger.
 
 1. **Photography rights** — are all `photos/` assets cleared for public use, and do
    any need a credit line?

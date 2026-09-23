@@ -4,6 +4,8 @@ import { DESTINATIONS, taluks, cardImage, withPhotography } from "@/content/dest
 import { STORY, DEPARTMENT, DISTRICT_OFFICE, SOURCE_URL, SOURCE_READ } from "@/content/about";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
+import { STATE_OFFICIALS, DISTRICT_OFFICIALS } from "@/content/officials";
+import { Portrait } from "@/components/about/Portrait";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
@@ -122,6 +124,52 @@ export default function AboutPage() {
                 <figcaption className="label mt-4 text-moss">{img.cap}</figcaption>
               </figure>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Office-holders.
+ 
+          Built from `content/officials.ts` as a real grid of images and text,
+          NOT as the composite the client supplied. That file is one 900x496
+          picture with the names baked into it: at 343px on a phone it scales
+          to 0.38, which renders the designations about 5px tall. Baked-in
+          text also ignores the site's text-size control, cannot be
+          translated, cannot be searched, and gives a screen reader nothing.
+          The portraits were cut out of it and the words retyped. */}
+      <section aria-labelledby="officials-heading" className="bg-ivory">
+        <div className="mx-auto max-w-[1600px] px-4 pb-24 sm:px-8">
+          <VineDivider className="mb-20" />
+
+          <h2
+            id="officials-heading"
+            className="max-w-3xl font-serif font-medium leading-[1.1] text-forest"
+            style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
+          >
+            Under whose
+            <span className="italic font-normal text-moss"> office</span>
+          </h2>
+
+          <div className="mt-14">
+            <h3 className="label text-sandstone">Government of Karnataka</h3>
+            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-8">
+              {STATE_OFFICIALS.map((o) => (
+                <li key={o.slug}>
+                  <Portrait official={o} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-16">
+            <h3 className="label text-sandstone">District Administration and Tourism Department, Belagavi</h3>
+            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-8">
+              {DISTRICT_OFFICIALS.map((o) => (
+                <li key={o.slug}>
+                  <Portrait official={o} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
