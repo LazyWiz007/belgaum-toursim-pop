@@ -190,6 +190,49 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-24 — The footer carries the official portal links
+
+Added `content/official-links.ts` and an official-portal band in the footer,
+taken from belagavitourism.com's own footer. 19 outbound links, every URL
+read off the department's site and **checked with a request** on 2026-09-24 —
+a footer is exactly where an invented URL survives longest unnoticed.
+
+- **District Administration** (`belagavi.nic.in`) — portal, Deputy
+  Commissioner, contact, feedback, help, who's who, district history.
+- **Karnataka Tourism Board** — Karnataka Tourism, the Tourism Policy page,
+  the policy PDF, the KTP 2015–2020 stamp duty notification, NIDHI
+  registration (Ministry of Tourism), Incredible India.
+- **Statutory row** — Terms and Conditions, Privacy Policy, complaints /
+  feedback / copyright, contribute, events and opportunities, and the
+  official district site.
+
+The statutory pages are **linked, not restated**. They are the department's
+text; hosting our own copy would mean a revision on their side needs a deploy
+on ours, and two versions of a privacy policy is worse than one.
+
+**Two links on the official footer are broken and were NOT copied:**
+- `kttf.karnatakatourism.org` ("KTTF Registration for Organizers") → **522**,
+  Cloudflare cannot reach the origin. Broken on the department's own site.
+- `karnatakatourism.org/department/index.php/tourism-policy/` → **404**.
+  Replaced with the board's live policy page, which is where
+  `karnatakatourism.org/tourism-policy/` redirects. The other candidate,
+  `/department/tourism-policy/`, is a soft-404 — it returns 200 with the
+  generic title and no policy text. Do not use it.
+
+Also not copied: the Icons8 credit (theirs, not ours — we do not use Icons8,
+so repeating it would be false), and their three separate links to the same
+complaints page, which are one link here.
+
+Office address, phone and email were already in `DISTRICT_OFFICE` and did not
+need adding.
+
+Fixed in passing: the footer's two publication links were the only outbound
+links without a screen-reader note, so they announced with no indication they
+leave the site. All 21 now carry one, plus `noopener noreferrer`.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS,
+no horizontal overflow at 375px, every link in the shipped HTML.
+
 ### 2026-09-21 — The Ask Belagavi pill goes gold and turns; the mobile menu clears it
 
 **Overlap.** The pill is `fixed bottom-5/7` at `z-70`, the mobile menu overlay

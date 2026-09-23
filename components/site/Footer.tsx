@@ -5,6 +5,12 @@ import { taluks, talukSlug } from "@/content/destinations";
 import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
 import { PUBLICATIONS } from "@/content/publications";
 import { DISTRICT_OFFICE } from "@/content/about";
+import {
+  DISTRICT_ADMIN,
+  TOURISM_BOARD,
+  STATUTORY,
+  type OfficialLink,
+} from "@/content/official-links";
 import { openAsk } from "@/lib/ask-bus";
 import { useLang } from "./LanguageProvider";
 
@@ -147,6 +153,11 @@ export function Footer() {
                     <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                       <path d="M4 2h6v6M10 2L3 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                     </svg>
+                    {/* The mark is `aria-hidden`, so without this a screen
+                        reader hears only the title and gets no warning that
+                        the link leaves the site. Every other outbound link
+                        in this footer says so. */}
+                    <span className="sr-only">(PDF, opens on Google Drive in a new tab)</span>
                   </a>
                 </li>
               ))}
@@ -162,8 +173,49 @@ export function Footer() {
           </nav>
         </div>
 
+        {/* The official portal band.
+ 
+            A government tourism site is expected to reach its own
+            administration and the board above it, and to carry the statutory
+            pages. Every URL here was read off the department's own footer
+            and checked; see `content/official-links.ts` for what was
+            deliberately left out and why. */}
+        <div className="mt-16 grid gap-10 border-t border-ivory/15 pt-12 sm:grid-cols-2">
+          <nav aria-label="District administration">
+            <h2 className="label text-warm">District Administration</h2>
+            <ul className="mt-5 space-y-2.5">
+              {DISTRICT_ADMIN.map((l) => (
+                <li key={l.href}>
+                  <External link={l} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Karnataka Tourism Board">
+            <h2 className="label text-warm">Karnataka Tourism Board</h2>
+            <ul className="mt-5 space-y-2.5">
+              {TOURISM_BOARD.map((l) => (
+                <li key={l.href}>
+                  <External link={l} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
         <div className="mt-16 border-t border-ivory/15 pt-8">
-          <p className="max-w-3xl text-[0.8125rem] leading-relaxed text-ivory/50">
+          <nav aria-label="Terms, privacy and feedback">
+            <ul className="flex flex-wrap gap-x-7 gap-y-1">
+              {STATUTORY.map((l) => (
+                <li key={l.href}>
+                  <External link={l} className="label" />
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <p className="mt-8 max-w-3xl text-[0.8125rem] leading-relaxed text-ivory/50">
             Destination information: Department of Tourism, Belagavi District —
             List of Tourist Places, January to December 2024. The list records
             no opening hours and no entry fees, so none are stated here.
@@ -181,5 +233,34 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/**
+ * One outbound link to an official portal.
+ *
+ * Every one of these leaves the site, and on a government page that should
+ * never be a surprise — so each carries the mark, opens in a new tab, and
+ * says so to a screen reader. `noopener noreferrer` is not optional on
+ * `target="_blank"`: without it the opened page gets a handle on ours.
+ */
+function External({ link, className = "" }: { link: OfficialLink; className?: string }) {
+  return (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex min-h-[30px] items-center gap-1.5 text-ivory/80 transition-colors duration-500 hover:text-warm ${
+        className || "text-[0.9375rem]"
+      }`}
+    >
+      {link.label}
+      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="shrink-0 opacity-70">
+        <path d="M4 2h6v6M10 2L3 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+      <span className="sr-only">
+        {link.note ? `(${link.note}, opens in a new tab)` : "(opens in a new tab)"}
+      </span>
+    </a>
   );
 }
