@@ -1,0 +1,18 @@
+/**
+ * `/kn/about` — the Kannada twin of `app/(en)/about/page.tsx`.
+ *
+ * The page body is not duplicated: this re-exports the English page under the
+ * Kannada root layout, which supplies `lang="kn"`, the Kannada webfonts and
+ * the Kannada metadata. As page bodies are converted to take a `lang` prop,
+ * this file is where `lang="kn"` gets passed.
+ *
+ * Metadata goes through `toKannada()` — re-exporting it verbatim would point
+ * every Kannada page's canonical at the English one.
+ */
+
+import type { Metadata } from "next";
+import { toKannada } from "@/app/(kn)/knMeta";
+import { metadata as en } from "@/app/(en)/about/page";
+
+export { default } from "@/app/(en)/about/page";
+export const metadata: Metadata = toKannada(en);
