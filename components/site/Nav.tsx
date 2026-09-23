@@ -8,6 +8,8 @@ import { useLang } from "./LanguageProvider";
 import { openSearch } from "@/lib/search-bus";
 import { TextSize } from "./TextSize";
 import { LANGUAGES } from "@/content/ui-strings";
+import { MoreMenu } from "./MoreMenu";
+import { MORE_MENU } from "@/content/official-links";
 
 /**
  * Real routes, in the order the site reads.
@@ -158,6 +160,13 @@ export function Nav() {
                 </Link>
               </li>
             ))}
+
+            {/* The department's own "More" menu, minus About Us — this site
+                has its own, two rows up. Everything in here leaves for an
+                official portal. */}
+            <li className="shrink-0">
+              <MoreMenu solid={solid} />
+            </li>
           </ul>
 
           {/* Utilities */}
@@ -282,6 +291,33 @@ export function Nav() {
               </li>
             ))}
           </ul>
+
+          {/* The same four as the desktop "More" menu. A dropdown inside an
+              already-open menu is a second layer of disclosure for no gain,
+              so on a phone they are simply listed, under a heading that says
+              where they go. */}
+          <nav aria-label="Official portals" className="mt-10">
+            <h2 className="label text-sandstone">Official portals</h2>
+            <ul className="mt-3">
+              {MORE_MENU.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-[44px] items-center gap-2 text-[1.0625rem] text-charcoal/85"
+                  >
+                    {l.label}
+                    <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="shrink-0 text-turmeric">
+                      <path d="M4 2h6v6M10 2L3 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                    </svg>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="mt-auto flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-sandstone/30 pt-5">
             <TextSize tone="light" />

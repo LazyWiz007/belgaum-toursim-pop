@@ -190,6 +190,43 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-24 — A "More" menu in the header
+
+Added `components/site/MoreMenu.tsx` and `MORE_MENU` in
+`content/official-links.ts`, mirroring the department's own "More" menu:
+Events and Opportunities, News, Belagavi District page, Contact Us. All four
+URLs read off belagavitourism.com and checked with a request.
+
+**About Us is deliberately not in it.** This site has its own `/about`, it is
+already in the header, and two "About" entries going to different places is
+worse than one. The client asked for exactly this.
+
+**Built as a WAI-ARIA disclosure, not `role="menu"`.** Everything inside is a
+plain link to another page; `menu`/`menuitem` is for application commands and
+would tell a screen reader to expect arrow-key semantics that do not exist,
+while suppressing the link role the reader actually needs.
+
+Opens on click, never hover alone — a hover menu is unreachable by keyboard
+and does not exist on a touchscreen. Closes three ways, each covering a case
+the others miss: **Escape** (returns focus to the button, so the tab position
+survives), **pointerdown outside** (`pointerdown`, not `click`, or a click on
+a link inside fires after navigation starts and the menu is still open on
+return), and **focus leaving the group** (tabbing past the last link fires
+neither). The panel uses `hidden`, not opacity — an invisible panel still in
+the tab order is worse than none.
+
+On a phone there is no dropdown: the four are simply listed under an
+"Official portals" heading inside the open menu. A disclosure inside an
+already-open menu is a second layer for no gain.
+
+Labels stay English even in Kannada — they are titles of English pages on
+other people's domains, so translating the label but landing on English is a
+promise we cannot keep. The button itself is translated (`nav.more`).
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS,
+no overflow at 375px. All four behaviours tested in the browser; About Us
+absent from the panel and still present in the header.
+
 ### 2026-09-24 — The footer carries the official portal links
 
 Added `content/official-links.ts` and an official-portal band in the footer,

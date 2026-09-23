@@ -34,6 +34,31 @@ export type OfficialLink = {
   note?: string;
 };
 
+/**
+ * The header's "More" menu — the department's own top-level menu of the same
+ * name, minus "About Us".
+ *
+ * About Us is left out on purpose: this site has its own `/about`, it is
+ * already in the header, and offering two "About" entries that go to
+ * different places is worse than offering one.
+ *
+ * All four leave the site. Labels stay in English even when the interface is
+ * Kannada, because they are the titles of English pages on other people's
+ * domains — translating the label but landing the reader on English is a
+ * promise we cannot keep. The button itself is translated.
+ *
+ * Read and each URL checked 2026-09-24.
+ */
+export const MORE_MENU: OfficialLink[] = [
+  {
+    label: "Events and Opportunities",
+    href: "https://belagavitourism.com/events-and-opportunities/",
+  },
+  { label: "News", href: "https://belagavitourism.com/category/latest-news/" },
+  { label: "Belagavi District page", href: "https://belagavi.nic.in/en/" },
+  { label: "Contact Us", href: "https://belagavitourism.com/contact/" },
+];
+
 /** District Administration, Belagavi — the `belagavi.nic.in` portal. */
 export const DISTRICT_ADMIN: OfficialLink[] = [
   { label: "Belagavi District portal", href: "https://belagavi.nic.in/en/" },

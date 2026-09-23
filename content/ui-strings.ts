@@ -47,6 +47,7 @@ export const UI: Strings = {
   "nav.stories": { en: "Stories", kn: "ಕಥೆಗಳು" },
   "nav.about": { en: "About", kn: "ನಮ್ಮ ಬಗ್ಗೆ" },
   "nav.search": { en: "Search", kn: "ಹುಡುಕಿ" },
+  "nav.more": { en: "More", kn: "ಇನ್ನಷ್ಟು" },
   "nav.openMenu": { en: "Open menu", kn: "ಮೆನು ತೆರೆಯಿರಿ" },
   "nav.closeMenu": { en: "Close menu", kn: "ಮೆನು ಮುಚ್ಚಿ" },
   "nav.home": { en: "Belagavi — Karnataka Tourism, home", kn: "ಬೆಳಗಾವಿ — ಕರ್ನಾಟಕ ಪ್ರವಾಸೋದ್ಯಮ, ಮುಖಪುಟ" },
