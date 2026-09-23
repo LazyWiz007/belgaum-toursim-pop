@@ -40,13 +40,17 @@ export function Footer() {
       <div className="mx-auto max-w-[1600px] px-4 py-20 sm:px-8 sm:py-24">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_1.6fr_1fr_1fr]">
           <div>
+            {/* No ivory plate any more: the tourism wordmark needed one to
+                stay legible on forest, but the emblem is transparent and
+                reads cleanly straight onto it. The two lines beneath still
+                carry "Government of Karnataka" and "Department of Tourism"
+                in words, which is where that attribution lives now. */}
             <img
-              src="/brand/logo.png"
-              srcSet="/brand/logo.png 1x, /brand/logo@2x.png 2x"
-              alt="Karnataka Tourism — Government of Karnataka"
-              width={150}
-              height={48}
-              className="h-12 w-auto bg-ivory p-2"
+              src="/brand/district-emblem.png"
+              alt="Government of Karnataka"
+              width={147}
+              height={127}
+              className="h-16 w-auto"
             />
             <p className="label mt-6 text-ivory/70">{t("footer.government")}</p>
             <p className="label mt-1 text-ivory/70">{t("footer.department")}</p>

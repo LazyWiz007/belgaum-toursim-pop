@@ -190,6 +190,41 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-24 — The state emblem replaces the tourism wordmark
+
+Masthead and footer now use the Karnataka state emblem the client supplied
+(`public/brand/belagavi District logo.png`) instead of the Karnataka Tourism
+lockup. `logo.png` / `logo@2x.png` are kept, unreferenced, in case the
+wordmark comes back.
+
+**The supplied file has a solid white canvas and no alpha** — #ffffff against
+our ivory #f5f1e7, a delta of up to 24 in blue, which would have rendered as
+a visible white rectangle on the masthead plate. `district-emblem.png` is the
+same artwork with that canvas flood filled to transparency **from the border
+inwards**, not by a global white threshold: the shield's interior is white
+too, and a threshold would have punched holes through it. The border fill
+cleared 45% of the pixels and left the shield intact. The original file is
+kept untouched beside it, per CLAUDE.md.
+
+The mark itself is not altered — no recolour, no crop, no rescale. Only the
+canvas behind it changed.
+
+**No `@2x`.** The source is 147×127 and renders at 48px tall in the masthead,
+so it already covers 2.6× density. A @2x could only be an upscale: a bigger
+file for a softer image.
+
+The footer's `bg-ivory p-2` plate is gone — the tourism wordmark needed it to
+stay legible on forest, the transparent emblem does not. The two lines
+beneath still say "Government of Karnataka" and "Department of Tourism" in
+words, which is where that attribution now lives; the masthead no longer
+shows it visually, since the emblem carries no wordmark.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS.
+Shipped HTML references `district-emblem.png` three times and the old logo
+zero times; the file serves at 11 KB. Composited against both ivory and
+forest offline — no white fringing (1.4% brighter-than-ivory pixels, which is
+the shield's own white).
+
 ### 2026-09-24 — Shadows off the "More" panel, and the same trap caught again
 
 The dropdown's labels rendered dark-on-ivory with a black halo. Not a

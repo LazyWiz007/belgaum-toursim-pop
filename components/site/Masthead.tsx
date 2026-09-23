@@ -47,13 +47,23 @@ export function Masthead() {
                    sm:gap-5 sm:rounded-b-[26px] sm:px-7 sm:pb-5 sm:pt-4"
         style={{ transitionTimingFunction: "var(--ease-cine)" }}
       >
+        {/* The state emblem, not the tourism wordmark.
+ 
+            No `srcSet`: the source is 147x127 and renders at 48px tall, so it
+            is already covering 2.6x density — a @2x here could only be an
+            upscale, which is a bigger file for a softer image.
+ 
+            The supplied file had a solid white canvas, which would have shown
+            as a white rectangle on this ivory plate (#fff against #f5f1e7).
+            `district-emblem.png` is the same artwork with that canvas flood
+            filled to transparency from the border inwards, so the white
+            inside the shield is untouched. The original is kept beside it. */}
         <img
-          src="/brand/logo.png"
-          srcSet="/brand/logo.png 1x, /brand/logo@2x.png 2x"
-          alt="Government of Karnataka — Department of Tourism"
-          width={460}
-          height={154}
-          className="h-8 w-auto shrink-0 transition-all duration-700 sm:h-11"
+          src="/brand/district-emblem.png"
+          alt="Government of Karnataka"
+          width={147}
+          height={127}
+          className="h-9 w-auto shrink-0 transition-all duration-700 sm:h-12"
         />
 
         <span aria-hidden="true" className="h-8 w-px bg-sandstone/45 sm:h-11" />
