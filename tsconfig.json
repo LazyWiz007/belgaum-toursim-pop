@@ -32,12 +32,9 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    ".baseline-next/types/**/*.ts",
-    ".next-nopick/types/**/*.ts",
     ".next-verify/types/**/*.ts",
     ".next/types/**/*.ts",
-    "next-env.d.ts",
-    ".next-kn/types/**/*.ts"
+    "next-env.d.ts"
   ],
   "exclude": [
     "node_modules"
