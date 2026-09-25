@@ -190,6 +190,35 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — The state ministers are replaced
+
+The row was out of date. Now, from a banner the client supplied
+(`public/brand/Ministers 2026.webp`):
+
+- **D.K Shivakumar** — Hon'ble Chief Minister (was Deputy)
+- **Dr. G. Parameshwara** — Hon'ble Deputy Chief Minister (new)
+- **K. J. George** — Hon'ble Minister for Energy and Tourism (new)
+
+Out: **Siddaramaiah** (was Chief Minister), **H.K Patil** (was Tourism), and
+**Satish Jarkiholi**. Their portrait files are deleted, not just unlinked.
+
+⚠️ **Dropping Satish Jarkiholi was a judgement call, not an instruction.** He
+held a DISTRICT post — In-charge Minister for Belagavi — and the banner lists
+only the three state ministers, so there was nothing to update him from.
+Leaving one stale entry beside three fresh ones is the worse error on a
+government page, so he came out. Raised with the client; in Open Questions.
+
+Shivakumar keeps his existing 152px portrait from the first composite rather
+than the new banner's — compared side by side, the old crop is sharper and
+better framed. The two new portraits are **98px**, cut from a 2000×165
+banner: against an 88px render that is **1.1×**, effectively no retina
+resolution and visibly softer than the rest of the row. Upscaling would not
+help. Added to Open Questions.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS. All
+three new names in the prerendered `/about`; all three old names gone; seven
+portraits referenced and no dead references to the deleted files.
+
 ### 2026-09-25 — The films move up, below Heritage
 
 The video carousel now sits straight after Heritage ("A meeting point of
@@ -1817,7 +1846,16 @@ statutory row.
   posts exist concurrently, whether one has succeeded the other, or whether
   the designations differ in a way the source did not record. Do not resolve
   it by quietly editing one of the two.
-- **Confirm the eight office-holders on `/about` before launch, and again at
+- **Is Satish Jarkiholi still District In-charge Minister for Belagavi?** He
+  was dropped on 2026-09-25 when the state row was replaced, because the
+  banner the client supplied lists only the three state ministers and there
+  was nothing to update a district post from. If the post still exists and is
+  still his, he needs adding back.
+- **Ask for proper portraits of Dr. G. Parameshwara and K. J. George.** Theirs
+  were cut from a 2000×165 banner, so they are 98px against an 88px render —
+  about 1.1×, effectively no retina resolution, and visibly softer than the
+  rest of the row.
+- **Confirm the seven office-holders on `/about` before launch, and again at
   every cabinet reshuffle or district posting.** `content/officials.ts` names
   the Chief Minister, Deputy Chief Minister, District In-charge Minister,
   Minister of Tourism, Deputy Commissioner, Joint Director and Deputy

@@ -20,17 +20,18 @@
  *
  * ── THE PHOTOGRAPHS ─────────────────────────────────────────────────────
  *
- * Six of the seven were cut out of that one composite, where each circle is
- * 152x152 — so those files are 152px and no larger. They render at 88px,
- * which is only ~1.7x density: slightly soft on a retina screen, and they
- * cannot be shown any larger. Higher-resolution originals from the
- * department would fix that; upscaling these would not.
+ * They come from three sources and are three different sizes. Every one is
+ * square, and the `width`/`height` on the tag are an aspect-ratio hint for
+ * layout stability, not a rendered size, so the mixture is harmless.
  *
- * `rohit-singh` came separately as an 800x800 photograph and is cropped to
- * 230px, so it is the one that is genuinely sharp (2.6x). The files are
- * therefore NOT all the same pixel size. That is fine: every one is square,
- * and the `width`/`height` on the tag are an aspect-ratio hint for layout
- * stability, not a rendered size.
+ *   152px  the first composite — `dk-shivakumar` and the district four.
+ *          ~1.7x at the 88px render size.
+ *   230px  `rohit-singh`, from an 800x800 photograph. Genuinely sharp.
+ *    98px  `g-parameshwara` and `kj-george`, cut from the 2000x165 banner
+ *          the client supplied. **That is only 1.1x — effectively no retina
+ *          resolution at all, and visibly softer than the rest of the row.**
+ *          Upscaling would not help. Proper portraits of these two are worth
+ *          asking the department for; see Open Questions.
  *
  * The square crops carry white corners outside the ring, so each file has a
  * circular alpha mask baked in. Do not add `rounded-full` on top — it would
@@ -49,31 +50,39 @@ export type Official = {
   body: string;
 };
 
-/** State ministers. */
+/**
+ * State ministers.
+ *
+ * Replaced wholesale on 2026-09-25 from a banner the client supplied
+ * (`public/brand/Ministers 2026.webp`). The previous four — Siddaramaiah as
+ * Chief Minister, D.K Shivakumar as his deputy, H.K Patil at Tourism, and
+ * Satish Jarkiholi as District In-charge Minister — were out of date.
+ *
+ * ⚠️ **Satish Jarkiholi was dropped, and that was a judgement call.** He held
+ * a DISTRICT post (In-charge Minister for Belagavi), and the supplied banner
+ * lists only the three state ministers, so there was nothing to update him
+ * from. Leaving a stale entry beside three fresh ones is the worse error on a
+ * government page — but if that post still exists and is still his, he needs
+ * adding back. Raised with the client; see Open Questions.
+ */
 export const STATE_OFFICIALS: Official[] = [
-  {
-    slug: "siddaramaiah",
-    name: "Siddaramaiah",
-    role: "Hon'ble Chief Minister",
-    body: "Govt. of Karnataka",
-  },
   {
     slug: "dk-shivakumar",
     name: "D.K Shivakumar",
-    role: "Deputy Chief Minister",
-    body: "Govt. of Karnataka",
+    role: "Hon'ble Chief Minister",
+    body: "Government of Karnataka",
   },
   {
-    slug: "satish-jarkiholi",
-    name: "Satish Jarkiholi",
-    role: "Dist. Incharge Minister",
-    body: "Hon'ble Minister of Public Works",
+    slug: "g-parameshwara",
+    name: "Dr. G. Parameshwara",
+    role: "Hon'ble Deputy Chief Minister",
+    body: "Government of Karnataka",
   },
   {
-    slug: "hk-patil",
-    name: "H.K Patil",
-    role: "Minister of Tourism",
-    body: "Govt. of Karnataka",
+    slug: "kj-george",
+    name: "K. J. George",
+    role: "Hon'ble Minister for Energy and Tourism",
+    body: "Government of Karnataka",
   },
 ];
 
