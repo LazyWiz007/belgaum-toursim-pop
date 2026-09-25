@@ -190,6 +190,58 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — Favicon, and the department's YouTube channel
+
+**Favicon.** The client's `favicon_io` set (the state emblem, matching the new
+masthead) is installed via Next's App Router conventions: `app/favicon.ico`,
+`app/icon.png`, `app/apple-icon.png`. The 512px icon was 304 KB and is now
+79 KB; apple-touch 54 KB → 16 KB.
+
+The generator's `site.webmanifest` was **not** shipped — empty `name` and
+`short_name` (an installed icon with no label) and `#ffffff` for both colours,
+which is not this palette. Replaced with `app/manifest.ts`: real name,
+forest `theme_color`, ivory background.
+
+**YouTube.** Scraped `@BelagaviTourismofficial` — all **52** videos. The
+channel page only renders 30, so the rest came through the innertube
+continuation API. YouTube has moved from `videoRenderer` to
+`lockupViewModel`; a parser looking for the old shape finds zero videos and
+reports success.
+
+**Homepage carousel** (`components/video/VideoCarousel.tsx`), last section
+before the footer, with the subscribe call to action. 38 cards — one per
+place, re-uploads excluded.
+
+Two deliberate choices, both about not leaking visitors to Google:
+
+- **No embeds.** An iframe per card loads YouTube's player and cookies for
+  everyone who scrolls past, on a government homepage, before anyone has
+  chosen to watch. Each card is a plain link.
+- **Thumbnails are our own copies** in `public/media/video/`, not hotlinked
+  from `i.ytimg.com`, for the same reason. 52 at 640×360 = 1.6 MB, lazy.
+
+Scroll-snap, not a JS carousel: the row is a real scrolling list, so trackpad,
+touch, scrollbar and keyboard all work without us writing them. The arrows
+only nudge `scrollLeft`, and are `aria-hidden` — a keyboard user reaches the
+same links by tabbing.
+
+**Only 8 of 52 are linked to a destination, and that is the point.** See Open
+Questions. A fuzzy matcher was written and thrown away: it matched "Chachadi
+Fort" to Adi because "adi" is inside "Chachadi", and "Shri Mayakka Devi
+Temple" to "Sri Mavuli Devi Temple, Kankumbi" at 107 against a runner-up of 17
+— a six-fold lead and still wrong. `scripts/match-youtube.mts` now accepts
+**only** an exact name or an exact alias phrase; fuzzy runs but is advisory,
+written to `content/youtube-review.json` for the department.
+
+Alias matching is by PHRASE, not by word: `alt` holds "yellur gadh yellur
+fort", and splitting on spaces would index "fort" alone, matching every fort
+in the district.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+Homepage ships 38 cards, the subscribe link, **no `<iframe>` and no
+`i.ytimg.com`**; the film block appears on kittur-fort, halasi and hidkal-dam;
+favicon, icon, apple-icon and manifest all serve 200.
+
 ### 2026-09-25 — Ask Belagavi answers in blocks, with the numbers picked out
 
 The assistant was replying in long unbroken paragraphs. Two causes, both fixed.
@@ -1703,6 +1755,18 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 ---
 
 ## Open Questions
+
+- **Confirm 44 of the 52 YouTube videos against their destinations.**
+  `content/youtube-review.json` lists each with the matcher's suggestion and
+  its score. Only 8 matched a name or alias outright and are live; the rest
+  are deliberately unlinked. The suggestions are NOT safe to accept in bulk —
+  several are confidently wrong (Malaprabha Dam→Hidkal Dam, Torgal
+  Fort→Rajahamsagad Fort, Mayakka Devi→Mavuli Devi). Fill `slug` in
+  `content/videos.ts` as each is confirmed.
+- **Nine videos name places that appear to be absent from the department's
+  own 2024 list** — Examba, Rajguru Kalmata, Shanthi Giri, Holeamma,
+  Mahasaheb Darga among them. Worth asking whether the list is incomplete or
+  the videos cover places outside it.
 
 - **Two entries on `/about` now read "Deputy Director / Tourism Department,
   Belagavi": Sadashiv Badiger and Rohit Singh, IAS.** Added on the client's

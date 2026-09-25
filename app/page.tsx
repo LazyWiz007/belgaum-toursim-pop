@@ -4,6 +4,7 @@ import { PlanYourTrip } from "@/components/plan/PlanYourTrip";
 import { Heritage } from "@/components/heritage/Heritage";
 import { EventsStories } from "@/components/events/EventsStories";
 import { Publications } from "@/components/publications/Publications";
+import { VideoCarousel } from "@/components/video/VideoCarousel";
 
 /**
  * The homepage is now just its sections — Nav and Ask Belagavi moved to
@@ -18,6 +19,9 @@ export default function Home() {
       <Heritage />
       <EventsStories />
       <Publications />
+      {/* Last section before the footer, as asked: the department's own
+          films, and the ask to subscribe. */}
+      <VideoCarousel />
     </main>
   );
 }

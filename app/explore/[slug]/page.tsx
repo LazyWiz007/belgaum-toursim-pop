@@ -8,6 +8,8 @@ import { ogImage } from "@/lib/og";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { DestinationHero } from "@/components/explore/DestinationHero";
 import { DestinationCard } from "@/components/explore/DestinationCard";
+import { videoFor } from "@/content/videos";
+import { DestinationFilm } from "@/components/video/DestinationFilm";
 
 /**
  * One destination.
@@ -65,6 +67,7 @@ export default async function DestinationPage({
   const alsoHere = sameTaluk(d);
   const talukTotal = d.taluk ? byTaluk(d.taluk).length : 0;
   const rank = visitorRank(d);
+  const video = videoFor(slug);
 
   /**
    * Structured data. `geo` is published ONLY for a real point.
@@ -245,6 +248,13 @@ export default async function DestinationPage({
               </p>
             </div>
           )}
+
+          {/* ── The department's film, where there is one ────────────────
+              Only 8 of the channel's 52 videos are mapped to a destination,
+              because only 8 matched a name or alias outright. The rest wait
+              on the department's confirmation rather than a guess — see
+              `content/videos.ts`. */}
+          {video && <DestinationFilm video={video} />}
 
           {/* ── Visitor rank ─────────────────────────────────────────────
               Real, sourced, comparative, and available nowhere else. */}
