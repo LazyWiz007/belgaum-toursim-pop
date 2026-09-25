@@ -24,7 +24,7 @@ export function PlanArticle({ slug, children }: { slug: PlanSlug; children?: Rea
       <section className="relative overflow-hidden bg-ivory">
         <div className="relative mx-auto max-w-[1600px] px-4 pb-28 pt-32 sm:px-8 sm:pt-40">
           <PageIntro
-            eyebrow={p(`${slug}.eyebrow`)}
+            eyebrow={t("eyebrow")}
             title={p(`${slug}.title`)}
             titleItalic={p(`${slug}.titleItalic`)}
             breadcrumb={{ label: t("breadcrumb"), href: "/plan" }}

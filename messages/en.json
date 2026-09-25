@@ -340,6 +340,7 @@
     }
   },
   "plan": {
+    "eyebrow": "Plan Your Trip",
     "title": "Plan Your Trip",
     "description": "How to reach Belagavi district, how to get around it, and when to come — with what the Department of Tourism records, and what it does not.",
     "h1a": "Plan your",
@@ -538,7 +539,6 @@
   },
   "planPages": {
     "how-to-reach": {
-      "eyebrow": "Plan Your Trip",
       "title": "How to reach",
       "titleItalic": "Belagavi",
       "intro": "Belagavi sits in Karnataka’s north-west, on the Maharashtra and Goa borders. The district has an airport, a railway junction and the NH-48 running through it.",
@@ -550,7 +550,6 @@
       ]
     },
     "where-to-stay": {
-      "eyebrow": "Plan Your Trip",
       "title": "Where to",
       "titleItalic": "stay",
       "intro": "Accommodation in the district ranges from Belagavi city to temple towns and the Ghats. None of it is recorded in the department’s list.",
@@ -562,7 +561,6 @@
       ]
     },
     "getting-around": {
-      "eyebrow": "Plan Your Trip",
       "title": "Getting around",
       "titleItalic": "the district",
       "intro": "Belagavi district is thirteen taluks and roughly 13,400 square kilometres. Most of its recorded places are villages rather than towns, and the distances between them are real.",
@@ -574,7 +572,6 @@
       ]
     },
     "best-time": {
-      "eyebrow": "Plan Your Trip",
       "title": "Best time",
       "titleItalic": "to visit",
       "intro": "The district covers both the Western Ghats and the drier Deccan plain, so the right season depends on which part of it you are going to.",
@@ -588,7 +585,6 @@
       ]
     },
     "itineraries": {
-      "eyebrow": "Plan Your Trip",
       "title": "Suggested",
       "titleItalic": "itineraries",
       "intro": "A route has to be built on real distances and real opening hours. The department has published eleven circuits of its own; this page points at them rather than inventing a twelfth.",
