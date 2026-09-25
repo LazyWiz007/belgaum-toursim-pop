@@ -16,11 +16,15 @@ Claude Opus 5 and answering from all 101 destinations; a **public MCP server**
 runs at `/api/mcp` with five tools. Location-aware itineraries and Google Maps
 links work. Next.js + Tailwind v4, typechecks and production-builds clean.
 
-**The next-intl foundation is in (2026-09-25, uncommitted on branch
-`next-intl-foundation`):** all 145 pages live under `app/[locale]/` with
-`locales: ["en"]` only — public URLs unchanged — and ~300 site-authored
-strings extracted into `messages/en.json`. Kannada content is still the
-blocker for `/kn` routes (Phase 2 checklist in Decision Log).
+**i18n is finished and committed (2026-09-25, branch `next-intl-foundation`,
+8 commits):** next-intl is the site's **only** translation mechanism. All 145
+pages live under `app/[locale]/` with `locales: ["en"]` — public URLs
+unchanged — and **all 446 site-authored strings** are in `messages/en.json`.
+The old `LanguageProvider` + `content/ui-strings.ts` system is deleted, and
+`content/*.ts` now holds data only. Turning `/kn` on is adding `"kn"` to
+`routing.locales` plus a reviewed `messages/kn.json`; that was tested
+end-to-end (285 pages, reciprocal hreflang) and reverted. Kannada *content*
+remains the blocker — see Open Questions.
 
 The homepage is hero carousel, Top Experiences, Plan Your Trip, Heritage and
 Events & Stories. Every other *page* (per-destination, heritage, events,
@@ -131,7 +135,7 @@ are anchors to sections that don't exist yet. Destination links point at
 | **`motion`** (framer-motion) | Installed, currently unused — CSS transitions covered everything so far. Remove if it stays unused. |
 | **`sharp`** | Build-time image pipeline. Not `next/image` — see below. |
 | **`@anthropic-ai/sdk`** 0.127 | The chat backend. Called directly — no provider abstraction, so prompt caching and tool use stay reachable. |
-| **`next-intl`** 4.14 | i18n engine: `messages/en.json` catalogue (~300 strings, namespaced keys), ICU plurals/rich text, typed keys via `i18n/global.d.ts` augmentation. Routing scaffolded with **one locale (`en`)** and `localePrefix: "as-needed"` — English URLs never gain a prefix. Kannada = Phase 2, gated on real content. See Decision Log 2026-09-25. |
+| **`next-intl`** 4.14 | **The only** translation mechanism — there is no second string system. `messages/en.json` holds all 446 site-authored strings under 30 namespaces, with ICU plurals, rich text, list messages (`t.raw`) and typed keys via `i18n/global.d.ts`. One locale (`en`), `localePrefix: "as-needed"`, so English URLs never gain a prefix. Guarded by `npm run check:i18n`. See Decision Log 2026-09-25. |
 | **`mcp-handler`** 2.2 + **`@modelcontextprotocol/server`** 2.0 + **`zod`** 4 | The public MCP server. `mcp-handler` returns a Web-standard handler, so it mounts in a Next.js Route Handler; the MCP SDK's own HTTP transport is Express-shaped and does not. |
 | **Own `<picture>` over `next/image`** | The pipeline already emits exactly the widths and formats wanted; running them through the optimiser again would re-encode finished work. |
 
@@ -197,69 +201,116 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
-### 2026-09-25 — next-intl foundation: [locale] routes, en.json catalogue, zero visible change
+### 2026-09-25 — i18n finished: next-intl is the only string system
 
-**On branch `next-intl-foundation`, uncommitted — awaiting user review.**
-Everything below is verified: `tsc` clean, `eslint` 0, `check:corpus` PASS,
-build generates the same 145 pages, and a server-vs-server diff of 23
-representative pages (all page templates + dynamic routes) against a
-git-worktree build of pre-change `main` is **byte-identical** modulo build
-hashes, ports, and one deliberate change class noted below.
+**8 commits on `next-intl-foundation`, `bebeefd`..`342ad19`.** The earlier
+half of this (all pages under `app/[locale]/`, ~300 strings extracted) was
+uncommitted when the session started; it is now committed as `bebeefd` and the
+rest built on top. Every step verified: `tsc` clean, `eslint` 0,
+`check:i18n` PASS, `check:corpus` PASS on the **unchanged** golden hash,
+145 pages build, 141 prerendered HTML files.
 
-**What changed:**
-- All 17 page trees moved under `app/[locale]/`; the layout is now
-  `generateStaticParams` + `setRequestLocale` + `<html lang={locale}>` +
-  `NextIntlClientProvider`. `api/`, `robots.ts`, `sitemap.ts` stayed at the
-  root (locale-independent). `not-found.tsx` moved under `[locale]`.
-- `i18n/routing.ts` (`locales: ["en"]`, as-needed, `localeDetection: false`),
-  `i18n/navigation.ts` (typed Link/useRouter/usePathname — unused until
-  Phase 2), `i18n/request.ts`, `middleware.ts` (needed even at one locale:
-  `/foo` would otherwise match `[locale]` with junk), `i18n/global.d.ts`
-  (typed messages — `tsc` catches every bad key).
-- ~300 site-authored strings → `messages/en.json`, namespaced
-  (`nav.*`, `explore.*`, `plan.*`, …). Server components via
-  `getTranslations`, client via `useTranslations`, metadata via
-  `getTranslations({locale, namespace})` (explicit locale — required, see
-  traps). **Not extracted:** department content data (`content/*.ts` — that
-  is the Phase 2 content decision), chatbot corpus, search index, and the
-  `ui-strings.ts` chrome the LanguageProvider toggle still owns.
-- `Nav`/`ExploreFilters`/`SiteSearch` switched to next-intl's
-  `usePathname`/`useRouter` — the middleware's internal `/en` rewrite made
-  `next/navigation`'s hooks see `/en/...`, which broke the homepage's
-  transparent-over-hero nav (`=== "/"` failed) and would have mirrored
-  `/en/...` into filter URLs.
-- First Load JS: **+12 kB per page** (next-intl runtime + the full
-  catalogue inherited by `NextIntlClientProvider`). Known cost; mitigation
-  when it matters: per-page `pick(messages, [...])`.
+**The end state.** `messages/en.json` holds **all 446 site-authored strings**
+across 30 namespaces. `content/*.ts` holds data only: slugs, hrefs, media
+refs, coordinates, numbers, dates, contact details, and the department's own
+sourced text. There is no second translation mechanism.
 
-**Three traps hit, all worth remembering:**
-1. **`setRequestLocale` must be called by every page, not just the layout.**
-   The three pages that called nothing i18n (homepage, `/plan/itineraries`,
-   `/plan/where-to-stay`) silently got NO static prerender — the build
-   still reported "145/145 generated", no warning, and they fell back to
-   on-demand rendering (which also dropped their font preloads). Caught
-   only by diffing the prerendered file set against the route list.
-2. **`getTranslations({locale, namespace})` needs an explicit type
-   argument** (`getTranslations<"plan">({...})`) — TS fails to infer the
-   namespace from the options object and defaults it to `never`.
-3. **A page interrupted mid-edit left a corrupted className** in
-   `heritage/page.tsx` (`text-[2rem] f text-[2rem]`) — check diff hunks
-   after any interrupted agent.
+**What was deleted:** `components/site/LanguageProvider.tsx` and
+`content/ui-strings.ts`, plus both inlined EN/ಕನ್ನಡ toggles in `Nav`. Until
+then both systems ran in the same render — `Nav`, `Footer` and `MoreMenu` each
+called `useLang()` *and* `useTranslations()`, and 11 strings existed twice.
+The header has no language control now; that is honest, since it switched 23
+chrome strings while every destination description stayed English. All 23
+Kannada strings are preserved in `messages/kn.partial.json`, which nothing
+loads.
 
-**One deliberate content-adjacent change:** ~12 strings that had ASCII
-apostrophes in JS literals now render the typographic ’ — matching the
-site's existing `&rsquo;` convention everywhere else. All other rendered
-text is byte-identical.
+**Two real bugs, both silent.**
 
-**Known limitation, accepted by the user (2026-09-25):** 404 pages after
-the middleware rewrite render their content in the flight payload only —
-**blank page body for no-JS visitors** (JS visitors get the full styled
-404; status 404; `noindex` is in the initial HTML, so SEO is unaffected).
-This is an open Next.js bug with rewrite-based routing; next-intl's
-route-group alternative (no middleware) avoids it but forfeits the typed
-navigation seam. The `app/[locale]/[...rest]/page.tsx` catch-all exists
-precisely to trigger the styled `[locale]/not-found.tsx` — without it even
-JS visitors get the default 404.
+1. **The typed message keys were never checked.** `i18n/global.d.ts` imported
+   `./i18n/routing` and `./messages/en.json` from *inside* `i18n/` — neither
+   resolved — and `skipLibCheck: true` suppressed the error, so `tsc` exited 0
+   while `Messages` was an error type. Fixing two paths turned the guarantee
+   on and immediately broke the build in two opposite directions (see below).
+   ⚠️ **If a deliberately bogus key ever stops being a type error, suspect
+   those two imports first.**
+2. **`LanguageProvider` fought the server over `<html lang>`** — it assigned
+   `document.documentElement.lang` in an effect while the layout renders
+   `<html lang={locale}>`. Harmless at one locale, wrong at two.
+
+**`params.locale` must be `string`, not `Locale`.** Next generates its own
+props type per route and checks our exports against it; there `params` is
+`Promise<{ locale: string }>`. Declaring `Locale` is *narrower than the
+contract* and fails the build's validator — a handler accepting only `"en"` is
+not valid for a route callable with any string. New `i18n/params.ts` narrows
+once: `enterLocale` validates + calls `setRequestLocale`, `localeOf` validates
+for `generateMetadata` (which runs outside the configured render). An unknown
+locale is `notFound()`, not a fallback — `/de/explore` quietly serving English
+is a soft 404. **`setRequestLocale` lives inside `enterLocale` deliberately**,
+so the "page with no i18n silently loses its prerender" trap cannot be
+re-entered by omission.
+
+**Typed keys reject template literals unless the slug is a literal union**, so
+`EventSlug`, `HeroSlug`, `PublicationSlug` and `PlanSlug` are now closed sets.
+For optional per-item messages (only 2 of 3 events have a date caveat) the
+data **names its own message key** — `dateNote?: "cards.kittur-utsava.dateNote"
+| …` — so the field's type IS the set of keys that exist. `t.has()` cannot
+type-check across a union where the key is missing for one member.
+
+**`getTranslations<never>()` is the ROOT translator**, the one taking full
+dotted keys. Leave the generic off and it defaults to a namespace. Used by
+`lib/search-index.ts`, which reaches across five namespaces.
+
+**Client payload cut.** `NextIntlClientProvider` was bare, so all strings
+reached every page. Only 14 of 30 namespaces are used by any `"use client"`
+file. With `pickNamespaces`, /stories went 133,370 → 118,283 bytes of HTML and
+80,468 → 66,337 of RSC payload — about **4.4 kB gzipped off each, per page**.
+Next's "First Load JS" figure does not move; the catalogue was never in the JS
+chunks. `planPages` (five pages of copy) stays server-only: `Footer` needed
+five headings, so the layout resolves them and passes them down, like
+`SiteSearch docs={…}`.
+
+**Two deliberate duplications, both guarded.** `CATEGORIES[].label` stays in
+`content/destinations.ts` because `lib/corpus.ts` puts it in the assistant's
+prompt under a golden hash and is built by a plain Node script that cannot
+call next-intl. `content/media.generated.ts` keeps its `alt` because
+`scripts/prepare-media.mjs` writes it and **cannot be re-run without the
+1.1 GB `photos/` directory, which is not in the repo**. In both cases the
+catalogue is what renders and `check:i18n` fails the build on drift.
+
+**Not translated, on purpose:** the department's destination text (corpus +
+their Kannada to supply), `content/official-links.ts` labels (they title
+English pages on other domains), and `content/officials.ts` names *and*
+designations — a verbatim transcription from a client image, where the state
+publishes its own Kannada titles and ours would be an invention.
+
+**`/kn` was tested for real, then reverted.** With `locales: ["en", "kn"]` and
+a throwaway `kn.json`: 145 → 285 pages, sitemap 140 → 280 URLs each carrying
+reciprocal `hreflang`, `/kn/explore` declaring its own canonical, en + kn +
+`x-default` alternates per page, `<html lang="kn">`. New `lib/canonical.ts`
+replaced 16 hardcoded canonicals — with `as-needed` prefixes a bare path
+silently means the default locale, so every Kannada page would have declared
+the English URL canonical, the exact bug the first `/kn` attempt had to fix.
+The homepage had no canonical at all and now does.
+
+**`npm run check:i18n`**, run by `npm run verify` before building, deliberately
+avoids the type system (see bug 1). Five checks: every key resolves; every
+string is referenced; `categories.*` and `mediaAlt.*` match their data
+counterparts; locale files hold no unknown key (and none missing once live);
+every client-component namespace is in `CLIENT_NAMESPACES`. **All were
+fault-injected and confirmed to fail.**
+
+**Visible-text diff against `bebeefd` across 21 pages** shows exactly three
+change classes and nothing else: the toggle gone (`English | ಕನ್ನಡ`), "Explore
+by taluk" → "Browse by taluk" (it disagreed with `/explore`'s own heading), and
+ASCII `'` → typographic `’` in strings that came out of content files, matching
+the catalogue's existing convention. Prerendered file sets are **identical**,
+141 files — no page lost its prerender.
+
+**Still English and still open:** Kannada content itself. `npm run translate`
+now drafts `messages/kn.partial.json` from `en.json` (masking proper nouns,
+ICU placeholders and markup, skipping ICU plural/select as human work) but has
+**never run** — Cloud Translation is not enabled on the key. See
+`messages/README.md` for the order of operations.
 
 ### 2026-09-24 — The office-holders are on /about
 
@@ -1642,11 +1693,19 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 
 | Date | Decision | Reasoning |
 |------|----------|-----------|
-| 2026-09-25 | next-intl adopted: `app/[locale]/` + middleware, **en only**, as-needed prefixes | The i18n foundation the user asked for. One locale means the same 145 URLs and zero visible change, but the tree is already shaped for `/kn` — Phase 2 is: add `"kn"` to `routing.locales` + the layout's `generateStaticParams`, provide `messages/kn.json`, Kannada fonts, hreflang, link conversion, merge the `ui-strings` chrome into the catalogue. Kannada stays gated on real content (the department's Kannada PDF is corrupted; `npm run translate` has never run — Cloud Translation was 403). |
-| 2026-09-25 | Supersedes "client-side only" for the interface — but `LanguageProvider` + `content/ui-strings.ts` stay until Phase 2 | The chrome toggle still works client-side; two string systems coexist temporarily so Phase 1 stays a no-behaviour-change refactor. They merge when routes go live. |
+| 2026-09-25 | next-intl adopted: `app/[locale]/` + middleware, **en only**, as-needed prefixes | The i18n foundation the user asked for. One locale means the same 145 URLs and zero visible change, but the tree is shaped for `/kn`. Most of the original Phase 2 list is now *done* — the `ui-strings` merge, hreflang, locale-aware canonicals and the sitemap loop all shipped 2026-09-25 and were tested with `kn` switched on. What is left is genuinely only: add `"kn"` to `routing.locales`, and supply a reviewed `messages/kn.json`. Kannada stays gated on real content. |
+| 2026-09-25 | ~~`LanguageProvider` + `content/ui-strings.ts` stay until Phase 2~~ **Superseded the same day: both deleted.** | Two string systems in one render was a bug in waiting, not just duplication — they contended over `<html lang>`, and 11 strings existed twice. The user's call: one mechanism, no legacy baggage. The EN/ಕನ್ನಡ toggle went with them; its 23 Kannada strings are kept, unshipped, in `messages/kn.partial.json`. |
 | 2026-09-25 | `[locale]` + middleware over route groups, accepting the no-JS 404 limitation | Route groups (the reverted 2026-09-23 architecture) render full-HTML 404s with no middleware, but forfeit next-intl's typed navigation. User chose the canonical next-intl structure; the cost is that 404 bodies are flight-payload-only for no-JS visitors (open Next.js bug with middleware rewrites). Status 404 + `noindex` are unaffected. |
+| 2026-09-25 | **next-intl is the only translation mechanism**; `content/*.ts` holds data only | The user's explicit instruction — "one way to do translation, no legacy baggage". The dividing line that survives it: strings the site authors live in `messages/*.json`; slugs, hrefs, media refs, numbers, dates, contacts and the department's own sourced text stay data. Department destination text is not an exception to "one system" — it is not interface copy at all, and its Kannada has to come from the department. |
+| 2026-09-25 | `params.locale` typed `string`, narrowed in `i18n/params.ts` — never `Locale` at the boundary | Next generates a props type per route where `params` is `Promise<{ locale: string }>`. Declaring `Locale` is narrower than that contract and fails the build's own validator. Narrow once, inside `enterLocale`/`localeOf`, and 404 on an unknown locale rather than falling back to English (which would be a soft 404). |
+| 2026-09-25 | `setRequestLocale` is called *inside* `enterLocale`, not by each page | A page that initialises no i18n silently loses its static prerender while the build still reports it generated. Hiding the call would normally be wrong, but here it means a page cannot read its locale without declaring it, so the trap cannot be re-entered by omission. |
+| 2026-09-25 | `CATEGORIES[].label` and `media.generated.ts` `alt` stay duplicated, with a drift check | Both are read by things that cannot call next-intl: the corpus builder (a plain Node script, under a golden hash) and the media pipeline (which cannot re-run without the gitignored 1.1 GB `photos/`). The catalogue is what renders; `check:i18n` fails the build if the two disagree. Chosen over hand-editing a generated file, which the next pipeline run would silently undo. |
+| 2026-09-25 | Optional per-item messages are referenced by a **typed key stored in the data** | `t.has()` on a template key cannot type-check when only some members of a slug union have that key. So a card declares a `dateNote` whose type is the union of just the two keys that exist, and pointing at a caveat nobody wrote does not compile. |
+| 2026-09-25 | `check:i18n` deliberately does not use the type system | The type guard failed silently for a day (`global.d.ts` had unresolvable imports, `skipLibCheck` hid it). A second, independent check cannot be defeated the same way. All five of its assertions were fault-injected. |
+| 2026-09-25 | `NextIntlClientProvider` gets a picked namespace list, not the whole catalogue | 16 of 30 namespaces are server-only; shipping them cost ~4.4 kB gzipped per page in both HTML and RSC payload, on a site whose visitors are mostly on Indian mobile connections. A missing namespace is a runtime throw no type can catch, so the list ships with check 5 of `check:i18n`, which names the component. |
+| 2026-09-25 | `content/officials.ts` designations stay English | The names and titles are a verbatim transcription from a client-supplied image ("D.K Shivakumar", "Dist. Incharge Minister"). The state publishes these titles in Kannada officially; ours would be an invention, and translating a verbatim transcription is a larger liberty than tidying one. Same reasoning as `official-links.ts`. |
 | 2026-09-25 | Named namespaced message keys (`explore.h1`), not key-on-English-sentence | The reverted dictionary's key-on-source-text convention cannot carry into next-intl — ICU reads `.` in keys as namespaces and English sentences are full of dots. Typed keys via `i18n/global.d.ts` make drift a compile error instead of a runtime blank. |
-| 2026-09-25 | ~12 strings switched ASCII `'` → typographic `’` | They render through the catalogue now; matching the site's existing `&rsquo;` typographic convention. The only rendered-text change in the whole sweep, called out in the Progress Log. |
+| 2026-09-25 | ~16 strings switched ASCII `'` → typographic `’` | They render through the catalogue now, and en.json had no ASCII apostrophes left; matching the site's existing `&rsquo;` convention. One of only three rendered-text changes in the whole sweep — the others are the removed language toggle and "Explore by taluk" → "Browse by taluk". All three are confirmed by the visible-text diff in the Progress Log. |
 | 2026-09-19 | Track progress in `MEMORY.md`, governed by `CLAUDE.md` | Work spans sessions; context resets. Keeps decisions and their reasoning from being re-litigated. |
 | 2026-09-19 | Next.js + Tailwind over Vite or static HTML | Chosen specifically for the phase-2 chatbot: Route Handlers give a streaming server endpoint in-repo that can hold the API key. |
 | 2026-09-19 | Fourth category is **Food & Flavours**, not "Cafes" | No cafe photography exists. `photos/Food` is dishes — misal pav, bhel, alepak, kunda. Honest to the assets, and a better tourism story. |
