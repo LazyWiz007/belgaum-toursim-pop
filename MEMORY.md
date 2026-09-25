@@ -190,6 +190,27 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — The films move up, below Heritage
+
+The video carousel now sits straight after Heritage ("A meeting point of
+empires and cultures") rather than last on the page. The films are the
+district's history and landscape on screen, so they read as a continuation of
+that section rather than as an appendix below the footer links.
+
+It also fixes something that was wrong at the bottom: the carousel is
+`bg-forest` and so is the footer, so as the last section it ran straight into
+the footer with no visual break. The order is now ivory → forest → ivory,
+which is the page's existing rhythm.
+
+Renamed the heading while moving it. It was "See the district / **before you
+go**", and Publications two sections down is "Read the district / **before
+you go**" — the same construction twice on one page reads as a template. The
+films are now "See the district / on film".
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+Section order in the browser: Hero, Top Experiences, Plan, Heritage, Films,
+Events, Publications — alternating forest and ivory throughout.
+
 ### 2026-09-25 — Favicon, and the department's YouTube channel
 
 **Favicon.** The client's `favicon_io` set (the state emblem, matching the new

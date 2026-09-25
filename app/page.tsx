@@ -17,11 +17,13 @@ export default function Home() {
       <TopExperiences />
       <PlanYourTrip />
       <Heritage />
+      {/* Straight after Heritage: the films are the district's history and
+          landscape on screen, so they read as a continuation of "a meeting
+          point of empires" rather than as an appendix after the footer
+          links. */}
+      <VideoCarousel />
       <EventsStories />
       <Publications />
-      {/* Last section before the footer, as asked: the department's own
-          films, and the ask to subscribe. */}
-      <VideoCarousel />
     </main>
   );
 }

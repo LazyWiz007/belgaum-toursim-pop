@@ -66,8 +66,11 @@ export function VideoCarousel() {
               className="mt-4 font-serif font-medium leading-[1.08]"
               style={{ fontSize: "clamp(2rem, 4.4vw, 3.25rem)" }}
             >
+              {/* Not "before you go": Publications, two sections down, is
+                  already "Read the district / before you go", and the same
+                  construction twice on one page reads as a template. */}
               See the district
-              <span className="block italic font-normal text-warm">before you go</span>
+              <span className="block italic font-normal text-warm">on film</span>
             </h2>
           </div>
 
