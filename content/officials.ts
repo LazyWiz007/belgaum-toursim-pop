@@ -48,6 +48,8 @@ export type Official = {
   role: string;
   /** The body they hold it in. */
   body: string;
+  /** `false` when no photograph has been supplied — renders a monogram. */
+  photo?: false;
 };
 
 /**
@@ -98,27 +100,24 @@ export const DISTRICT_OFFICIALS: Official[] = [
     body: "Chairman of DTDC, Belagavi",
   },
   {
-    slug: "soumya-bapat",
-    name: "Soumya Bapat",
+    // Replaced Soumya Bapat on 2026-09-25. No photograph was supplied, so
+    // this one renders as a monogram; drop a `geetha-kaulagi.webp` into
+    // `public/media/officials/` and remove `photo: false` when one arrives.
+    slug: "geetha-kaulagi",
+    name: "Geetha Kaulagi",
     role: "Joint Director",
     body: "Tourism Department, Belagavi Div.",
-  },
-  {
-    slug: "sadashiv-badiger",
-    name: "Sadashiv Badiger",
-    role: "Deputy Director",
-    body: "Tourism Department, Belagavi",
+    photo: false,
   },
   /**
-   * Added 2026-09-25 at the client's request, from a separate photograph
+   * Added 2026-09-25, from a separate photograph
    * (`public/brand/Rohit singh.jpeg`).
    *
-   * NOTE: this is the **second** entry reading "Deputy Director / Tourism
-   * Department, Belagavi" — Sadashiv Badiger above has the same. That may be
-   * right, but it is more often the shape of a succession that has only been
-   * half recorded, or of two posts whose exact designations differ. Flagged
-   * to the client; see Open Questions in MEMORY.md. Do not silently resolve
-   * it by editing one of the two.
+   * This briefly sat alongside a second "Deputy Director, Tourism Department,
+   * Belagavi" — Sadashiv Badiger — which was flagged as probably a
+   * succession recorded by halves rather than two concurrent posts. The
+   * client removed Badiger on 2026-09-25, which settles it: this is the post,
+   * and there is one of it.
    */
   {
     slug: "rohit-singh",

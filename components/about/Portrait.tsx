@@ -10,18 +10,43 @@ import type { Official } from "@/content/officials";
  * No `rounded-full`: the circular edge is already baked into each file's
  * alpha, and clipping again would shave the ring off the inside.
  */
+/** "Geetha Kaulagi" -> "GK"; "Rohit Singh, IAS" -> "RS". */
+function initials(name: string): string {
+  return name
+    .replace(/,.*$/, "")
+    .split(/\s+/)
+    .filter((w) => /[A-Za-z]/.test(w) && !/^(?:dr|shri|smt|mr|mrs|ms)\.?$/i.test(w))
+    .slice(0, 2)
+    .map((w) => w.replace(/[^A-Za-z]/g, "")[0] ?? "")
+    .join("")
+    .toUpperCase();
+}
+
 export function Portrait({ official: o }: { official: Official }) {
   return (
     <figure className="flex flex-col items-center text-center">
-      <img
-        src={`/media/officials/${o.slug}.webp`}
-        alt={`Portrait of ${o.name}`}
-        width={152}
-        height={152}
-        loading="lazy"
-        decoding="async"
-        className="h-[5.5rem] w-[5.5rem] shrink-0"
-      />
+      {o.photo === false ? (
+        /* No photograph supplied. A monogram rather than a stock silhouette
+           or a borrowed face: it holds the row's rhythm, and it is honest —
+           it says we do not have a portrait rather than implying one. */
+        <span
+          aria-hidden="true"
+          className="flex h-[5.5rem] w-[5.5rem] shrink-0 items-center justify-center
+                     rounded-full bg-sandstone/25 font-serif text-[1.5rem] text-moss"
+        >
+          {initials(o.name)}
+        </span>
+      ) : (
+        <img
+          src={`/media/officials/${o.slug}.webp`}
+          alt={`Portrait of ${o.name}`}
+          width={152}
+          height={152}
+          loading="lazy"
+          decoding="async"
+          className="h-[5.5rem] w-[5.5rem] shrink-0"
+        />
+      )}
       <figcaption className="mt-4">
         <span className="block font-serif text-[1.0625rem] font-medium leading-tight text-forest">
           {o.name}

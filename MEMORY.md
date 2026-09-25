@@ -190,6 +190,30 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — Geetha Kaulagi replaces Soumya Bapat; Sadashiv Badiger removed
+
+The district row is now Mohammad Roshan, **Geetha Kaulagi** (Joint Director,
+Tourism Department, Belagavi Div.) and Rohit Singh. Both removed portraits
+are deleted, not just unlinked.
+
+**No photograph was supplied for Geetha Kaulagi**, so `Portrait` gained a
+fallback: `photo: false` renders a monogram — her initials in a sandstone
+circle — instead of the image. A stock silhouette or a borrowed face would
+both be worse; the monogram holds the row's rhythm and is honest about what
+we have. Drop a `geetha-kaulagi.webp` in and remove the flag when one
+arrives; it is in Open Questions.
+
+**This settles the duplicate Deputy Director.** Badiger and Rohit Singh both
+read "Deputy Director / Tourism Department, Belagavi", which was flagged on
+2026-09-25 as more likely a succession recorded by halves than two concurrent
+posts. The client removing Badiger confirms it. That open question is closed
+and the note in `content/officials.ts` updated to say so.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+Geetha Kaulagi and her "GK" monogram are in the prerendered `/about`; both
+old names gone; the five portrait references all have files and no file is
+orphaned.
+
 ### 2026-09-25 — The state ministers are replaced
 
 The row was out of date. Now, from a banner the client supplied
@@ -1840,12 +1864,6 @@ statutory row.
   Mahasaheb Darga among them. Worth asking whether the list is incomplete or
   the videos cover places outside it.
 
-- **Two entries on `/about` now read "Deputy Director / Tourism Department,
-  Belagavi": Sadashiv Badiger and Rohit Singh, IAS.** Added on the client's
-  instruction on 2026-09-25 and left exactly as given. Confirm whether both
-  posts exist concurrently, whether one has succeeded the other, or whether
-  the designations differ in a way the source did not record. Do not resolve
-  it by quietly editing one of the two.
 - **Is Satish Jarkiholi still District In-charge Minister for Belagavi?** He
   was dropped on 2026-09-25 when the state row was replaced, because the
   banner the client supplied lists only the three state ministers and there
@@ -1855,7 +1873,9 @@ statutory row.
   were cut from a 2000×165 banner, so they are 98px against an 88px render —
   about 1.1×, effectively no retina resolution, and visibly softer than the
   rest of the row.
-- **Confirm the seven office-holders on `/about` before launch, and again at
+- **A photograph of Geetha Kaulagi.** She currently renders as a monogram,
+  the only one in the row without a portrait.
+- **Confirm the six office-holders on `/about` before launch, and again at
   every cabinet reshuffle or district posting.** `content/officials.ts` names
   the Chief Minister, Deputy Chief Minister, District In-charge Minister,
   Minister of Tourism, Deputy Commissioner, Joint Director and Deputy
