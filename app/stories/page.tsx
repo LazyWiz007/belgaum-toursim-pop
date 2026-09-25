@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 
 export const metadata: Metadata = {
@@ -46,16 +45,6 @@ export default function StoriesPage() {
               <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           </Link>
-
-          <div className="mt-16">
-            <ToBeConfirmed
-              items={[
-                "Whether the department wants commissioned travel writing here, or contributions from visitors.",
-                "Who approves editorial copy before it is published under the department's name.",
-                "Whether existing department publications can be reproduced in this section.",
-              ]}
-            />
-          </div>
 
           <VineDivider className="mt-24" />
         </div>

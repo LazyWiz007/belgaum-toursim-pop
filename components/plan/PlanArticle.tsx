@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 
 /**
@@ -34,10 +33,6 @@ export function PlanArticle({ slug, children }: { slug: string; children?: React
           )}
 
           {children}
-
-          <div className="mt-16">
-            <ToBeConfirmed items={page.confirm} />
-          </div>
 
           <VineDivider className="mt-24" />
 

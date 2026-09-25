@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { EVENTS, EVENTS_INTRO } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 
 export const metadata: Metadata = {
@@ -57,17 +56,6 @@ export default function EventsPage() {
               </li>
             ))}
           </ul>
-
-          <div className="mt-20">
-            <ToBeConfirmed
-              items={[
-                "Kittur Utsava 2026 dates and the full programme.",
-                "The district's own Kannada Rajyotsava programme — 1 November is the statewide date, not a Belagavi schedule.",
-                "Jatra and temple festival dates at the major pilgrimage sites, which draw far larger crowds than either of the above.",
-                "Whether the department runs any other district events we should list.",
-              ]}
-            />
-          </div>
 
           <VineDivider className="mt-24" />
         </div>

@@ -6,7 +6,6 @@ import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
 import { STATE_OFFICIALS, DISTRICT_OFFICIALS } from "@/content/officials";
 import { Portrait } from "@/components/about/Portrait";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
 
@@ -297,19 +296,6 @@ export default function AboutPage() {
                 , read on {SOURCE_READ}.
               </p>
             </div>
-          </div>
-
-          <div className="mt-16">
-            <ToBeConfirmed
-              items={[
-                "Opening hours and entry fees for the listed places.",
-                "Photography credits and licensing for the images used on this site.",
-                "Confirmation of the tagline “Land of Living Stories”, which came from a reference layout rather than from the department.",
-                "Which season is correct: the department's Belagavi page says November to February, its practical-advice panel says October to March.",
-                "The SOURCE document behind the Kannada PDF — Word, InDesign or whatever it was made from. The published PDF's text extracts corrupted (character mapping, not spacing: ಕಪಿಲೇಶ್ವರ comes out as ಕಪಿಲೆೀಶವ ರ), so the department's own Kannada cannot be reused from it.",
-                "A native Kannada reader to check the interface translations, which were written without one.",
-              ]}
-            />
           </div>
 
           <Link href="/explore" className="group mt-14 inline-flex min-h-[44px] items-center gap-2.5">

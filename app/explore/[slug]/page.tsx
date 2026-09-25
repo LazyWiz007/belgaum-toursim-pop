@@ -129,11 +129,12 @@ export default async function DestinationPage({
                 What is written below describes the photograph we hold, and
                 nothing more is confirmed — no history, no dates, no timings.
               </p>
-              {d.todo && (
-                <p className="mt-3 text-[0.9375rem] italic leading-relaxed text-moss">
-                  To be confirmed with the Department: {d.todo}
-                </p>
-              )}
+              {/* `d.todo` is NOT rendered. The paragraph above is the part a
+                  visitor needs — this place is outside the official list, so
+                  treat the description as limited. `todo` is our own note of
+                  what to ask the department ("confirm name and location"),
+                  which is an internal ticket and read as one. Kept in the
+                  data as the record; see `content/destinations.ts`. */}
             </div>
           )}
 

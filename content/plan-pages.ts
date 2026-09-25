@@ -11,6 +11,13 @@
  *     figures). Empty where there is nothing.
  *  3. `confirm` — the specific facts we have asked the department for.
  *
+ *     NO LONGER RENDERED. It was shown on each page under "To be confirmed
+ *     with the Department" until 2026-09-25, when the site went public: a
+ *     visitor does not need our open questions, and a public list of what we
+ *     have asked a government department for reads as an internal ticket
+ *     that escaped. The data stays here because it is the brief, and losing
+ *     it would lose the record of what is still missing.
+ *
  * Nothing here may be replaced with a plausible-sounding guess. A wrong bus
  * timing or a hotel that does not exist sends a real person on a long drive
  * for nothing, and it is published under the state government's name.

@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { FEATURED_ITINERARY } from "@/content/plan";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { AskAbout } from "@/components/explore/AskAbout";
 import { VineDivider } from "@/components/ornament/Pattern";
 
@@ -59,16 +58,6 @@ export default function WeekendItineraryPage() {
                 <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </Link>
-          </div>
-
-          <div className="mt-16">
-            <ToBeConfirmed
-              items={[
-                "Opening hours for the sites on this route — the single blocker.",
-                "Whether the department has an approved two-day route it would rather we publish.",
-                "Darshan timings at Saundatti Yellamma, which shape the whole of day two.",
-              ]}
-            />
           </div>
 
           <VineDivider className="mt-24" />

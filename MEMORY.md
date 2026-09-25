@@ -190,6 +190,21 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — The "to be confirmed" block comes off the public site
+
+Removed from `/heritage`, `/about`, `/stories`, `/events`, each event page,
+every `/plan/*` page and the weekend itinerary — eight places — and the
+component deleted. The per-destination `todo` line went with it.
+
+The `confirm` and `todo` data stays, annotated as no longer rendered: it is
+the brief for what the department still owes us, and losing it would lose the
+record. See the Decision Log for what was kept and why.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+**"confirmed with the Department" now appears on zero prerendered pages**,
+down from 11. The nine remaining "to be confirmed" strings are event dates,
+which is ordinary public copy.
+
 ### 2026-09-25 — "Temples" is now "Religious Places"
 
 Category 03 renamed. The label only — **`id` stays `"temples"`**, because it
@@ -1781,6 +1796,36 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 ---
 
 ## Decision Log
+
+### 2026-09-25 — "To be confirmed with the Department" removed: site is public
+
+The `ToBeConfirmed` aside is deleted and gone from all eight pages that
+carried it, along with the per-destination `todo` line.
+
+It was a deliberate design decision, recorded as such: the department's 2024
+list has no opening hours, fees, timetables or festival dates, nothing may be
+invented (CLAUDE.md §3), and the block said plainly what was missing and what
+we had asked for. **Superseded.** The site is now open to the public, and a
+published list of open questions to a government department reads as an
+internal ticket that escaped, not as candour.
+
+**The data is kept, and that is the point.** `confirm` in
+`content/plan-pages.ts` and `todo` in the destination records both stay,
+annotated as no longer rendered. They are the brief for what is still missing
+from the department, and deleting them would lose the record along with the
+display.
+
+**Not removed, and deliberately:** two pieces of event copy that also read
+"to be confirmed" — `dateNote` on Kannada Rajyotsava ("Statewide date —
+district programme to be confirmed") and the "Dates to be confirmed" fallback
+where an event has no date. Those are ordinary public listing language about
+a date that genuinely is not fixed. The alternatives are to show nothing or
+to invent a date, and both are worse.
+
+Also kept: the "Not in the department's list" note on the five destinations
+outside the official list. That tells a visitor the description is limited,
+which is for them, not for us.
+
 
 ### 2026-09-25 — Utility strip above the header: built, then rejected
 

@@ -4,7 +4,6 @@ import { HERITAGE } from "@/content/plan";
 import { allByCategory } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { DestinationCard } from "@/components/explore/DestinationCard";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
@@ -69,16 +68,6 @@ export default function HeritagePage() {
                 Tourism&rsquo;s 2024 list.
               </p>
             </div>
-          </div>
-
-          <div className="mt-20">
-            <ToBeConfirmed
-              items={[
-                "Which of these monuments are ASI-protected, and which are under the state department.",
-                "Whether any carry restrictions on photography or access.",
-                "Conservation status for the forts — several descriptions mention ruin without saying whether the site is safe to enter.",
-              ]}
-            />
           </div>
 
           <VineDivider className="mt-24" />

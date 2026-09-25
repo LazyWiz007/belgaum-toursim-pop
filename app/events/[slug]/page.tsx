@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { EVENTS } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
 
@@ -86,16 +85,6 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
             Source: Department of Tourism, Belagavi District — List of Tourist
             Places, January to December 2024.
           </p>
-
-          <div className="mt-16">
-            <ToBeConfirmed
-              items={[
-                e.todo ?? "Dates and programme for the coming year.",
-                "Where the events are centred, and whether there is a published schedule.",
-                "Any travel or accommodation advice the department issues around them.",
-              ]}
-            />
-          </div>
 
           <VineDivider className="mt-24" />
         </div>
