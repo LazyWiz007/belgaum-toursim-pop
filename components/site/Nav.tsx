@@ -9,6 +9,7 @@ import { openSearch } from "@/lib/search-bus";
 import { TextSize } from "./TextSize";
 import { LANGUAGES } from "@/content/ui-strings";
 import { MoreMenu } from "./MoreMenu";
+import { UtilityBar } from "./UtilityBar";
 import { OVER_HERO_SHADOW } from "./nav-shadow";
 import { MORE_MENU } from "@/content/official-links";
 
@@ -88,15 +89,22 @@ export function Nav() {
         {t("common.skipToContent")}
       </a>
 
-      <header
-        className={[
-          "fixed inset-x-0 top-0 z-50 transition-all duration-700",
-          solid
-            ? "bg-ivory/95 backdrop-blur-sm border-b border-sandstone/25"
-            : "bg-transparent border-b border-transparent",
-        ].join(" ")}
-        style={{ transitionTimingFunction: "var(--ease-cine)" }}
-      >
+      {/* The header is now a bare positioning box. The background, border
+          and scrim moved onto the inner bar so the utility strip above can
+          stay solid while the bar below it is still transparent over the
+          hero — and so neither needs to know the other's height. */}
+      <header className="fixed inset-x-0 top-0 z-50">
+        <UtilityBar />
+
+        <div
+          className={[
+            "relative transition-all duration-700",
+            solid
+              ? "bg-ivory/95 backdrop-blur-sm border-b border-sandstone/25"
+              : "bg-transparent border-b border-transparent",
+          ].join(" ")}
+          style={{ transitionTimingFunction: "var(--ease-cine)" }}
+        >
         {/* Scrim over the hero.
             Deeper and taller than the first attempt, which left the links
             washing out against bright sky. Three stops rather than two so it
@@ -230,6 +238,7 @@ export function Nav() {
             </button>
           </div>
         </nav>
+        </div>
       </header>
 
       {/* Mobile overlay */}
