@@ -30,6 +30,7 @@ export const CLIENT_NAMESPACES = [
   "footer",
   "hero",
   "masthead",
+  "mediaAlt",
   "nav",
   "quickView",
   "search",

@@ -177,6 +177,38 @@ while ((cm = catRe.exec(catBlock.slice(0, catBlock.indexOf("];"))))) {
 }
 if (!catCount) fail("could not parse CATEGORIES out of content/destinations.ts");
 
+/*
+ * …and so must the media alt text.
+ *
+ * Same shape of problem: `scripts/prepare-media.mjs` writes an `alt` for every
+ * asset into `content/media.generated.ts`, and that file cannot be regenerated
+ * without the 1.1 GB `photos/` directory, which is not in the repo. So the
+ * catalogue is what renders and the manifest value is the fallback — and the
+ * two must not drift apart silently. Only the 27 described assets are checked;
+ * the other 100 carry a generated template that no call site ever renders.
+ */
+const mediaSrc = readFileSync(path.join(ROOT, "content/media.generated.ts"), "utf8");
+const mediaAlt = {};
+for (const m of mediaSrc.matchAll(/slug:\s*"([^"]+)"[\s\S]*?alt:\s*"((?:[^"\\]|\\.)*)"/g)) {
+  mediaAlt[m[1]] = m[2].replace(/\\"/g, '"');
+}
+const described = Object.entries(mediaAlt).filter(
+  ([, a]) => !a.includes("photograph from the Department"),
+);
+if (described.length === 0) fail("could not parse any alt text out of content/media.generated.ts");
+for (const [slug, alt] of described) {
+  const fromCatalogue = lookup(`mediaAlt.${slug}`);
+  if (fromCatalogue === undefined) {
+    fail(`media asset "${slug}" has described alt text but en.json has no mediaAlt.${slug}`);
+  } else if (fromCatalogue !== alt) {
+    fail(
+      `mediaAlt.${slug} drifted from the media manifest:\n` +
+        `      en.json   "${fromCatalogue}"\n` +
+        `      generated "${alt}"`,
+    );
+  }
+}
+
 /* ── 4: other locale files ────────────────────────────────────────────── */
 
 const routingSrc = readFileSync(path.join(ROOT, "i18n/routing.ts"), "utf8");
