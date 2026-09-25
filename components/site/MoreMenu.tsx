@@ -3,7 +3,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MORE_MENU } from "@/content/official-links";
-import { useLang } from "./LanguageProvider";
 import { OVER_HERO_SHADOW } from "./nav-shadow";
 
 /**
@@ -25,8 +24,8 @@ import { OVER_HERO_SHADOW } from "./nav-shadow";
  * past the last link, which fires no click and no keydown).
  */
 export function MoreMenu({ solid }: { solid: boolean }) {
-  const { t } = useLang();
   const tC = useTranslations("common");
+  const tNav = useTranslations("nav");
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -84,7 +83,7 @@ export function MoreMenu({ solid }: { solid: boolean }) {
           solid ? "text-charcoal/85 hover:text-forest" : "text-ivory hover:text-warm",
         ].join(" ")}
       >
-        {t("nav.more")}
+        {tNav("more")}
         <svg
           width="9"
           height="6"

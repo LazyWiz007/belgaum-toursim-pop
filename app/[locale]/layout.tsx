@@ -7,7 +7,6 @@ import { routing } from "@/i18n/routing";
 import { Nav } from "@/components/site/Nav";
 import { AskBelagavi } from "@/components/ask/AskBelagavi";
 import { Footer } from "@/components/site/Footer";
-import { LanguageProvider } from "@/components/site/LanguageProvider";
 import { SiteSearch } from "@/components/search/SiteSearch";
 import { buildSearchIndex } from "@/lib/search-index";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
@@ -108,19 +107,17 @@ export default async function RootLayout({
             move the visual viewport on a fragment jump but leave focus in
             the link, so the next Tab goes back into the nav. The wrapper
             exists so this is one change rather than an id on all 17 pages. */}
-        <LanguageProvider>
-          <NextIntlClientProvider>
-            <Nav />
-            <div id="main" tabIndex={-1} className="focus:outline-none">
-              {children}
-            </div>
-            <Footer />
-            <AskBelagavi />
-            {/* The index is built here, on the server, so the client gets
-                data rather than the modules that produce it. */}
-            <SiteSearch docs={buildSearchIndex()} />
-          </NextIntlClientProvider>
-        </LanguageProvider>
+        <NextIntlClientProvider>
+          <Nav />
+          <div id="main" tabIndex={-1} className="focus:outline-none">
+            {children}
+          </div>
+          <Footer />
+          <AskBelagavi />
+          {/* The index is built here, on the server, so the client gets
+              data rather than the modules that produce it. */}
+          <SiteSearch docs={buildSearchIndex()} />
+        </NextIntlClientProvider>
 
         {/* Vercel Analytics and Speed Insights.
  

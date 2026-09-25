@@ -14,7 +14,8 @@
     "close": "Close",
     "askAboutThisPlace": "Ask about this place",
     "emblemAlt": "Government of Karnataka",
-    "visitors": "{count} visitors"
+    "visitors": "{count} visitors",
+    "skipToContent": "Skip to content"
   },
   "masthead": {
     "homeAria": "Belagavi — Karnataka Tourism, home",
@@ -24,12 +25,24 @@
   "nav": {
     "primary": "Primary",
     "officialPortals": "Official portals",
-    "wordmark": "Belagavi"
+    "wordmark": "Belagavi",
+    "explore": "Explore",
+    "events": "Events",
+    "about": "About",
+    "search": "Search",
+    "more": "More",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "footer": {
     "taluksNav": "Taluks",
     "planNav": "Plan your trip",
     "aboutNav": "About this site",
+    "government": "Government of Karnataka",
+    "department": "Department of Tourism",
+    "taluksHeading": "Browse by taluk",
+    "planHeading": "Plan",
+    "theDistrict": "The district",
     "heritage": "Heritage",
     "events": "Events",
     "stories": "Stories",

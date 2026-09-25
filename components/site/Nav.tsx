@@ -9,10 +9,8 @@ import { useTranslations } from "next-intl";
 // hero. This one strips the locale and returns the path the visitor sees.
 import { usePathname } from "@/i18n/navigation";
 import { Masthead } from "./Masthead";
-import { useLang } from "./LanguageProvider";
 import { openSearch } from "@/lib/search-bus";
 import { TextSize } from "./TextSize";
-import { LANGUAGES } from "@/content/ui-strings";
 import { MoreMenu } from "./MoreMenu";
 import { OVER_HERO_SHADOW } from "./nav-shadow";
 import { MORE_MENU } from "@/content/official-links";
@@ -25,10 +23,10 @@ import { MORE_MENU } from "@/content/official-links";
  * or it scrolls nowhere.
  */
 const LINKS = [
-  { key: "nav.explore", href: "/explore" },
-  { key: "nav.events", href: "/events" },
-  { key: "nav.about", href: "/about" },
-];
+  { key: "explore", href: "/explore" },
+  { key: "events", href: "/events" },
+  { key: "about", href: "/about" },
+] as const;
 
 /*
  * Three things deliberately NOT in the header, and how each stays reachable:
@@ -55,7 +53,6 @@ export function Nav() {
   // bar is solid from the first paint — otherwise it is ivory-on-ivory and
   // the whole header disappears.
   const overHero = usePathname() === "/";
-  const { lang, setLang, t } = useLang();
   const tNav = useTranslations("nav");
   const tC = useTranslations("common");
 
@@ -92,7 +89,7 @@ export function Nav() {
         className="sr-only rounded-b-sm bg-forest px-5 py-3 text-ivory
                    focus:not-sr-only focus:absolute focus:left-4 focus:top-0 focus:z-[100]"
       >
-        {t("common.skipToContent")}
+        {tC("skipToContent")}
       </a>
 
       <header
@@ -147,7 +144,7 @@ export function Nav() {
                       : "text-ivory hover:text-warm",
                   ].join(" ")}
                 >
-                  {t(link.key)}
+                  {tNav(link.key)}
                   <span
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-turmeric transition-transform duration-500 group-hover:scale-x-100"
@@ -177,7 +174,7 @@ export function Nav() {
             <button
               type="button"
               onClick={openSearch}
-              aria-label={t("nav.search")}
+              aria-label={tNav("search")}
               className={[
                 "label hidden items-center gap-2 text-[0.8125rem] transition-colors duration-500 sm:inline-flex",
                 solid ? "text-charcoal/85 hover:text-forest" : "text-ivory hover:text-warm",
@@ -187,39 +184,13 @@ export function Nav() {
                 <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.3" />
                 <path d="M11 11l4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
               </svg>
-              {t("nav.search")}
-            </button>
-
-            {/* The language toggle. It was removed when it did nothing;
-                it is back now that it does. It switches the INTERFACE —
-                destination text stays in the department's English until
-                they supply usable Kannada, and the toggle says so. */}
-            <button
-              type="button"
-              onClick={() => setLang(lang === "en" ? "kn" : "en")}
-              aria-label={lang === "en" ? "Switch to Kannada" : "Switch to English"}
-              className={[
-                "label hidden min-h-11 items-center border-l pl-5 text-[0.8125rem]",
-                "transition-colors duration-500 sm:inline-flex",
-                solid
-                  ? "border-sandstone/40 text-charcoal/85 hover:text-forest"
-                  : "border-ivory/35 text-ivory hover:text-warm",
-              ].join(" ")}
-            >
-              {LANGUAGES.map((l, i) => (
-                <span key={l.code}>
-                  {i > 0 && <span className="px-1.5 opacity-40">/</span>}
-                  <span className={l.code === lang ? "text-turmeric" : undefined}>
-                    {l.native}
-                  </span>
-                </span>
-              ))}
+              {tNav("search")}
             </button>
 
             <button
               type="button"
               onClick={() => setOpen(true)}
-              aria-label={t("nav.openMenu")}
+              aria-label={tNav("openMenu")}
               aria-expanded={open}
               /* Negative margin + padding: the hit area grows to 44x44
                  without moving anything. The icon itself is 22x14, which is
@@ -252,10 +223,11 @@ export function Nav() {
       >
         {/* The Ask Belagavi pill is `fixed bottom-5/7` at z-70 and this
             overlay is z-60, so the pill floats over the menu — by design,
-            but it was landing squarely on the utilities row and clipping the
-            language toggle. The row is lifted clear of it rather than the
-            pill being hidden, because the point of the pill is to stay
-            reachable. 20px pill inset + 48px pill + breathing room. */}
+            but it was landing squarely on the utilities row below and
+            clipping its last control. The row is lifted clear of it rather
+            than the pill being hidden, because the point of the pill is to
+            stay reachable. 20px pill inset + 48px pill + breathing room.
+            Keep this padding even as the row's contents change. */}
         <div className="flex h-full flex-col px-6 pb-24 pt-5 sm:pb-28">
           <div className="flex items-center justify-between">
             <span className="font-serif text-2xl font-medium text-forest">
@@ -264,7 +236,7 @@ export function Nav() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label={t("nav.closeMenu")}
+              aria-label={tNav("closeMenu")}
               className="-m-3 flex h-11 w-11 items-center justify-center p-3 text-forest"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -282,7 +254,7 @@ export function Nav() {
                   className="flex items-baseline gap-4 py-3 font-serif text-[2.125rem] font-medium text-forest"
                 >
                   <span className="label text-turmeric">{String(i + 1).padStart(2, "0")}</span>
-                  {t(link.key)}
+                  {tNav(link.key)}
                 </Link>
               </li>
             ))}
@@ -325,22 +297,9 @@ export function Nav() {
               }}
               className="label min-h-11 text-charcoal/85"
             >
-              {t("nav.search")}
+              {tNav("search")}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setLang(lang === "en" ? "kn" : "en")}
-              aria-label={lang === "en" ? "Switch to Kannada" : "Switch to English"}
-              className="label min-h-11 text-charcoal/85"
-            >
-              {LANGUAGES.map((l, i) => (
-                <span key={l.code}>
-                  {i > 0 && <span className="px-1.5 opacity-40">/</span>}
-                  <span className={l.code === lang ? "text-turmeric" : undefined}>{l.native}</span>
-                </span>
-              ))}
-            </button>
           </div>
         </div>
       </div>

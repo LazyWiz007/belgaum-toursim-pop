@@ -1,0 +1,33 @@
+{
+  "common": {
+    "district": "ಬೆಳಗಾವಿ ಜಿಲ್ಲೆ",
+    "skipToContent": "ವಿಷಯಕ್ಕೆ ಹೋಗಿ"
+  },
+  "masthead": {
+    "homeAria": "ಬೆಳಗಾವಿ — ಕರ್ನಾಟಕ ಪ್ರವಾಸೋದ್ಯಮ, ಮುಖಪುಟ"
+  },
+  "nav": {
+    "explore": "ಅನ್ವೇಷಿಸಿ",
+    "events": "ಕಾರ್ಯಕ್ರಮಗಳು",
+    "about": "ನಮ್ಮ ಬಗ್ಗೆ",
+    "search": "ಹುಡುಕಿ",
+    "more": "ಇನ್ನಷ್ಟು",
+    "openMenu": "ಮೆನು ತೆರೆಯಿರಿ",
+    "closeMenu": "ಮೆನು ಮುಚ್ಚಿ"
+  },
+  "footer": {
+    "government": "ಕರ್ನಾಟಕ ಸರ್ಕಾರ",
+    "department": "ಪ್ರವಾಸೋದ್ಯಮ ಇಲಾಖೆ",
+    "taluksHeading": "ತಾಲ್ಲೂಕಿನ ಪ್ರಕಾರ ಅನ್ವೇಷಿಸಿ",
+    "planHeading": "ಯೋಜನೆ",
+    "planNav": "ಪ್ರವಾಸ ಯೋಜನೆ",
+    "theDistrict": "ಜಿಲ್ಲೆ",
+    "stories": "ಕಥೆಗಳು"
+  },
+  "ask": {
+    "pill": "ಬೆಳಗಾವಿಯನ್ನು ಕೇಳಿ"
+  },
+  "filters": {
+    "allPlaces": "ಎಲ್ಲಾ ಪ್ರವಾಸಿ ಸ್ಥಳಗಳು"
+  }
+}
