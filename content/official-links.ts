@@ -101,15 +101,6 @@ export const TOURISM_BOARD: OfficialLink[] = [
  * rather than restated here, so the department's wording stays the wording
  * and a revision does not need a deploy from us.
  */
-/**
- * The header strip's call to action, and the footer's "Contribute" link —
- * one constant so the two cannot drift apart.
- */
-export const CONTRIBUTE: OfficialLink = {
-  label: "Contribute",
-  href: "https://belagavitourism.com/contribute-to-the-website/",
-};
-
 export const STATUTORY: OfficialLink[] = [
   { label: "Terms and Conditions", href: "https://belagavitourism.com/terms-and-conditions/" },
   { label: "Privacy Policy", href: "https://belagavitourism.com/privacy-policy/" },
@@ -117,7 +108,7 @@ export const STATUTORY: OfficialLink[] = [
     label: "Complaints, feedback and copyright",
     href: "https://belagavitourism.com/complain-feedback/",
   },
-  { ...CONTRIBUTE, label: "Contribute to the website" },
+  { label: "Contribute to the website", href: "https://belagavitourism.com/contribute-to-the-website/" },
   { label: "Events and opportunities", href: "https://belagavitourism.com/events-and-opportunities/" },
   { label: "Official district tourism site", href: "https://belagavitourism.com/" },
 ];

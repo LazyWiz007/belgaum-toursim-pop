@@ -190,41 +190,6 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
-### 2026-09-25 — A utility strip above the header
-
-`components/site/UtilityBar.tsx`: the district office's phone and email on the
-left, a turmeric **Contribute** tab flush to the right edge. Modelled on the
-department's own top bar on belagavitourism.com, in this site's palette
-rather than theirs — forest and turmeric, not navy and orange. 38px tall, on
-every page.
-
-**It is a child of `<header>`, not a second fixed element.** The header is the
-one `fixed top-0` box on the page. A separate fixed bar above it would mean
-giving the header a hard-coded `top` offset equal to the strip's height —
-which then has to be kept in step with the font size, the padding and the
-reader's text-size setting, and is wrong the moment any of them changes. As a
-child it just stacks.
-
-That meant restructuring the header: it is now a bare positioning box, and
-the ivory/transparent background, the border and the hero scrim moved down
-onto an inner wrapper. The strip stays solid while the bar below it is still
-transparent over the hero, and neither needs to know the other's height. The
-scrim's geometry is unchanged, because it is now measured from the nav rather
-than from the top of the header.
-
-On a phone the phone number keeps its digits — it is a tap to call and the
-most useful thing there — and the email collapses to a 38px icon, because at
-375px all three plus the button do not fit. Its `aria-label` carries the
-whole address, and the footer has it in full.
-
-`CONTRIBUTE` is one exported constant in `content/official-links.ts`, used by
-both the strip and the footer, so the two cannot drift.
-
-Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
-Present on `/`, `/explore`, `/about`, `/events`. The strip stays at `top: 0`
-through scroll, the nav below it still goes solid past the hero, and the hero
-has 179px of clearance at 375×812. No horizontal overflow.
-
 ### 2026-09-25 — The films move up, below Heritage
 
 The video carousel now sits straight after Heritage ("A meeting point of
@@ -1741,6 +1706,28 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 ---
 
 ## Decision Log
+
+### 2026-09-25 — Utility strip above the header: built, then rejected
+
+A fixed strip above the header — office phone and email on the left, a
+turmeric **Contribute** tab flush right — was asked for, built, shipped in
+`34bfe2f`, and reverted in the next commit. The client did not like it.
+
+**Do not re-propose it.** If it is ever wanted again, the working version is
+recoverable with `git revert` of the revert; it is not lost.
+
+What it cost, for the record: the header had to stop being a single element.
+A second `fixed top-0` bar would need the header to carry a hard-coded `top`
+offset equal to the strip's height, which breaks with the font size, the
+padding or the reader's text-size setting — so the strip went *inside* the
+header, and the background, border and hero scrim moved onto an inner
+wrapper. That restructuring is what the revert undoes; the header is a single
+fixed element again.
+
+The contact details are unaffected — they were already in the footer, from
+`DISTRICT_OFFICE`, and still are. Contribute is still in the footer's
+statutory row.
+
 
 | Date | Decision | Reasoning |
 |------|----------|-----------|
