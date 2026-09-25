@@ -433,7 +433,11 @@ export const DESTINATIONS: Destination[] = [
 export const CATEGORIES: { id: Category; label: string; numeral: string }[] = [
   { id: "nature", label: "Nature", numeral: "01" },
   { id: "historic", label: "Historic Places", numeral: "02" },
-  { id: "temples", label: "Temples", numeral: "03" },
+  // `id` stays "temples". It is the value in `?category=temples`, in the
+  // grid's `data-category`, and in every filter link anyone has shared —
+  // renaming it to match the label would break those for nothing. The label
+  // is what a visitor reads; the id is a key.
+  { id: "temples", label: "Religious Places", numeral: "03" },
   { id: "food", label: "Food & Flavours", numeral: "04" },
 ];
 

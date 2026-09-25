@@ -190,6 +190,28 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — "Temples" is now "Religious Places"
+
+Category 03 renamed. The label only — **`id` stays `"temples"`**, because it
+is the value in `?category=temples`, in the grid's `data-category`, and in
+any filter link already shared. Renaming the key to match the label would
+break those and buy nothing; the label is what a visitor reads, the id is a
+key.
+
+The name is also more accurate: the 76 places in that bucket include dargas,
+basadis, mutts and a church, not only temples.
+
+**The corpus guard earned its keep.** `lib/corpus.ts` prints the category
+labels into the assistant's reference, so the rename changed the corpus and
+`check:corpus` failed with the old golden hash — exactly what it is for.
+`GOLDEN_SHA256` updated to
+`d5f705e8355b01a617837af40c0a76273f34906ee5c8ec91f655de7963c8e86f`, with the
+reason recorded beside it. One prompt-cache miss, then it warms again.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS. In
+the browser the control reads "03 Religious Places", the filter still returns
+76 places, and the URL is still `?category=temples`.
+
 ### 2026-09-25 — Geetha Kaulagi replaces Soumya Bapat; Sadashiv Badiger removed
 
 The district row is now Mohammad Roshan, **Geetha Kaulagi** (Joint Director,
