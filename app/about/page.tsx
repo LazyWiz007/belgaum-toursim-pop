@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { DESTINATIONS, taluks, cardImage, withPhotography } from "@/content/destinations";
+import { DESTINATIONS, taluks } from "@/content/destinations";
 import { STORY, DEPARTMENT, DISTRICT_OFFICE, SOURCE_URL, SOURCE_READ } from "@/content/about";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
@@ -29,11 +29,6 @@ export const metadata: Metadata = {
  */
 export default function AboutPage() {
   const official = DESTINATIONS.filter((d) => d.sourced).length;
-  const pictured = DESTINATIONS.filter((d) => cardImage(d)).length;
-  const highRes = withPhotography().length;
-  const rankable = DESTINATIONS.filter(
-    (d) => d.coords && d.coordsConfidence !== "taluk-only",
-  ).length;
   const totalVisitors = DESTINATIONS.reduce((s, d) => s + (d.annualVisitors ?? 0), 0);
 
   const facts = [
@@ -177,66 +172,23 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1600px] px-4 pb-28 sm:px-8">
           <VineDivider className="mb-20" />
 
+          {/* The provenance columns — "The source" and "What it does not
+              contain" — were removed on 2026-09-25 when the site went
+              public. They catalogued the gaps in the department's 2024 list
+              (no hours, no fees, 89 of 111 coordinates) for an internal
+              audience. What is left is the contact block, which is the part
+              a visitor actually wants. The provenance itself is not lost:
+              the source line under the story above still names the document
+              and the date it was read. */}
           <h2
             className="max-w-3xl font-serif font-medium leading-[1.1] text-forest"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
           >
-            Where this
-            <span className="italic font-normal text-moss"> comes from</span>
+            Who publishes
+            <span className="italic font-normal text-moss"> this site</span>
           </h2>
 
-          <div className="mt-12 grid gap-14 lg:grid-cols-2">
-            <div>
-              <h3 className="font-serif text-[1.5rem] font-medium text-forest">The source</h3>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                Every destination on this site comes from one document: the
-                Department of Tourism&rsquo;s <em>List of Tourist Places, Belagavi
-                District</em>, January to December 2024. Each description is
-                reproduced as the department wrote it, and the visitor figures
-                are theirs.
-              </p>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                Where we hold a photograph of somewhere that list does not
-                cover, it is published with a notice saying so, and the
-                assistant is instructed not to state history, dates or timings
-                for it.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-serif text-[1.5rem] font-medium text-forest">
-                What it does not contain
-              </h3>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                The list records{" "}
-                <strong className="font-semibold text-forest">
-                  no opening hours and no entry fees
-                </strong>
-                , for any of the {official} places. Neither this site nor Ask
-                Belagavi will state any, because getting that wrong sends
-                someone on a long drive for nothing.
-              </p>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                Coordinates are the second gap. We hold a reliable point for{" "}
-                {rankable} of {DESTINATIONS.length} places; for the rest the
-                geocoder could only resolve the taluk town, which is not the
-                place. Those pages offer a Maps <em>search</em> rather than
-                directions, and are excluded from distance rankings entirely.
-              </p>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                {pictured} of {DESTINATIONS.length} places carry a photograph.
-                Most come from the department&rsquo;s own list, which prints a
-                picture beside each entry; those are small, so they appear on
-                cards but not as full-width banners. {highRes} have
-                high-resolution photography of their own. The remaining{" "}
-                {DESTINATIONS.length - pictured} are published as typeset
-                entries rather than left out.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-20 border-t border-sandstone/30 pt-10">
-            <h3 className="font-serif text-[1.5rem] font-medium text-forest">Contact</h3>
+          <div className="mt-12">
             <p className="mt-4 max-w-2xl leading-relaxed text-charcoal/80">
               This site is published for the {DEPARTMENT.name}.
             </p>
@@ -300,7 +252,7 @@ export default function AboutPage() {
 
           <Link href="/explore" className="group mt-14 inline-flex min-h-[44px] items-center gap-2.5">
             <span className="label text-forest transition-colors duration-500 group-hover:text-turmeric">
-              Browse all {DESTINATIONS.length} places
+              Browse every place
             </span>
             <svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true" className="text-turmeric">
               <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />

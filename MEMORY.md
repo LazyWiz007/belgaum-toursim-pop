@@ -190,6 +190,20 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — "Where this comes from" off the About page
+
+Removed the two provenance columns; kept the contact block beneath them and
+renamed the section "Who publishes this site". See the Decision Log.
+
+Cleared four unused computations and two imports the block had needed, and a
+"Browse all 111 places" link the earlier counts sweep missed — so `/about`
+now has no place counts at all.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+"Where this", "The source" and "What it does not contain" all gone from the
+prerendered page; contact details, the department links and the source
+attribution all still there.
+
 ### 2026-09-25 — The "to be confirmed" block comes off the public site
 
 Removed from `/heritage`, `/about`, `/stories`, `/events`, each event page,
@@ -1796,6 +1810,30 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 ---
 
 ## Decision Log
+
+### 2026-09-25 — "Where this comes from" removed from /about
+
+The provenance block — "The source" and "What it does not contain" — is gone.
+Same reasoning as the "to be confirmed" block removed the same day: it was
+written for an internal reader, cataloguing the gaps in the department's 2024
+list (no hours, no fees, a reliable coordinate for 89 of 111, 108 of 111
+photographed), and on a public site that reads as a list of our own
+shortcomings rather than as candour.
+
+What stayed, in the same section: the department's and the district office's
+contact details. That is what a visitor came for. The section heading is now
+"Who publishes this site".
+
+**Provenance is not lost.** The source line under the district story still
+names the document — *List of Tourist Places, Belagavi District, January to
+December 2024* — and the date it was read, and the footer carries the same
+attribution on every page. A government site should credit its source; it
+does not need to publish an audit of it.
+
+Removing the block also cleared the last stray place counts on `/about`
+(101, 111, 89, 108) and a "Browse all 111 places" link that the earlier
+counts sweep had missed.
+
 
 ### 2026-09-25 — "To be confirmed with the Department" removed: site is public
 
