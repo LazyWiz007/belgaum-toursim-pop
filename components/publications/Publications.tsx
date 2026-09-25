@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { PUBLICATIONS, PUBLICATIONS_INTRO } from "@/content/publications";
 import { Frame } from "@/components/media/Frame";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
@@ -11,6 +12,7 @@ import { VineDivider, Pattern } from "@/components/ornament/Pattern";
  * surprised by where it takes them.
  */
 export function Publications() {
+  const t = useTranslations("publications");
   return (
     <section
       id="publications"
@@ -97,7 +99,7 @@ export function Publications() {
                   <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="text-turmeric">
                     <path d="M4 2h6v6M10 2L3 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
-                  <span className="sr-only">(opens on Google Drive, in a new tab)</span>
+                  <span className="sr-only">{t("driveNote")}</span>
                 </span>
               </a>
             </li>
@@ -105,10 +107,7 @@ export function Publications() {
         </ul>
 
         <p className="mt-16 max-w-2xl border-l-2 border-sandstone/40 pl-5 text-[0.875rem] leading-relaxed text-charcoal/55">
-          Both publications are the District Administration and Tourism
-          Department&rsquo;s own, hosted on the department&rsquo;s Drive. They open in
-          a new tab and are not mirrored here, so whatever the department
-          publishes is what you get.
+          {t("footnote")}
         </p>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
@@ -10,6 +11,7 @@ import { VineDivider } from "@/components/ornament/Pattern";
  * show, the outstanding questions, and the other four pages.
  */
 export function PlanArticle({ slug, children }: { slug: string; children?: ReactNode }) {
+  const t = useTranslations("plan");
   const page = PLAN_PAGES[slug];
   const others = PLAN_ORDER.filter((s) => s !== slug).map((s) => PLAN_PAGES[s]);
 
@@ -21,7 +23,7 @@ export function PlanArticle({ slug, children }: { slug: string; children?: React
             eyebrow={page.eyebrow}
             title={page.title}
             titleItalic={page.titleItalic}
-            breadcrumb={{ label: "Plan Your Trip", href: "/plan" }}
+            breadcrumb={{ label: t("breadcrumb"), href: "/plan" }}
             motif="vine"
           >
             <p>{page.intro}</p>
@@ -41,8 +43,8 @@ export function PlanArticle({ slug, children }: { slug: string; children?: React
 
           <VineDivider className="mt-24" />
 
-          <nav aria-label="Other planning pages" className="mt-16">
-            <h2 className="label text-sandstone">Also in Plan Your Trip</h2>
+          <nav aria-label={t("otherPagesNav")} className="mt-16">
+            <h2 className="label text-sandstone">{t("alsoIn")}</h2>
             <ul className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
               {others.map((o) => (
                 <li key={o.slug}>

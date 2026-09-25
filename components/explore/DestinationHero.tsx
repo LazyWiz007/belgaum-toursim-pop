@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import type { Destination } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
 import { Pattern, MOTIF_CYCLE } from "@/components/ornament/Pattern";
@@ -12,10 +13,12 @@ import { AskAbout } from "./AskAbout";
  * treatment is lifted from `PlanYourTrip`'s full-bleed forest band, which is
  * already shipped and proven against this palette.
  */
-export function DestinationHero({ destination: d }: { destination: Destination }) {
+export async function DestinationHero({ destination: d }: { destination: Destination }) {
   const hint = distanceHint(d);
   // Stable per slug, so a page always shows the same motif.
   const motif = MOTIF_CYCLE[d.slug.length % MOTIF_CYCLE.length];
+  const t = await getTranslations("explore");
+  const tCommon = await getTranslations("common");
 
   return (
     <section className="relative isolate overflow-hidden bg-forest">
@@ -44,7 +47,7 @@ export function DestinationHero({ destination: d }: { destination: Destination }
       <div className="relative mx-auto flex max-w-[1600px] flex-col gap-10 px-4 pb-16 pt-40 sm:px-8 sm:pb-20 sm:pt-48 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
           <p className="label text-warm">
-            {d.taluk ? `${d.taluk} Taluk` : "Belagavi District"}
+            {d.taluk ? t("talukKicker", { taluk: d.taluk }) : tCommon("district")}
             {d.officialCategory ? ` · ${d.officialCategory}` : ""}
           </p>
 
@@ -74,7 +77,7 @@ export function DestinationHero({ destination: d }: { destination: Destination }
             >
               {d.annualVisitors.toLocaleString("en-IN")}
             </p>
-            <p className="label mt-2 text-ivory/65">Visitors recorded in 2024</p>
+            <p className="label mt-2 text-ivory/65">{t("heroVisitors")}</p>
           </div>
         )}
       </div>

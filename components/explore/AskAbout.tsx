@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { openAsk } from "@/lib/ask-bus";
 
 /**
@@ -15,7 +16,7 @@ import { openAsk } from "@/lib/ask-bus";
 export function AskAbout({
   name,
   taluk,
-  label = "Ask about this place",
+  label,
   /** `dark` for the ivory pill on a photograph or ink band; `light` for the
    *  forest pill on an ivory page. An ivory pill on ivory is invisible. */
   on = "dark",
@@ -25,17 +26,24 @@ export function AskAbout({
   label?: string;
   on?: "dark" | "light";
 }) {
-  const where = taluk ? ` in ${taluk} taluk` : "";
+  const t = useTranslations("common");
+  const tPrompt = useTranslations("askAbout");
   return (
     <button
       type="button"
-      onClick={() => openAsk(`Tell me about ${name}${where}, and how to fit it into a day.`)}
+      onClick={() =>
+        openAsk(
+          taluk
+            ? tPrompt("promptTaluk", { name, taluk })
+            : tPrompt("prompt", { name }),
+        )
+      }
       className={`inline-flex min-h-[44px] items-center gap-2.5 rounded-full px-6 transition-colors duration-500 ${
         on === "dark" ? "bg-ivory hover:bg-warm" : "bg-forest hover:bg-ghats"
       }`}
       style={{ transitionTimingFunction: "var(--ease-cine)" }}
     >
-      <span className={`label ${on === "dark" ? "text-forest" : "text-ivory"}`}>{label}</span>
+      <span className={`label ${on === "dark" ? "text-forest" : "text-ivory"}`}>{label ?? t("askAboutThisPlace")}</span>
     </button>
   );
 }

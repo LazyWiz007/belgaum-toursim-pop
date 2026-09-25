@@ -1,6 +1,7 @@
 "use client";
 
 import { openAsk, ITINERARY_PROMPT } from "@/lib/ask-bus";
+import { useTranslations } from "next-intl";
 
 /**
  * The hero's masthead: the welcome, and the assistant's call to action.
@@ -19,9 +20,9 @@ import { openAsk, ITINERARY_PROMPT } from "@/lib/ask-bus";
  *    calmest option available, and it leaves gold to do accent work.
  */
 
-const TITLE = "Belagavi";
-
 export function HeroIntro() {
+  const t = useTranslations("hero");
+  const title = t("title");
   return (
     <div className="flex flex-col items-center text-center">
       <p
@@ -32,7 +33,7 @@ export function HeroIntro() {
           animation: "hero-fade 900ms var(--ease-cine) 120ms both",
         }}
       >
-        Welcome to
+        {t("welcome")}
       </p>
 
       {/* Letters arrive one after another, each unblurring as it settles.
@@ -51,9 +52,9 @@ export function HeroIntro() {
           textShadow: "0 4px 40px rgba(10,24,17,0.7), 0 2px 6px rgba(10,24,17,0.5)",
         }}
       >
-        <span className="sr-only">{TITLE}</span>
+        <span className="sr-only">{title}</span>
         <span aria-hidden="true" className="inline-flex">
-          {TITLE.split("").map((letter, i) => (
+          {title.split("").map((letter, i) => (
             <span
               key={i}
               className="inline-block"
@@ -123,7 +124,7 @@ export function HeroIntro() {
         </span>
 
         <span className="relative text-[0.9375rem] font-bold tracking-[0.005em] text-forest sm:text-[1.0625rem]">
-          Ask AI to plan itinerary
+          {t("askAiCta")}
         </span>
 
         <svg

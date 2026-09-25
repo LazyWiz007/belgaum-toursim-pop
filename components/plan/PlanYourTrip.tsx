@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { PLAN_ENTRIES, FEATURED_ITINERARY } from "@/content/plan";
 import { Frame } from "@/components/media/Frame";
 import { Pattern } from "@/components/ornament/Pattern";
@@ -12,7 +13,8 @@ import { PlanIcon } from "./PlanIcon";
  * photography is the one place the palette goes dark — everything above and
  * below it is ivory, so it lands as a deliberate pause.
  */
-export function PlanYourTrip() {
+export async function PlanYourTrip() {
+  const t = await getTranslations("plan");
   return (
     <section
       id="plan"
@@ -39,10 +41,10 @@ export function PlanYourTrip() {
                 of the band — the fixed nav covers that — and none below the
                 icons, where it collided with the last one. */}
             <ScriptNote
-              lines={["Short trips,", "big stories"]}
+              lines={[t("scriptNoteA"), t("scriptNoteB")]}
               className="absolute right-4 top-[4.25rem] hidden text-[1.75rem] xl:block"
             />
-            <p className="label text-warm">Make it happen</p>
+            <p className="label text-warm">{t("makeItHappen")}</p>
             <h2
               id="plan-heading"
               className="mt-4 font-serif font-medium leading-[1.05] text-ivory"
@@ -51,10 +53,10 @@ export function PlanYourTrip() {
                 textShadow: "0 1px 24px rgba(12,28,20,0.5)",
               }}
             >
-              Plan Your Trip
+              {t("heading")}
             </h2>
             <p className="mt-4 max-w-lg text-[1.0625rem] font-medium text-ivory/85">
-              Everything you need to explore Belagavi, in one place.
+              {t("planStandfirst")}
             </p>
 
             <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-9 sm:gap-x-14">
@@ -121,7 +123,7 @@ export function PlanYourTrip() {
                 </p>
                 <span className="mt-4 inline-flex items-center gap-2.5">
                   <span className="label text-ivory transition-colors duration-500 group-hover:text-warm">
-                    View itinerary
+                    {t("viewItinerary")}
                   </span>
                   <svg
                     width="14"

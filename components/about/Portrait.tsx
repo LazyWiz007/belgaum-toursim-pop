@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type { Official } from "@/content/officials";
 
 /**
@@ -11,11 +12,12 @@ import type { Official } from "@/content/officials";
  * alpha, and clipping again would shave the ring off the inside.
  */
 export function Portrait({ official: o }: { official: Official }) {
+  const t = useTranslations("portrait");
   return (
     <figure className="flex flex-col items-center text-center">
       <img
         src={`/media/officials/${o.slug}.webp`}
-        alt={`Portrait of ${o.name}`}
+        alt={t("alt", { name: o.name })}
         width={152}
         height={152}
         loading="lazy"

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { HeroSlide } from "@/content/hero";
 
 /**
@@ -13,6 +14,7 @@ import type { HeroSlide } from "@/content/hero";
  * Keyed on the slide so React remounts it and the stagger replays on change.
  */
 export function HeroCaption({ slide }: { slide: HeroSlide }) {
+  const t = useTranslations("hero");
   return (
     <div key={slide.slug} data-hero-caption className="max-w-[30rem]">
       <p
@@ -64,7 +66,7 @@ export function HeroCaption({ slide }: { slide: HeroSlide }) {
         style={{ animationDelay: "300ms", textShadow: "0 1px 14px rgba(10,24,17,0.9)" }}
       >
         <span className="label text-ivory transition-colors duration-500 group-hover:text-warm">
-          Explore this place
+          {t("exploreThisPlace")}
         </span>
         <span className="relative block h-px w-8 overflow-hidden bg-ivory/40">
           <span

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { PicturedDestination } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
 import { Pattern } from "@/components/ornament/Pattern";
@@ -28,6 +29,8 @@ export function QuickView({
   destination: PicturedDestination | null;
   onClose: () => void;
 }) {
+  const t = useTranslations("quickView");
+  const tC = useTranslations("common");
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const open = destination !== null;
@@ -91,7 +94,7 @@ export function QuickView({
     >
       <button
         type="button"
-        aria-label="Close"
+        aria-label={tC("close")}
         tabIndex={-1}
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-forest/55 backdrop-blur-[2px]"
@@ -130,7 +133,7 @@ export function QuickView({
               <div className="relative flex items-start justify-between gap-4">
                 <div>
                   <p className="label text-moss">
-                    {d.taluk ? `${d.taluk} Taluk` : "Belagavi District"}
+                    {d.taluk ? t("talukKicker", { taluk: d.taluk }) : tC("district")}
                     {d.officialCategory ? ` · ${d.officialCategory}` : ""}
                   </p>
                   <h3 className="mt-2 font-serif text-[2rem] font-medium leading-tight text-forest">
@@ -141,7 +144,7 @@ export function QuickView({
                   ref={closeRef}
                   type="button"
                   onClick={onClose}
-                  aria-label="Close"
+                  aria-label={tC("close")}
                   className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center text-charcoal/50 transition-colors hover:text-forest"
                 >
                   <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -152,7 +155,7 @@ export function QuickView({
 
               {d.annualVisitors !== null && (
                 <p className="label mt-4 text-sandstone">
-                  {d.annualVisitors.toLocaleString("en-IN")} visitors recorded in 2024
+                  {t("visitorsRecorded", { count: d.annualVisitors.toLocaleString("en-IN") })}
                   {d.visitorNote && !/^\d[\d,]*$/.test(d.visitorNote) ? " ·" : ""}
                 </p>
               )}
@@ -163,8 +166,7 @@ export function QuickView({
 
               {!d.sourced && (
                 <p className="mt-4 border-l-2 border-sandstone/50 pl-4 text-[0.875rem] italic leading-relaxed text-moss">
-                  Not in the Department of Tourism&rsquo;s 2024 list — this is what the
-                  photograph shows, and nothing more is confirmed.
+                  {t("unsourcedNotice")}
                 </p>
               )}
 
@@ -173,11 +175,11 @@ export function QuickView({
                   type="button"
                   onClick={() => {
                     onClose();
-                    openAsk(`Tell me about ${d.name} and how to fit it into a day.`);
+                    openAsk(t("askPrompt", { name: d.name }));
                   }}
                   className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-forest px-6 transition-colors duration-500 hover:bg-ghats"
                 >
-                  <span className="label text-ivory">Ask about this place</span>
+                  <span className="label text-ivory">{tC("askAboutThisPlace")}</span>
                 </button>
 
                 {/* The card stays a button and keeps the quick view — inside
@@ -190,7 +192,7 @@ export function QuickView({
                   className="group inline-flex min-h-[44px] items-center gap-2 px-2"
                 >
                   <span className="label text-forest transition-colors duration-500 group-hover:text-turmeric">
-                    Full details
+                    {t("fullDetails")}
                   </span>
                   <svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true" className="text-turmeric">
                     <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
@@ -205,7 +207,7 @@ export function QuickView({
                     className="group inline-flex min-h-[44px] items-center gap-2 px-2"
                   >
                     <span className="label text-forest transition-colors duration-500 group-hover:text-turmeric">
-                      Directions
+                      {t("directions")}
                     </span>
                     <svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true" className="text-turmeric">
                       <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
@@ -215,9 +217,7 @@ export function QuickView({
               </div>
 
               <p className="mt-5 text-[0.75rem] leading-relaxed text-charcoal/45">
-                {d.sourced
-                  ? "Source: Department of Tourism, Belagavi District (Jan–Dec 2024). No opening hours or entry fees are recorded."
-                  : "No official record for this entry."}
+                {d.sourced ? t("sourcedNote") : t("unsourcedNote")}
               </p>
             </div>
           </>

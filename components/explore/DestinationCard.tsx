@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { cardImage, type Destination } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
 import { Plaque } from "./Plaque";
@@ -16,7 +17,7 @@ import { compactVisitors } from "@/lib/format";
  * A server component — no state, and keeping `<Frame>` server-side means the
  * media manifest and its inline blur data URIs never reach the client.
  */
-export function DestinationCard({
+export async function DestinationCard({
   destination: d,
   index,
   sizes = "(max-width: 640px) 46vw, (max-width: 1024px) 46vw, (max-width: 1280px) 30vw, 23vw",
@@ -28,12 +29,18 @@ export function DestinationCard({
   // Our own photography if we have it, the department's thumbnail otherwise.
   // Null is the plaque's cue.
   const img = cardImage(d);
+  const t = await getTranslations("explore");
+  const tCommon = await getTranslations("common");
 
   return (
     <Link
       href={`/explore/${d.slug}`}
       className="group block"
-      aria-label={`${d.name}${d.taluk ? `, ${d.taluk} taluk` : ""}`}
+      aria-label={
+        d.taluk
+          ? t("cardAriaWithTaluk", { name: d.name, taluk: d.taluk })
+          : t("cardAria", { name: d.name })
+      }
     >
       <div className="relative overflow-hidden transition-transform duration-[600ms] group-hover:-translate-y-2 group-focus-visible:-translate-y-2"
            style={{ transitionTimingFunction: "var(--ease-cine)" }}>
@@ -65,13 +72,13 @@ export function DestinationCard({
             and the taluk and the visitor figure side by side in that either
             collide or truncate. */}
         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-          <span className="label text-moss">{d.taluk ?? "Belagavi District"}</span>
+          <span className="label text-moss">{d.taluk ?? tCommon("district")}</span>
           {/* Only on photographed cards. A plaque already carries the figure
               as its whole subject, and printing it twice, two lines apart, in
               two formats, reads as a mistake. */}
           {d.annualVisitors !== null && img && (
             <span className="label shrink-0 tabular-nums text-sandstone">
-              {compactVisitors(d.annualVisitors)} visitors
+              {tCommon("visitors", { count: compactVisitors(d.annualVisitors) })}
             </span>
           )}
         </div>

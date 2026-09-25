@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+// next-intl's usePathname, not next/navigation's: the middleware rewrites
+// `/` to `/en` internally, and the plain hook returns the rewritten path —
+// so `=== "/"` failed and the homepage nav rendered solid ivory over the
+// hero. This one strips the locale and returns the path the visitor sees.
+import { usePathname } from "@/i18n/navigation";
 import { Masthead } from "./Masthead";
 import { useLang } from "./LanguageProvider";
 import { openSearch } from "@/lib/search-bus";
@@ -51,6 +56,8 @@ export function Nav() {
   // the whole header disappears.
   const overHero = usePathname() === "/";
   const { lang, setLang, t } = useLang();
+  const tNav = useTranslations("nav");
+  const tC = useTranslations("common");
 
   // Derived, not stored: off the homepage the bar is always solid, so there
   // is nothing to synchronise and no first-paint flash of a transparent bar.
@@ -115,7 +122,7 @@ export function Nav() {
         )}
 
         <nav
-          aria-label="Primary"
+          aria-label={tNav("primary")}
           className={[
             "relative mx-auto flex max-w-[1600px] items-start justify-between gap-8 px-6 sm:px-8",
             "transition-all duration-700",
@@ -252,7 +259,7 @@ export function Nav() {
         <div className="flex h-full flex-col px-6 pb-24 pt-5 sm:pb-28">
           <div className="flex items-center justify-between">
             <span className="font-serif text-2xl font-medium text-forest">
-              Belagavi<span className="text-turmeric">.</span>
+              {tNav("wordmark")}<span className="text-turmeric">.</span>
             </span>
             <button
               type="button"
@@ -285,8 +292,8 @@ export function Nav() {
               already-open menu is a second layer of disclosure for no gain,
               so on a phone they are simply listed, under a heading that says
               where they go. */}
-          <nav aria-label="Official portals" className="mt-10">
-            <h2 className="label text-sandstone">Official portals</h2>
+          <nav aria-label={tNav("officialPortals")} className="mt-10">
+            <h2 className="label text-sandstone">{tNav("officialPortals")}</h2>
             <ul className="mt-3">
               {MORE_MENU.map((l) => (
                 <li key={l.href}>
@@ -301,7 +308,7 @@ export function Nav() {
                     <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="shrink-0 text-turmeric">
                       <path d="M4 2h6v6M10 2L3 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                     </svg>
-                    <span className="sr-only">(opens in a new tab)</span>
+                    <span className="sr-only">{tC("opensNewTab")}</span>
                   </a>
                 </li>
               ))}

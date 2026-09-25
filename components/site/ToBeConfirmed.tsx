@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 /**
  * What this page cannot yet say, and why.
  *
@@ -13,13 +15,12 @@
  * more useful.
  */
 export function ToBeConfirmed({ items }: { items: string[] }) {
+  const t = useTranslations("toConfirm");
   return (
     <aside className="border-l-2 border-sandstone/60 pl-5 sm:pl-6">
-      <p className="label text-sandstone">To be confirmed with the Department</p>
+      <p className="label text-sandstone">{t("heading")}</p>
       <p className="mt-4 max-w-2xl leading-relaxed text-charcoal/80">
-        We publish only what the Department of Tourism&rsquo;s own list records.
-        It does not cover the following, so rather than estimate, we have left
-        it out and asked:
+        {t("intro")}
       </p>
       <ul className="mt-5 max-w-2xl space-y-3">
         {items.map((item) => (

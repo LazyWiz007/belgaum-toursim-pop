@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { HERO_SLIDES, SLIDE_DURATION } from "@/content/hero";
 import { useReducedMotion } from "@/lib/useInView";
 import { HeroSlide } from "./HeroSlide";
@@ -10,6 +11,7 @@ import { HeroProgress } from "./HeroProgress";
 import { ScrollCue } from "./ScrollCue";
 
 export function HeroCarousel() {
+  const t = useTranslations("hero");
   const [index, setIndex] = useState(0);
   /**
    * Two kinds of pause, deliberately separate.
@@ -62,7 +64,7 @@ export function HeroCarousel() {
   return (
     <section
       id="top"
-      aria-label="Featured destinations"
+      aria-label={t("featuredDestinations")}
       aria-roledescription="carousel"
       className="relative h-[100svh] w-full overflow-hidden bg-forest"
       onMouseEnter={() => setHoverPaused(true)}
@@ -175,7 +177,7 @@ export function HeroCarousel() {
                   type="button"
                   onClick={() => setUserPaused((p) => !p)}
                   aria-pressed={userPaused}
-                  aria-label={userPaused ? "Play the hero slideshow" : "Pause the hero slideshow"}
+                  aria-label={userPaused ? t("play") : t("pause")}
                   className="-ml-2.5 flex h-11 w-9 shrink-0 items-center justify-center rounded-full
                              text-ivory/70 transition-colors duration-500 hover:text-warm
                              sm:ml-0 sm:w-11 sm:border sm:border-ivory/35 sm:text-ivory
@@ -212,7 +214,7 @@ export function HeroCarousel() {
 
       {/* Screen readers get the state change; sighted users get the animation. */}
       <p className="sr-only" aria-live="polite">
-        Slide {index + 1} of {HERO_SLIDES.length}: {slide.name}
+        {t("slideStatus", { n: index + 1, total: HERO_SLIDES.length, name: slide.name })}
       </p>
     </section>
   );

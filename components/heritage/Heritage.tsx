@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { HERITAGE } from "@/content/plan";
 import { Frame } from "@/components/media/Frame";
 import { Pattern } from "@/components/ornament/Pattern";
@@ -13,7 +14,8 @@ import { ScriptNote } from "@/components/ornament/ScriptNote";
  * Every dynasty and date in the copy comes from the department's 2024 list;
  * the provenance is spelled out in content/plan.ts.
  */
-export function Heritage() {
+export async function Heritage() {
+  const t = await getTranslations("heritage");
   return (
     <section
       id="heritage"
@@ -92,7 +94,7 @@ export function Heritage() {
 
           <ScriptNote
             tone="moss"
-            lines={["Centuries,", "still here"]}
+            lines={[t("scriptNoteA"), t("scriptNoteB")]}
             className="mt-10 hidden text-[1.375rem] xl:block"
           />
         </div>

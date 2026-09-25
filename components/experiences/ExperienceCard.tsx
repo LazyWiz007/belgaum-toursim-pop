@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { PicturedDestination } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
 import { Pattern, type PatternName } from "@/components/ornament/Pattern";
@@ -62,11 +63,13 @@ export function ExperienceCard({
   onHover,
   onOpen,
 }: Props) {
+  const t = useTranslations("experiences");
+  const tC = useTranslations("common");
   return (
     <button
       type="button"
       data-card
-      aria-label={`${d.name} — open details`}
+      aria-label={t("openDetailsAria", { name: d.name })}
       onClick={() => onOpen(d)}
       className={`group relative flex shrink-0 snap-start flex-col text-left
                   transition-[opacity,transform] duration-[600ms]
@@ -117,7 +120,7 @@ export function ExperienceCard({
           className="pointer-events-none absolute bottom-7 left-5 inline-flex translate-y-2 items-center gap-2 opacity-0 transition-all duration-[700ms] group-hover:translate-y-0 group-hover:opacity-100"
           style={{ transitionTimingFunction: "var(--ease-cine)" }}
         >
-          <span className="label text-ivory">View</span>
+          <span className="label text-ivory">{t("view")}</span>
           <svg width="14" height="9" viewBox="0 0 13 9" fill="none" className="text-turmeric">
             <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
           </svg>
@@ -127,10 +130,10 @@ export function ExperienceCard({
       {/* Caption on ivory, below the frame — never a panel on top of it. */}
       <div className="relative pt-5">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="label text-moss">{d.taluk ?? "Belagavi District"}</span>
+          <span className="label text-moss">{d.taluk ?? tC("district")}</span>
           {d.annualVisitors !== null && (
             <span className="label tabular-nums text-sandstone">
-              {compactVisitors(d.annualVisitors)} visitors
+              {tC("visitors", { count: compactVisitors(d.annualVisitors) })}
             </span>
           )}
         </div>

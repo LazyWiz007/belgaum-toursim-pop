@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { EVENTS, EVENTS_INTRO, type EventCard } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
 import { VineDivider } from "@/components/ornament/Pattern";
@@ -12,7 +13,7 @@ import { VineDivider } from "@/components/ornament/Pattern";
  * caveat. Kittur Utsava's dates are not in the department's list, so the badge
  * says so instead of showing a plausible-looking guess. See content/events.ts.
  */
-export function EventsStories() {
+export async function EventsStories() {
   return (
     <section
       id="events"
@@ -71,6 +72,7 @@ export function EventsStories() {
 }
 
 function Card({ event: e }: { event: EventCard }) {
+  const t = useTranslations("events");
   return (
     <a href={e.href} className="group relative block">
       <div className="relative aspect-[4/3] overflow-hidden">
@@ -105,9 +107,9 @@ function Card({ event: e }: { event: EventCard }) {
               </>
             ) : (
               <span className="label text-[0.625rem] leading-tight text-moss">
-                Dates
+                {t("badgeDates")}
                 <br />
-                TBC
+                {t("badgeTbc")}
               </span>
             )}
           </span>
