@@ -100,14 +100,13 @@ export const DISTRICT_OFFICIALS: Official[] = [
     body: "Chairman of DTDC, Belagavi",
   },
   {
-    // Replaced Soumya Bapat on 2026-09-25. No photograph was supplied, so
-    // this one renders as a monogram; drop a `geetha-kaulagi.webp` into
-    // `public/media/officials/` and remove `photo: false` when one arrives.
+    // Replaced Soumya Bapat on 2026-09-25. The photograph arrived the same
+    // day, so the monogram fallback is no longer used here — but `photo`
+    // stays in the type, because the next appointment may arrive without one.
     slug: "geetha-kaulagi",
     name: "Geetha Kaulagi",
     role: "Joint Director",
     body: "Tourism Department, Belagavi Div.",
-    photo: false,
   },
   /**
    * Added 2026-09-25, from a separate photograph

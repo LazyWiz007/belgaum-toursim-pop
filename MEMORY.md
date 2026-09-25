@@ -190,6 +190,27 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — Geetha Kaulagi has her photograph
+
+Supplied the same day the monogram went in, so it is already gone. Cropped
+from a 1221×1289 portrait to 230px — the same size as `rohit-singh`, and
+2.6× at the 88px render, so she is among the sharp ones rather than the soft
+ones.
+
+The crop was set by rendering four framings beside Mohammad Roshan and
+matching the scale, then widened once (760px → 840px of source) because the
+first pass sat tighter on the face than the two men either side of her.
+
+**The monogram fallback stays in `Portrait`.** It is unused today, but the
+next appointment will very likely arrive without a photograph too, and
+rebuilding it then would be silly. `photo?: false` remains in the type.
+
+Every portrait file is now referenced and every reference has a file — six
+each, none orphaned.
+
+Still open: proper portraits for **Dr. G. Parameshwara** and **K. J. George**,
+who remain at 98px from the ministers banner.
+
 ### 2026-09-25 — A back link on every destination page
 
 Landing on a place from a taluk listing, there was no visible way out. A
@@ -2006,8 +2027,6 @@ statutory row.
   were cut from a 2000×165 banner, so they are 98px against an 88px render —
   about 1.1×, effectively no retina resolution, and visibly softer than the
   rest of the row.
-- **A photograph of Geetha Kaulagi.** She currently renders as a monogram,
-  the only one in the row without a portrait.
 - **Confirm the six office-holders on `/about` before launch, and again at
   every cabinet reshuffle or district posting.** `content/officials.ts` names
   the Chief Minister, Deputy Chief Minister, District In-charge Minister,
