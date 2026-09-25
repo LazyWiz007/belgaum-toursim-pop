@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { FEATURED_ITINERARY } from "@/content/plan";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { AskAbout } from "@/components/explore/AskAbout";
@@ -47,13 +46,13 @@ export default async function WeekendItineraryPage({
       <section className="relative overflow-hidden bg-ivory">
         <div className="relative mx-auto max-w-[1600px] px-4 pb-28 pt-32 sm:px-8 sm:pt-40">
           <PageIntro
-            eyebrow={FEATURED_ITINERARY.eyebrow}
+            eyebrow={t("featured.eyebrow")}
             title={t("weekendH1a")}
             titleItalic={t("weekendH1b")}
             breadcrumb={{ label: t("weekendBreadcrumb"), href: "/plan/itineraries" }}
             motif="vine"
           >
-            <p>{FEATURED_ITINERARY.summary}</p>
+            <p>{t("featured.summary")}</p>
           </PageIntro>
 
           <p className="mt-14 max-w-2xl font-serif text-[1.25rem] leading-relaxed text-charcoal sm:text-[1.4rem]">

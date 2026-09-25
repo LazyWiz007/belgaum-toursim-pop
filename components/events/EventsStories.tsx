@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { EVENTS, EVENTS_INTRO, type EventCard } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
 import { VineDivider } from "@/components/ornament/Pattern";
@@ -14,6 +15,7 @@ import { VineDivider } from "@/components/ornament/Pattern";
  * says so instead of showing a plausible-looking guess. See content/events.ts.
  */
 export async function EventsStories() {
+  const t = await getTranslations("events");
   return (
     <section
       id="events"
@@ -25,24 +27,24 @@ export async function EventsStories() {
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16 xl:gap-20">
           <header className="lg:pt-2">
-            <p className="label text-moss">{EVENTS_INTRO.eyebrow}</p>
+            <p className="label text-moss">{t("intro.eyebrow")}</p>
             <h2
               id="events-heading"
               className="mt-4 font-serif font-medium leading-[1.08] text-forest"
               style={{ fontSize: "clamp(2.25rem, 4vw, 3.25rem)" }}
             >
-              {EVENTS_INTRO.title}
+              {t("intro.title")}
               <span className="block italic font-normal text-moss">
-                {EVENTS_INTRO.titleItalic}
+                {t("intro.titleItalic")}
               </span>
             </h2>
             <p className="mt-6 max-w-sm text-[1.0625rem] font-normal leading-relaxed text-charcoal/75">
-              {EVENTS_INTRO.body}
+              {t("intro.body")}
             </p>
 
-            <a href={EVENTS_INTRO.cta.href} className="group mt-8 inline-flex items-center gap-2.5">
+            <a href={EVENTS_INTRO.href} className="group mt-8 inline-flex items-center gap-2.5">
               <span className="label text-forest transition-colors duration-500 group-hover:text-turmeric">
-                {EVENTS_INTRO.cta.label}
+                {t("intro.cta")}
               </span>
               <svg
                 width="14"
@@ -121,13 +123,13 @@ function Card({ event: e }: { event: EventCard }) {
           className="font-serif text-[1.5rem] font-medium leading-tight text-forest transition-transform duration-[700ms] group-hover:-translate-y-[3px]"
           style={{ transitionTimingFunction: "var(--ease-cine)" }}
         >
-          {e.title}
+          {e.kind === "stories" ? t("cards.travel-stories.title") : e.title}
         </h3>
         <p className="mt-1.5 text-[0.9375rem] font-normal leading-relaxed text-charcoal/75">
-          {e.summary}
+          {t(`cards.${e.slug}.summary`)}
         </p>
         {e.dateNote && (
-          <p className="mt-2 text-[0.8125rem] font-normal italic text-moss/80">{e.dateNote}</p>
+          <p className="mt-2 text-[0.8125rem] font-normal italic text-moss/80">{t(e.dateNote)}</p>
         )}
 
         <span

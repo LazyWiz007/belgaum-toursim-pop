@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { DESTINATIONS, taluks, cardImage, withPhotography } from "@/content/destinations";
-import { STORY, DEPARTMENT, DISTRICT_OFFICE, SOURCE_URL, SOURCE_READ } from "@/content/about";
+import { STORY_ORDER, DEPARTMENT, DISTRICT_OFFICE, SOURCE_URL, SOURCE_READ } from "@/content/about";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
 import { STATE_OFFICIALS, DISTRICT_OFFICIALS } from "@/content/officials";
@@ -102,12 +102,14 @@ export default async function AboutPage({
         />
         <div className="relative mx-auto max-w-[1600px] px-4 py-24 sm:px-8">
           <ul className="grid gap-x-14 gap-y-14 lg:grid-cols-2">
-            {STORY.map((s) => (
-              <li key={s.heading} className="border-t border-sandstone/30 pt-7">
+            {STORY_ORDER.map((k) => (
+              <li key={k} className="border-t border-sandstone/30 pt-7">
                 <h2 className="font-serif text-[1.75rem] font-medium leading-tight text-forest">
-                  {s.heading}
+                  {t(`story.${k}.heading`)}
                 </h2>
-                <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">{s.body}</p>
+                <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
+                  {t(`story.${k}.body`)}
+                </p>
               </li>
             ))}
           </ul>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { GETTING_AROUND, SOURCE_READ } from "@/content/about";
+import { SOURCE_READ } from "@/content/about";
 import { TRAVEL_ASSUMPTIONS } from "@/lib/geo";
 import { PlanArticle } from "@/components/plan/PlanArticle";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
@@ -29,11 +29,12 @@ export default async function Page({
   await enterLocale(params);
 
   const t = await getTranslations("plan");
+  const a = await getTranslations("about");
 
   return (
     <PlanArticle slug="getting-around">
       <div className="mt-14 flex flex-wrap gap-x-12 gap-y-6">
-        {GETTING_AROUND.map((m) => (
+        {(a.raw("gettingAround") as string[]).map((m: string) => (
           <p key={m} className="font-serif text-[1.75rem] text-forest">
             {m}
           </p>

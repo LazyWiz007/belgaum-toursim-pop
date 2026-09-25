@@ -74,7 +74,33 @@
   },
   "publications": {
     "driveNote": "(opens on Google Drive, in a new tab)",
-    "footnote": "Both publications are the District Administration and Tourism Department’s own, hosted on the department’s Drive. They open in a new tab and are not mirrored here, so whatever the department publishes is what you get."
+    "footnote": "Both publications are the District Administration and Tourism Department’s own, hosted on the department’s Drive. They open in a new tab and are not mirrored here, so whatever the department publishes is what you get.",
+    "intro": {
+      "eyebrow": "From the department",
+      "title": "Read the district",
+      "titleItalic": "before you go",
+      "body": "Two publications from the District Administration and Tourism Department, Belagavi — hosted by the department, and opened here rather than copied."
+    },
+    "items": {
+      "coffee-table-book": {
+        "kicker": "2025 edition",
+        "blurb": "The department’s photographic survey of the district — festivals, historical sites, eco-tourism and the places people actually go. Made to be looked at rather than searched, and the best single thing to read before a first visit.",
+        "cta": "View the book"
+      },
+      "detailed-guide": {
+        "kicker": "Official guide",
+        "blurb": "The practical companion: how to reach the district, what to eat, and eleven ready-made routes — single days through each taluk, two- and three-day runs across the district, and themed circuits.",
+        "cta": "Download the guide",
+        "contents": [
+          "About Belagavi",
+          "Major events in the district",
+          "How to reach",
+          "Eleven district circuits — one, two and three days",
+          "Must-visit places",
+          "Native foods to try"
+        ]
+      }
+    }
   },
   "ask": {
     "suggestionBest": "Best time to visit Savadatti?",
@@ -111,7 +137,29 @@
     "slideStatus": "Slide {n} of {total}: {name}",
     "goToSlide": "Go to slide {n}: {label}",
     "scrollCueAria": "Scroll to Top Experiences",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "slides": {
+      "saundatti-fort": {
+        "kicker": "Saundatti Taluk",
+        "description": "Four bastions still ring the hilltop temple, raised by the Sirasangi Desai in 1751."
+      },
+      "rajahamsagad-fort": {
+        "kicker": "Belagavi Taluk",
+        "description": "Two and a half thousand feet up. Yadavas, Hoysalas, Adil Shahis and Marathas each held this hill."
+      },
+      "western-ghats": {
+        "kicker": "Khanapur Taluk",
+        "description": "The range along the district’s western edge — waterfalls, forest and the Goa border beyond."
+      },
+      "kothali": {
+        "kicker": "Chikkodi Taluk",
+        "description": "A Jain tirtha at Kothali, where a twenty-one-foot Shantinath stands in marble."
+      },
+      "sri-kshetra": {
+        "kicker": "Belagavi District",
+        "description": "A pilgrimage ground in the district, filmed from the air at first light."
+      }
+    }
   },
   "experiences": {
     "categoriesNav": "Experience categories",
@@ -224,7 +272,30 @@
     "tbcProgramme": "Kittur Utsava 2026 dates and the full programme.",
     "tbcRajyotsava": "The district’s own Kannada Rajyotsava programme — 1 November is the statewide date, not a Belagavi schedule.",
     "tbcJatra": "Jatra and temple festival dates at the major pilgrimage sites, which draw far larger crowds than either of the above.",
-    "tbcOtherEvents": "Whether the department runs any other district events we should list."
+    "tbcOtherEvents": "Whether the department runs any other district events we should list.",
+    "intro": {
+      "eyebrow": "Events & Stories",
+      "title": "What’s happening",
+      "titleItalic": "in Belagavi",
+      "body": "Festivals, commemorations and the district’s own writing — from the heart of Belagavi.",
+      "cta": "View all events"
+    },
+    "cards": {
+      "kittur-utsava": {
+        "summary": "The district’s commemoration of Rani Chennamma, centred on Kittur and Bailhongal.",
+        "dateNote": "Listed by the department for 22–24 October 2026; their event page says “around 23 to 25 October”",
+        "todo": "The department’s calendar and its Kittur Utsava page give different dates. Confirm which is right for 2026, and the daily programme."
+      },
+      "kannada-rajyotsava": {
+        "summary": "Karnataka’s formation day, marked across the district — and at Rani Chennamma’s samadhi.",
+        "dateNote": "Statewide date — district programme to be confirmed"
+      },
+      "travel-stories": {
+        "title": "Travel Stories",
+        "summary": "Real people, real journeys through the district.",
+        "todo": "Editorial slot — no stories written yet."
+      }
+    }
   },
   "heritage": {
     "title": "Heritage",
@@ -254,7 +325,19 @@
     "tbcRestrictions": "Whether any carry restrictions on photography or access.",
     "tbcConservation": "Conservation status for the forts — several descriptions mention ruin without saying whether the site is safe to enter.",
     "h2": "Historic places<em> to visit</em>",
-    "allHistoric": "All {count} historic places"
+    "allHistoric": "All {count} historic places",
+    "teaser": {
+      "eyebrow": "Our Heritage",
+      "title": "A meeting point of empires",
+      "titleItalic": "and cultures",
+      "body": "Rattas and Kadambas built here. Yadavas, Hoysalas, Bahmani Sultans, Adil Shahis and Marathas each held its forts in turn. The British met Rani Chennamma’s revolt at Kittur in 1824, and Gandhi presided over the Congress at Belagavi in 1924 — the only session he ever chaired.",
+      "note": "Its temples borrow from Chalukyan, Rashtrakuta and Dravidian traditions, often in the same building.",
+      "cta": "Explore Heritage",
+      "script": [
+        "Not just a destination,",
+        "a living history"
+      ]
+    }
   },
   "plan": {
     "title": "Plan Your Trip",
@@ -286,7 +369,34 @@
     "weekendAskLabel": "Plan a weekend with the assistant",
     "tbcWeekendHours": "Opening hours for the sites on this route — the single blocker.",
     "tbcWeekendRoute": "Whether the department has an approved two-day route it would rather we publish.",
-    "tbcWeekendDarshan": "Darshan timings at Saundatti Yellamma, which shape the whole of day two."
+    "tbcWeekendDarshan": "Darshan timings at Saundatti Yellamma, which shape the whole of day two.",
+    "entries": {
+      "how-to-reach": {
+        "label": "How to Reach",
+        "hint": "Air, rail and road"
+      },
+      "where-to-stay": {
+        "label": "Where to Stay",
+        "hint": "City and district"
+      },
+      "getting-around": {
+        "label": "Getting Around",
+        "hint": "Between the taluks"
+      },
+      "best-time": {
+        "label": "Best Time to Visit",
+        "hint": "Season by season"
+      },
+      "itineraries": {
+        "label": "Suggested Itineraries",
+        "hint": "Two days and up"
+      }
+    },
+    "featured": {
+      "eyebrow": "Suggested Itinerary",
+      "title": "Weekend in Belagavi",
+      "summary": "Two days across the district — the basadi and the fort on the first, Saundatti and the falls on the second."
+    }
   },
   "stories": {
     "title": "Stories",
@@ -338,7 +448,47 @@
     "tbcSeason": "Which season is correct: the department’s Belagavi page says November to February, its practical-advice panel says October to March.",
     "tbcKannadaSource": "The SOURCE document behind the Kannada PDF — Word, InDesign or whatever it was made from. The published PDF’s text extracts corrupted (character mapping, not spacing: ಕಪಿಲೇಶ್ವರ comes out as ಕಪಿಲೆೀಶವ ರ), so the department’s own Kannada cannot be reused from it.",
     "tbcKannadaReview": "A native Kannada reader to check the interface translations, which were written without one.",
-    "browseAll": "Browse all {count} places"
+    "browseAll": "Browse all {count} places",
+    "story": {
+      "bambooVillage": {
+        "heading": "The bamboo village",
+        "body": "Belagavi was Venugrama — or Velugrama — long before it was Belagavi: literally the bamboo village, for the venu that grew thickly here. It is among the oldest cities in Karnataka and the largest in area, and its recorded antiquity runs back to the 2nd century AD."
+      },
+      "transition": {
+        "heading": "A zone of transition",
+        "body": "The district sits where Karnataka meets Maharashtra and Goa, and it has taken something from each. What the department calls a zone of cultural transition shows up in the food, the language on the street and the festivals — Marathi and Konkani inflections folded into a Kannada culture rather than sitting beside it."
+      },
+      "freedomStruggle": {
+        "heading": "The freedom struggle",
+        "body": "Belagavi is bound up with the fight for independence. Kittur Rani Chennamma raised her revolt against the East India Company here in 1824, three decades before 1857. A century later, in December 1924, the district hosted the 39th session of the Indian National Congress — the only session Mahatma Gandhi ever presided over. The Congress Well, dug to water the delegates, still stands."
+      },
+      "today": {
+        "heading": "The district today",
+        "body": "It is a district of art, literature, spirituality, education, industry and sport. Visvesvaraya Technological University is based here, and every technical and engineering college in Karnataka comes under it."
+      }
+    },
+    "gettingHere": {
+      "air": {
+        "mode": "By air",
+        "body": "Belagavi Airport (IXG) at Sambra is about 10–12 km from the city centre, with direct domestic flights on selected routes. Taxis, app cabs and autos wait at the terminal."
+      },
+      "rail": {
+        "mode": "By rail",
+        "body": "Belagavi (BGM) is a major station on the South Western Railway, with trains to Bengaluru, Mumbai, Pune, Delhi, Ahmedabad and Hyderabad among others. It sits close to the city centre."
+      },
+      "road": {
+        "mode": "By road",
+        "body": "National and state highways connect the district to Bengaluru, Pune, Goa and Hubballi. KSRTC and private buses run regularly, and taxis and self-drive hire are available."
+      }
+    },
+    "gettingAround": [
+      "Auto-rickshaws",
+      "Rural taxis"
+    ],
+    "bestTime": {
+      "overview": "November to February",
+      "practical": "October to March"
+    }
   },
   "notFound": {
     "eyebrow": "Not found",

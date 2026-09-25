@@ -40,7 +40,7 @@ export async function Heritage() {
               }}
             />
             <ScriptNote
-              lines={HERITAGE.script}
+              lines={t.raw("teaser.script") as string[]}
               className="absolute bottom-7 left-6 text-[1.375rem] sm:left-9 sm:text-[1.625rem]"
             />
           </div>
@@ -54,31 +54,31 @@ export async function Heritage() {
             className="pointer-events-none absolute -top-10 right-0 hidden w-56 xl:block"
           />
 
-          <p className="label text-moss">{HERITAGE.eyebrow}</p>
+          <p className="label text-moss">{t("teaser.eyebrow")}</p>
 
           <h2
             id="heritage-heading"
             className="mt-4 font-serif font-medium leading-[1.08] text-forest"
             style={{ fontSize: "clamp(2.25rem, 4.4vw, 3.5rem)" }}
           >
-            {HERITAGE.title}
-            <span className="block italic font-normal text-moss">{HERITAGE.titleItalic}</span>
+            {t("teaser.title")}
+            <span className="block italic font-normal text-moss">{t("teaser.titleItalic")}</span>
           </h2>
 
           <p className="mt-7 max-w-xl text-[1.0625rem] font-normal leading-relaxed text-charcoal/80">
-            {HERITAGE.body}
+            {t("teaser.body")}
           </p>
           <p className="mt-4 max-w-xl text-[1.0625rem] font-normal leading-relaxed text-charcoal/65">
-            {HERITAGE.note}
+            {t("teaser.note")}
           </p>
 
           <a
-            href={HERITAGE.cta.href}
+            href={HERITAGE.href}
             className="group mt-9 inline-flex items-center gap-3 rounded-full bg-forest py-3.5 pl-7 pr-6
                        transition-all duration-500 hover:bg-ghats"
             style={{ transitionTimingFunction: "var(--ease-cine)" }}
           >
-            <span className="label text-ivory">{HERITAGE.cta.label}</span>
+            <span className="label text-ivory">{t("teaser.cta")}</span>
             <svg
               width="14"
               height="9"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { GETTING_HERE, SOURCE_READ } from "@/content/about";
+import { GETTING_HERE_ORDER, SOURCE_READ } from "@/content/about";
 import { PlanArticle } from "@/components/plan/PlanArticle";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
@@ -28,14 +28,15 @@ export default async function Page({
   await enterLocale(params);
 
   const t = await getTranslations("plan");
+  const a = await getTranslations("about");
 
   return (
     <PlanArticle slug="how-to-reach">
       <ul className="mt-14 grid gap-x-12 gap-y-10 lg:grid-cols-3">
-        {GETTING_HERE.map((m) => (
-          <li key={m.mode} className="border-t border-sandstone/30 pt-6">
-            <h2 className="label text-turmeric">{m.mode}</h2>
-            <p className="mt-4 leading-relaxed text-charcoal/80">{m.body}</p>
+        {GETTING_HERE_ORDER.map((k) => (
+          <li key={k} className="border-t border-sandstone/30 pt-6">
+            <h2 className="label text-turmeric">{a(`gettingHere.${k}.mode`)}</h2>
+            <p className="mt-4 leading-relaxed text-charcoal/80">{a(`gettingHere.${k}.body`)}</p>
           </li>
         ))}
       </ul>

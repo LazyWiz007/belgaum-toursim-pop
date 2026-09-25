@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { EVENTS, EVENTS_INTRO } from "@/content/events";
+import { EVENTS } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
@@ -40,9 +40,9 @@ export default async function EventsPage({
       <section className="relative overflow-hidden bg-ivory">
         <div className="relative mx-auto max-w-[1600px] px-4 pb-28 pt-32 sm:px-8 sm:pt-40">
           <PageIntro
-            eyebrow={EVENTS_INTRO.eyebrow}
-            title={EVENTS_INTRO.title}
-            titleItalic={EVENTS_INTRO.titleItalic}
+            eyebrow={t("intro.eyebrow")}
+            title={t("intro.title")}
+            titleItalic={t("intro.titleItalic")}
             motif="mandala"
           >
             <p>{t("standfirst")}</p>
@@ -65,9 +65,11 @@ export default async function EventsPage({
                   <h2 className="mt-2.5 font-serif text-[1.75rem] font-medium text-forest transition-colors duration-500 group-hover:text-turmeric">
                     {e.title}
                   </h2>
-                  <p className="mt-2 leading-relaxed text-charcoal/75">{e.summary}</p>
+                  <p className="mt-2 leading-relaxed text-charcoal/75">{t(`cards.${e.slug}.summary`)}</p>
                   {e.dateNote && (
-                    <p className="mt-2 text-[0.875rem] italic text-sandstone">{e.dateNote}</p>
+                    <p className="mt-2 text-[0.875rem] italic text-sandstone">
+                      {t(e.dateNote)}
+                    </p>
                   )}
                 </Link>
               </li>

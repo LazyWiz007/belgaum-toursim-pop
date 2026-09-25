@@ -57,12 +57,12 @@ export default async function HeritagePage({
       <section className="relative overflow-hidden bg-ivory">
         <div className="relative mx-auto max-w-[1600px] px-4 pb-24 pt-32 sm:px-8 sm:pt-40">
           <PageIntro
-            eyebrow={HERITAGE.eyebrow}
-            title={HERITAGE.title}
-            titleItalic={HERITAGE.titleItalic}
+            eyebrow={t("teaser.eyebrow")}
+            title={t("teaser.title")}
+            titleItalic={t("teaser.titleItalic")}
             motif="medallion"
           >
-            <p>{HERITAGE.body}</p>
+            <p>{t("teaser.body")}</p>
           </PageIntro>
 
           <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
@@ -84,7 +84,7 @@ export default async function HeritagePage({
                 ))}
               </ul>
               <p className="mt-10 max-w-xl border-l-2 border-sandstone/40 pl-5 text-[0.9375rem] leading-relaxed text-charcoal/60">
-                {HERITAGE.note} {t("noteSuffix")}
+                {t("teaser.note")} {t("noteSuffix")}
               </p>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { BEST_TIME, SOURCE_READ } from "@/content/about";
+import { SOURCE_READ } from "@/content/about";
 import { PlanArticle } from "@/components/plan/PlanArticle";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
@@ -34,10 +34,12 @@ export default async function Page({
   await enterLocale(params);
 
   const t = await getTranslations("plan");
+  const a = await getTranslations("about");
 
+  // Both of the department's contradictory answers, neither chosen.
   const answers = [
-    { season: BEST_TIME.overview, where: t("bestTimeA") },
-    { season: BEST_TIME.practical, where: t("bestTimeB") },
+    { season: a("bestTime.overview"), where: t("bestTimeA") },
+    { season: a("bestTime.practical"), where: t("bestTimeB") },
   ];
 
   return (

@@ -7,7 +7,7 @@ import { Frame } from "@/components/media/Frame";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
-import { enterLocale, type LocaleParams } from "@/i18n/params";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
 export const dynamicParams = false;
 
@@ -21,11 +21,13 @@ export async function generateMetadata({
   params: Promise<LocaleParams & { slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const locale = await localeOf(params);
   const e = EVENTS.find((x) => x.slug === slug);
   if (!e) return {};
+  const t = await getTranslations<"events">({ locale, namespace: "events" });
   return {
     title: e.title,
-    description: e.summary,
+    description: t(`cards.${e.slug}.summary`),
     alternates: { canonical: `/events/${e.slug}` },
     openGraph: { images: [{ url: ogImage(e.media) }] },
   };
@@ -80,12 +82,12 @@ export default async function EventPage({
           </nav>
 
           <p className="mt-12 max-w-[34ch] font-serif text-[1.25rem] leading-[1.65] text-charcoal sm:text-[1.6rem]">
-            {e.summary}
+            {t(`cards.${e.slug}.summary`)}
           </p>
 
           {e.dateNote && (
             <p className="mt-6 max-w-xl border-l-2 border-sandstone/50 pl-5 leading-relaxed text-moss">
-              {e.dateNote}.{" "}
+              {t(e.dateNote)}.{" "}
               {e.date
                 ? t("dateNotePublished")
                 : t("dateNoteNoDate")}
@@ -99,7 +101,7 @@ export default async function EventPage({
           <div className="mt-16">
             <ToBeConfirmed
               items={[
-                e.todo ?? t("tbcFallback"),
+                e.todo ? t(e.todo) : t("tbcFallback"),
                 t("tbcWhere"),
                 t("tbcAdvice"),
               ]}

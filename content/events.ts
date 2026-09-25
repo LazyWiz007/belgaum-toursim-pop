@@ -14,27 +14,39 @@
  * for nothing.
  */
 
+/**
+ * `title` is the department's own name for the event, so it stays here with the
+ * other data. Everything written by us — the summary, the date caveat, the
+ * outstanding question — is `events.cards.<slug>.*` in `messages/en.json`.
+ *
+ * `dateNote` and `todo` are optional and only some events have them, so the
+ * card names its own message key rather than the component guessing one. That
+ * is what makes it type-safe: the field's type IS the set of keys that exist,
+ * so referring to a caveat that was never written does not compile.
+ */
+/** The slugs are a closed set: they key into `events.cards.*`, so a typo is
+ *  a compile error rather than a blank card. */
+export type EventSlug = "kittur-utsava" | "kannada-rajyotsava" | "travel-stories";
+
 export type EventCard = {
-  slug: string;
+  slug: EventSlug;
   title: string;
-  summary: string;
   href: string;
   media: string;
   /** Rendered as the date badge. Null renders a "dates TBC" badge instead. */
   date: { day: string; month: string } | null;
   /** Shown under the title when the date needs a caveat. */
-  dateNote?: string;
+  dateNote?: "cards.kittur-utsava.dateNote" | "cards.kannada-rajyotsava.dateNote";
+  /** The outstanding question, for the To-be-confirmed block. */
+  todo?: "cards.kittur-utsava.todo" | "cards.travel-stories.todo";
   kind: "event" | "stories";
   sourced: boolean;
-  todo?: string;
 };
 
 export const EVENTS: EventCard[] = [
   {
     slug: "kittur-utsava",
     title: "Kittur Utsava",
-    summary:
-      "The district's commemoration of Rani Chennamma, centred on Kittur and Bailhongal.",
     href: "/events/kittur-utsava",
     media: "kittur-utsava",
     // The department's event calendar lists 22–24 October 2026. Its own
@@ -42,42 +54,32 @@ export const EVENTS: EventCard[] = [
     // schedule is announced locally each year. We show the calendar date
     // and flag the disagreement rather than resolving it ourselves.
     date: { day: "22–24", month: "Oct" },
-    dateNote: "Listed by the department for 22–24 October 2026; their event page says “around 23 to 25 October”",
+    dateNote: "cards.kittur-utsava.dateNote",
+    todo: "cards.kittur-utsava.todo",
     kind: "event",
     sourced: true,
-    todo:
-      "The department's calendar and its Kittur Utsava page give different dates. Confirm which is right for 2026, and the daily programme.",
   },
   {
     slug: "kannada-rajyotsava",
     title: "Kannada Rajyotsava",
-    summary:
-      "Karnataka's formation day, marked across the district — and at Rani Chennamma's samadhi.",
     href: "/events/kannada-rajyotsava",
     media: "rajyotsava",
     date: { day: "01", month: "Nov" },
-    dateNote: "Statewide date — district programme to be confirmed",
+    dateNote: "cards.kannada-rajyotsava.dateNote",
     kind: "event",
     sourced: true,
   },
   {
     slug: "travel-stories",
     title: "Travel Stories",
-    summary: "Real people, real journeys through the district.",
     href: "/stories",
     media: "mudalkavi",
     date: null,
+    todo: "cards.travel-stories.todo",
     kind: "stories",
     sourced: false,
-    todo: "Editorial slot — no stories written yet.",
   },
 ];
 
-export const EVENTS_INTRO = {
-  eyebrow: "Events & Stories",
-  title: "What's happening",
-  titleItalic: "in Belagavi",
-  body:
-    "Festivals, commemorations and the district's own writing — from the heart of Belagavi.",
-  cta: { label: "View all events", href: "/events" },
-};
+/** Copy is `events.intro.*`; this is just where the button goes. */
+export const EVENTS_INTRO = { href: "/events" };

@@ -24,7 +24,7 @@ export function HeroCaption({ slide }: { slide: HeroSlide }) {
           textShadow: "0 1px 12px rgba(10,24,17,0.9)",
         }}
       >
-        {slide.kicker}
+        {t(`slides.${slide.slug}.kicker`)}
       </p>
 
       {/* Text over photography needs more weight than text over ivory. These
@@ -55,7 +55,7 @@ export function HeroCaption({ slide }: { slide: HeroSlide }) {
           textShadow: "0 1px 16px rgba(10,24,17,0.85), 0 1px 2px rgba(10,24,17,0.6)",
         }}
       >
-        {slide.description}
+        {t(`slides.${slide.slug}.description`)}
       </p>
 
       <Link

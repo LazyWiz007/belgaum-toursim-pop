@@ -6,22 +6,22 @@
  * `content/plan-pages.ts`, which holds their copy and their open questions.
  */
 
+import type { PlanSlug } from "./plan-pages.ts";
+
+/** Label and hint live in `plan.entries.<slug>` in `messages/en.json`. */
 export type PlanEntry = {
-  slug: string;
-  label: string;
-  /** One line, shown under the label on wider screens. */
-  hint: string;
+  slug: PlanSlug;
   href: string;
   /** Key into the icon set in components/plan/PlanIcon.tsx. */
   icon: "plane" | "bed" | "bus" | "sun" | "map";
 };
 
 export const PLAN_ENTRIES: PlanEntry[] = [
-  { slug: "how-to-reach", label: "How to Reach", hint: "Air, rail and road", href: "/plan/how-to-reach", icon: "plane" },
-  { slug: "where-to-stay", label: "Where to Stay", hint: "City and district", href: "/plan/where-to-stay", icon: "bed" },
-  { slug: "getting-around", label: "Getting Around", hint: "Between the taluks", href: "/plan/getting-around", icon: "bus" },
-  { slug: "best-time", label: "Best Time to Visit", hint: "Season by season", href: "/plan/best-time", icon: "sun" },
-  { slug: "itineraries", label: "Suggested Itineraries", hint: "Two days and up", href: "/plan/itineraries", icon: "map" },
+  { slug: "how-to-reach", href: "/plan/how-to-reach", icon: "plane" },
+  { slug: "where-to-stay", href: "/plan/where-to-stay", icon: "bed" },
+  { slug: "getting-around", href: "/plan/getting-around", icon: "bus" },
+  { slug: "best-time", href: "/plan/best-time", icon: "sun" },
+  { slug: "itineraries", href: "/plan/itineraries", icon: "map" },
 ];
 
 /**
@@ -33,12 +33,8 @@ export const PLAN_ENTRIES: PlanEntry[] = [
  * opening hours. TODO carried on that page's own To-be-confirmed block.
  */
 export const FEATURED_ITINERARY = {
-  title: "Weekend in Belagavi",
-  summary:
-    "Two days across the district — the basadi and the fort on the first, Saundatti and the falls on the second.",
   href: "/plan/itineraries/weekend",
   media: "shabari-valley",
-  eyebrow: "Suggested Itinerary",
 };
 
 /**
@@ -56,14 +52,6 @@ export const FEATURED_ITINERARY = {
  *  - Chalukyan / Rashtrakuta / Dravidian styles — Saundatti Yellamma (1514)
  */
 export const HERITAGE = {
-  eyebrow: "Our Heritage",
-  title: "A meeting point of empires",
-  titleItalic: "and cultures",
-  body:
-    "Rattas and Kadambas built here. Yadavas, Hoysalas, Bahmani Sultans, Adil Shahis and Marathas each held its forts in turn. The British met Rani Chennamma's revolt at Kittur in 1824, and Gandhi presided over the Congress at Belagavi in 1924 — the only session he ever chaired.",
-  note:
-    "Its temples borrow from Chalukyan, Rashtrakuta and Dravidian traditions, often in the same building.",
-  cta: { label: "Explore Heritage", href: "/heritage" },
+  href: "/heritage",
   media: "heritage",
-  script: ["Not just a destination,", "a living history"],
 };

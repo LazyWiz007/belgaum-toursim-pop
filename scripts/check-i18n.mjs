@@ -58,13 +58,20 @@ function flatten(node, trail = []) {
   );
 }
 
+/**
+ * The message at a dotted key, or undefined.
+ *
+ * An array counts: a list is a message, read with `t.raw()` — the Plan pages'
+ * `confirm` bullets, the heritage script lines. Only a branch object is not a
+ * message you can ask for.
+ */
 const lookup = (dotted) => {
   let node = en;
   for (const part of dotted.split(".")) {
     if (node === null || typeof node !== "object" || !(part in node)) return undefined;
     node = node[part];
   }
-  return typeof node === "string" ? node : undefined;
+  return typeof node === "string" || Array.isArray(node) ? node : undefined;
 };
 
 /* ── 1 + 2: keys used vs keys defined ─────────────────────────────────── */

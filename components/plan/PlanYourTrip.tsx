@@ -72,10 +72,10 @@ export async function PlanYourTrip() {
                     </span>
                     <span>
                       <span className="block text-[0.9375rem] font-semibold leading-snug text-ivory transition-colors duration-500 group-hover:text-warm">
-                        {entry.label}
+                        {t(`entries.${entry.slug}.label`)}
                       </span>
                       <span className="mt-0.5 block text-[0.8125rem] font-normal leading-snug text-ivory/60">
-                        {entry.hint}
+                        {t(`entries.${entry.slug}.hint`)}
                       </span>
                     </span>
                   </a>
@@ -114,12 +114,12 @@ export async function PlanYourTrip() {
                 className="absolute inset-x-0 bottom-0 p-6 sm:p-7"
                 style={{ textShadow: "0 1px 18px rgba(10,24,17,0.85)" }}
               >
-                <p className="label text-warm">{FEATURED_ITINERARY.eyebrow}</p>
+                <p className="label text-warm">{t("featured.eyebrow")}</p>
                 <h3 className="mt-2 font-serif text-[1.875rem] font-medium leading-tight text-ivory sm:text-[2.125rem]">
-                  {FEATURED_ITINERARY.title}
+                  {t("featured.title")}
                 </h3>
                 <p className="mt-2.5 max-w-sm text-[0.9375rem] font-normal leading-relaxed text-ivory/85">
-                  {FEATURED_ITINERARY.summary}
+                  {t("featured.summary")}
                 </p>
                 <span className="mt-4 inline-flex items-center gap-2.5">
                   <span className="label text-ivory transition-colors duration-500 group-hover:text-warm">

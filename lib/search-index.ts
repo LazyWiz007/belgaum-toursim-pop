@@ -166,7 +166,7 @@ export function buildSearchIndex(t: Translator): SearchDoc[] {
       id: `event:${e.slug}`,
       title: e.title,
       context: t("search.contextEvent"),
-      body: e.summary,
+      body: t(`events.cards.${e.slug}.summary`),
       href: `/events/${e.slug}`,
       group: "events",
       weight: 0,
