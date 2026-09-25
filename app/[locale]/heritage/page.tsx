@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import type { Locale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { HERITAGE } from "@/content/plan";
 import { allByCategory } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
@@ -11,13 +10,14 @@ import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { DestinationCard } from "@/components/explore/DestinationCard";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const locale = await localeOf(params);
   const t = await getTranslations<"heritage">({ locale, namespace: "heritage" });
 
   return {
@@ -31,10 +31,9 @@ export async function generateMetadata({
 export default async function HeritagePage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  await enterLocale(params);
 
   const t = await getTranslations("heritage");
 

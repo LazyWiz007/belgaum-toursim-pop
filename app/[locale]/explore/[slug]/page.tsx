@@ -2,8 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import type { Locale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { DESTINATIONS, bySlug, talukSlug, byTaluk } from "@/content/destinations";
 import { mapsDirections, mapsPin, mapsSearch, TRAVEL_ASSUMPTIONS } from "@/lib/geo";
 import { locationState, nearbyFor, sameTaluk, visitorRank } from "@/lib/relations";
@@ -11,6 +10,7 @@ import { ogImage } from "@/lib/og";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { DestinationHero } from "@/components/explore/DestinationHero";
 import { DestinationCard } from "@/components/explore/DestinationCard";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
 /**
  * One destination.
@@ -28,9 +28,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale; slug: string }>;
+  params: Promise<LocaleParams & { slug: string }>;
 }): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { slug } = await params;
+  const locale = await localeOf(params);
   const d = bySlug(slug);
   if (!d) return {};
 
@@ -61,10 +62,10 @@ export async function generateMetadata({
 export default async function DestinationPage({
   params,
 }: {
-  params: Promise<{ locale: Locale; slug: string }>;
+  params: Promise<LocaleParams & { slug: string }>;
 }) {
-  const { locale, slug } = await params;
-  setRequestLocale(locale);
+  const { slug } = await params;
+  await enterLocale(params);
 
   const d = bySlug(slug);
   if (!d) notFound();

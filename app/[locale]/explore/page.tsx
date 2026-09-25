@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import type { Locale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import {
   DESTINATIONS,
   CATEGORIES,
@@ -12,13 +11,14 @@ import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { DestinationGrid } from "@/components/explore/DestinationGrid";
 import { ExploreFilters } from "@/components/explore/ExploreFilters";
 import { TalukBrowse } from "@/components/explore/TalukBrowse";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const locale = await localeOf(params);
   const t = await getTranslations<"explore">({ locale, namespace: "explore" });
 
   return {
@@ -31,10 +31,9 @@ export async function generateMetadata({
 export default async function ExplorePage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  await enterLocale(params);
 
   const t = await getTranslations("explore");
   const tCommon = await getTranslations("common");

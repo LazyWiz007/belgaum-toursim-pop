@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import type { Locale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { DESTINATIONS, taluks, cardImage, withPhotography } from "@/content/destinations";
 import { STORY, DEPARTMENT, DISTRICT_OFFICE, SOURCE_URL, SOURCE_READ } from "@/content/about";
 import { Frame } from "@/components/media/Frame";
@@ -12,13 +11,14 @@ import { Portrait } from "@/components/about/Portrait";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const locale = await localeOf(params);
   const t = await getTranslations<"about">({ locale, namespace: "about" });
 
   return {
@@ -42,10 +42,9 @@ export async function generateMetadata({
 export default async function AboutPage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  await enterLocale(params);
 
   const t = await getTranslations("about");
 

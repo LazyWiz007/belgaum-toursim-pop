@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "../globals.css";
-import { NextIntlClientProvider, type Locale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Nav } from "@/components/site/Nav";
 import { AskBelagavi } from "@/components/ask/AskBelagavi";
@@ -10,6 +10,7 @@ import { Footer } from "@/components/site/Footer";
 import { LanguageProvider } from "@/components/site/LanguageProvider";
 import { SiteSearch } from "@/components/search/SiteSearch";
 import { buildSearchIndex } from "@/lib/search-index";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -60,9 +61,9 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const locale = await localeOf(params);
   const t = await getTranslations<"meta">({ locale, namespace: "meta" });
 
   return {
@@ -80,10 +81,9 @@ export default async function RootLayout({
   params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }>) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  const locale = await enterLocale(params);
 
   return (
     <html lang={locale} className={`${cormorant.variable} ${manrope.variable}`}>

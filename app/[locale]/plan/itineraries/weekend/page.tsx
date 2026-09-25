@@ -1,19 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { Locale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { FEATURED_ITINERARY } from "@/content/plan";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { AskAbout } from "@/components/explore/AskAbout";
 import { VineDivider } from "@/components/ornament/Pattern";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const locale = await localeOf(params);
   const t = await getTranslations<"plan">({ locale, namespace: "plan" });
 
   return {
@@ -35,10 +35,9 @@ export async function generateMetadata({
 export default async function WeekendItineraryPage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<LocaleParams>;
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  await enterLocale(params);
 
   const t = await getTranslations("plan");
   const tCommon = await getTranslations("common");

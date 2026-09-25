@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
 import { PLAN_PAGES } from "@/content/plan-pages";
 import { PlanArticle } from "@/components/plan/PlanArticle";
+import { enterLocale, type LocaleParams } from "@/i18n/params";
 
 const page = PLAN_PAGES["where-to-stay"];
 
@@ -16,9 +16,8 @@ export const metadata: Metadata = {
 export default async function Page({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<LocaleParams>;
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  await enterLocale(params);
   return <PlanArticle slug="where-to-stay" />;
 }

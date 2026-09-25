@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import type { Locale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { EVENTS } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
+import { enterLocale, type LocaleParams } from "@/i18n/params";
 
 export const dynamicParams = false;
 
@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<LocaleParams & { slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
   const e = EVENTS.find((x) => x.slug === slug);
@@ -33,9 +33,9 @@ export async function generateMetadata({
 
 export default async function EventPage({
   params,
-}: { params: Promise<{ locale: Locale; slug: string }> }) {
-  const { locale, slug } = await params;
-  setRequestLocale(locale);
+}: { params: Promise<LocaleParams & { slug: string }> }) {
+  const { slug } = await params;
+  await enterLocale(params);
 
   const t = await getTranslations("events");
   const tCommon = await getTranslations("common");

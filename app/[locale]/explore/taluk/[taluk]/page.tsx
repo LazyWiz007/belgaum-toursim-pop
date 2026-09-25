@@ -2,8 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import type { Locale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import {
   CATEGORIES,
   byTaluk,
@@ -15,6 +14,7 @@ import {
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { DestinationGrid } from "@/components/explore/DestinationGrid";
 import { ExploreFilters } from "@/components/explore/ExploreFilters";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
 /**
  * One taluk.
@@ -33,9 +33,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale; taluk: string }>;
+  params: Promise<LocaleParams & { taluk: string }>;
 }): Promise<Metadata> {
-  const { locale, taluk } = await params;
+  const { taluk } = await params;
+  const locale = await localeOf(params);
   const name = talukFromSlug(taluk);
   if (!name) return {};
   const n = byTaluk(name).length;
@@ -50,10 +51,10 @@ export async function generateMetadata({
 export default async function TalukPage({
   params,
 }: {
-  params: Promise<{ locale: Locale; taluk: string }>;
+  params: Promise<LocaleParams & { taluk: string }>;
 }) {
-  const { locale, taluk } = await params;
-  setRequestLocale(locale);
+  const { taluk } = await params;
+  await enterLocale(params);
 
   const t = await getTranslations("talukPage");
   const tCommon = await getTranslations("common");
