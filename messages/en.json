@@ -202,6 +202,7 @@
   "talukPage": {
     "metaTitle": "{name} Taluk",
     "metaDescription": "{count} places in {name} taluk, Belagavi district — from the Department of Tourism’s official list.",
+    "h1Suffix": "taluk",
     "standfirstCount": "{count} {count, plural, one{place} other{places}} the department records here.",
     "photoNone": "We hold no photography of this taluk yet — every entry below is drawn from the department’s own description.",
     "photoAll": "Every one of them carries a photograph.",
@@ -360,6 +361,29 @@
     "emptyHint": "Try a place, a taluk, or the old spelling — Belgaum and Savadatti both work.",
     "resultsAria": "Search results",
     "preQueryHint": "Search every place, all thirteen taluks and every page.",
-    "kbdHint": "Press <kbd>/</kbd> anywhere to open this."
+    "kbdHint": "Press <kbd>/</kbd> anywhere to open this.",
+    "talukTitle": "{taluk} Taluk",
+    "talukPlaceCount": "{count} places",
+    "contextPlan": "Plan your trip",
+    "contextEvent": "Event",
+    "contextPage": "Page",
+    "districtContext": "Every tourist place, across {count} taluks",
+    "keywordsTaluk": "taluk taluq tehsil",
+    "keywordsDistrict": "district overview every place",
+    "pages": {
+      "explore": "Every place in the district",
+      "taluks": "All thirteen taluks",
+      "heritage": "Rattas, Kadambas, Adil Shahis, the Marathas and the British",
+      "events": "What is happening in Belagavi",
+      "stories": "Travel writing from the district",
+      "about": "Where this site’s information comes from, and contact details",
+      "plan": "How to reach, where to stay, getting around"
+    }
+  },
+  "categories": {
+    "nature": "Nature",
+    "historic": "Historic Places",
+    "temples": "Temples",
+    "food": "Food & Flavours"
   }
 }

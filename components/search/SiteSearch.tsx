@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 // needs (a plain push on a `/kn` page would lead back to English).
 import { useRouter } from "@/i18n/navigation";
 import MiniSearch from "minisearch";
-import type { SearchDoc } from "@/lib/search-index";
+import { GROUP_ORDER, type SearchDoc, type SearchGroup } from "@/lib/search-index";
 import { onSearch } from "@/lib/search-bus";
 
 /**
@@ -38,8 +38,6 @@ const OPTIONS = {
   },
 };
 
-const GROUP_ORDER = ["Places", "Taluks", "Plan", "Events", "Pages"];
-
 export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
   const router = useRouter();
   const t = useTranslations("search");
@@ -49,14 +47,14 @@ export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  // GROUP_ORDER values are match keys against `r.group` in the search index;
-  // only the rendered heading is translated.
-  const groupHeadings: Record<string, string> = {
-    Places: t("groupPlaces"),
-    Taluks: t("groupTaluks"),
-    Plan: t("groupPlan"),
-    Events: t("groupEvents"),
-    Pages: t("groupPages"),
+  // `GROUP_ORDER` holds stable ids, exported by the index itself so the two
+  // cannot drift. Only the heading is translated.
+  const groupHeadings: Record<SearchGroup, string> = {
+    places: t("groupPlaces"),
+    taluks: t("groupTaluks"),
+    plan: t("groupPlan"),
+    events: t("groupEvents"),
+    pages: t("groupPages"),
   };
 
   const mini = useMemo(() => {

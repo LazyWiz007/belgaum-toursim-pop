@@ -41,10 +41,10 @@ const manrope = Manrope({
  * 2. Which message catalogue the whole tree renders from, resolved in
  *    `i18n/request.ts` from this segment.
  *
- * `generateStaticParams` + `setRequestLocale` keep every page fully static:
- * the locale is resolved at build time, not per request. Today it yields
- * one locale and the same 145 URLs as before; Phase 2 adds `"kn"` here and
- * in `routing.locales`.
+ * `generateStaticParams` + `enterLocale` (which calls `setRequestLocale`, see
+ * `i18n/params.ts`) keep every page fully static: the locale is resolved at
+ * build time, not per request. Today it yields one locale and the same 145
+ * URLs as before; Phase 2 adds `"kn"` here and in `routing.locales`.
  *
  * The Noto Sans Kannada face was loaded here at three weights, on every
  * page, for zero rendered glyphs — the hero stopped showing Kannada script
@@ -83,6 +83,10 @@ export default async function RootLayout({
   params: Promise<LocaleParams>;
 }>) {
   const locale = await enterLocale(params);
+  // Root translator (`<never>`, see `lib/search-index.ts`): the search index
+  // reaches across `search`, `common`, `nav` and `footer`, so it takes full
+  // dotted keys rather than one namespace.
+  const t = await getTranslations<never>();
 
   return (
     <html lang={locale} className={`${cormorant.variable} ${manrope.variable}`}>
@@ -116,7 +120,7 @@ export default async function RootLayout({
           <AskBelagavi />
           {/* The index is built here, on the server, so the client gets
               data rather than the modules that produce it. */}
-          <SiteSearch docs={buildSearchIndex()} />
+          <SiteSearch docs={buildSearchIndex(t)} />
         </NextIntlClientProvider>
 
         {/* Vercel Analytics and Speed Insights.

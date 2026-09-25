@@ -430,6 +430,20 @@ export const DESTINATIONS: Destination[] = [
   ...PHOTO_ONLY,
 ].sort((a, b) => a.slug.localeCompare(b.slug, "en"));
 
+/**
+ * The four browse categories.
+ *
+ * `label` here is **not** what the site renders — every display site reads
+ * `categories.<id>` from `messages/en.json` instead. It stays because
+ * `lib/corpus.ts` puts these labels in the assistant's system prompt, and the
+ * corpus is built by a plain Node script (`npm run check:corpus`) that cannot
+ * call next-intl. Its bytes are pinned by a golden hash so the Anthropic
+ * prompt cache stays warm, so this list must not start depending on the
+ * catalogue.
+ *
+ * The two can therefore drift, which is why `npm run check:i18n` asserts they
+ * are identical. `id` is also the public MCP tool's enum — never rename one.
+ */
 export const CATEGORIES: { id: Category; label: string; numeral: string }[] = [
   { id: "nature", label: "Nature", numeral: "01" },
   { id: "historic", label: "Historic Places", numeral: "02" },

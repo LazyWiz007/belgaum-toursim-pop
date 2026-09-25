@@ -92,7 +92,7 @@ export default async function TalukPage({
               style={{ fontSize: "clamp(2.5rem, 5.2vw, 4rem)" }}
             >
               {name}
-              <span className="block italic font-normal text-moss">taluk</span>
+              <span className="block italic font-normal text-moss">{t("h1Suffix")}</span>
             </h1>
             <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-charcoal/75">
               {t("standfirstCount", { count: places.length })}{" "}

@@ -14,6 +14,7 @@ type Props = {
  */
 export function CategoryIndex({ active, onSelect }: Props) {
   const t = useTranslations("experiences");
+  const tCat = useTranslations("categories");
   return (
     <nav
       aria-label={t("categoriesNav")}
@@ -48,7 +49,7 @@ export function CategoryIndex({ active, onSelect }: Props) {
                     : "font-normal text-forest/55 group-hover:text-forest/85",
                 ].join(" ")}
               >
-                {c.label}
+                {tCat(c.id)}
               </span>
               <span
                 aria-hidden="true"

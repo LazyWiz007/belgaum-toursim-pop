@@ -74,6 +74,7 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
   const pathname = usePathname();
   const params = useSearchParams();
   const t = useTranslations("filters");
+  const tCat = useTranslations("categories");
 
   const [category, setCategory] = useState<Category | null>(
     (params.get("category") as Category | null) ?? null,
@@ -154,7 +155,7 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
               onClick={() => setCategory(category === c.id ? null : c.id)}
               numeral={c.numeral}
             >
-              {c.label}
+              {tCat(c.id)}
             </Toggle>
           ))}
         </fieldset>
