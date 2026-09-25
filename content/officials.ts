@@ -20,11 +20,17 @@
  *
  * ── THE PHOTOGRAPHS ─────────────────────────────────────────────────────
  *
- * Cut out of that one composite by `scripts/`-less one-off: each circle is
- * 152x152 in the source, so the portraits here are 152px and no larger. They
- * render at 88px, which is only ~1.7x density — slightly soft on a retina
- * screen. Higher-resolution originals from the department would fix that;
- * upscaling these would not.
+ * Six of the seven were cut out of that one composite, where each circle is
+ * 152x152 — so those files are 152px and no larger. They render at 88px,
+ * which is only ~1.7x density: slightly soft on a retina screen, and they
+ * cannot be shown any larger. Higher-resolution originals from the
+ * department would fix that; upscaling these would not.
+ *
+ * `rohit-singh` came separately as an 800x800 photograph and is cropped to
+ * 230px, so it is the one that is genuinely sharp (2.6x). The files are
+ * therefore NOT all the same pixel size. That is fine: every one is square,
+ * and the `width`/`height` on the tag are an aspect-ratio hint for layout
+ * stability, not a rendered size.
  *
  * The square crops carry white corners outside the ring, so each file has a
  * circular alpha mask baked in. Do not add `rounded-full` on top — it would
@@ -32,7 +38,7 @@
  */
 
 /** Last date a human confirmed these names and offices. */
-export const REVIEWED = "2026-09-24";
+export const REVIEWED = "2026-09-25";
 
 export type Official = {
   slug: string;
@@ -91,6 +97,23 @@ export const DISTRICT_OFFICIALS: Official[] = [
   {
     slug: "sadashiv-badiger",
     name: "Sadashiv Badiger",
+    role: "Deputy Director",
+    body: "Tourism Department, Belagavi",
+  },
+  /**
+   * Added 2026-09-25 at the client's request, from a separate photograph
+   * (`public/brand/Rohit singh.jpeg`).
+   *
+   * NOTE: this is the **second** entry reading "Deputy Director / Tourism
+   * Department, Belagavi" — Sadashiv Badiger above has the same. That may be
+   * right, but it is more often the shape of a succession that has only been
+   * half recorded, or of two posts whose exact designations differ. Flagged
+   * to the client; see Open Questions in MEMORY.md. Do not silently resolve
+   * it by editing one of the two.
+   */
+  {
+    slug: "rohit-singh",
+    name: "Rohit Singh, IAS",
     role: "Deputy Director",
     body: "Tourism Department, Belagavi",
   },

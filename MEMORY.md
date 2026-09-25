@@ -190,6 +190,34 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — Rohit Singh, IAS added to the district group
+
+Eighth office-holder on `/about`, in "District Administration and Tourism
+Department, Belagavi", from `public/brand/Rohit singh.jpeg`. The group is now
+four, which fills the row.
+
+The source is an 800×800 full-length office portrait, not a head-and-shoulders
+circle like the other seven. Cropped to 230×230 centred on (400, 475) —
+picked by rendering four framings beside an existing portrait and matching
+the scale, rather than guessing a box. At 230px it is the sharpest of the
+eight (2.6× at the 88px display size) and the only one not limited by the
+composite's 152px circles. Same circular alpha mask; corner alpha 0, centre
+255.
+
+⚠️ **Two entries now read "Deputy Director / Tourism Department, Belagavi"** —
+Sadashiv Badiger and Rohit Singh. Added exactly as instructed and NOT
+reconciled: that duplication is usually the shape of a succession recorded by
+halves, or of two posts whose designations differ. Raised with the client and
+recorded in Open Questions and in `content/officials.ts`.
+
+Note for later: the portrait files are deliberately **not** all one pixel
+size. Every one is square, and the tag's `width`/`height` are an aspect-ratio
+hint for layout stability, not a rendered size.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS.
+All four district names in the prerendered `/about`, eight portraits
+referenced, all eight fetch 200 at their stated dimensions.
+
 ### 2026-09-24 — The office-holders are on /about
 
 Seven portraits with names and designations: the Chief Minister, Deputy Chief
@@ -1639,15 +1667,22 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 
 ## Open Questions
 
-- **Confirm the seven office-holders on `/about` before launch, and again at
+- **Two entries on `/about` now read "Deputy Director / Tourism Department,
+  Belagavi": Sadashiv Badiger and Rohit Singh, IAS.** Added on the client's
+  instruction on 2026-09-25 and left exactly as given. Confirm whether both
+  posts exist concurrently, whether one has succeeded the other, or whether
+  the designations differ in a way the source did not record. Do not resolve
+  it by quietly editing one of the two.
+- **Confirm the eight office-holders on `/about` before launch, and again at
   every cabinet reshuffle or district posting.** `content/officials.ts` names
   the Chief Minister, Deputy Chief Minister, District In-charge Minister,
   Minister of Tourism, Deputy Commissioner, Joint Director and Deputy
   Director. Nothing in the build will notice when one of them changes, and a
   wrong minister on a government site is not a cosmetic bug. `REVIEWED` in
   that file is the last date a human checked: 2026-09-24.
-- **Ask the department for higher-resolution portraits.** The seven supplied
-  are 152×152, cut from one composite. They render at 88px, so only ~1.7×
+- **Ask the department for higher-resolution portraits.** Six of the eight
+  are 152×152, cut from one composite (`rohit-singh` came separately at
+  800×800 and is fine). They render at 88px, so only ~1.7×
   density — slightly soft on a retina screen, and they cannot be shown larger.
 
 1. **Photography rights** — are all `photos/` assets cleared for public use, and do
