@@ -43,10 +43,18 @@ const files = [];
 
 const rel = (f) => path.relative(ROOT, f);
 
-/** `{a: {b: "x"}}` -> ["a.b"] */
+/**
+ * `{a: {b: "x"}}` -> ["a.b"]
+ *
+ * An array is one leaf, not one per element: next-intl serves a list through
+ * `t.raw(key)` as a whole, so `planPages.best-time.confirm` is the message and
+ * `…confirm.0` is not a key anyone can ask for.
+ */
 function flatten(node, trail = []) {
   return Object.entries(node).flatMap(([k, v]) =>
-    typeof v === "string" ? [[...trail, k].join(".")] : flatten(v, [...trail, k]),
+    typeof v === "string" || Array.isArray(v)
+      ? [[...trail, k].join(".")]
+      : flatten(v, [...trail, k]),
   );
 }
 
@@ -118,17 +126,21 @@ for (const f of files) {
  * Orphans, checked leniently on purpose.
  *
  * Plenty of keys are reached through a variable — `t(c.id)` for the four
- * categories, `t(LABEL[step])` in TextSize, `SUGGESTIONS.map` in Ask — so
- * demanding a literal `t("…")` call would flag working code. A key counts as
- * referenced if its name appears as a quoted string anywhere in the tree,
- * which is weak but has no false positives, and is enough to catch a string
- * left behind after its component was deleted.
+ * categories, `t(LABEL[step])` in TextSize, `SUGGESTIONS.map` in Ask — or
+ * through a template literal, as `p(`${slug}.intro`)` does for all five Plan
+ * pages. Demanding a literal `t("…")` call would flag working code, so a key
+ * counts as referenced if it turns up either quoted or as a template-literal
+ * tail. Weak, but with no false positives, and enough to catch a string left
+ * behind after the component that rendered it was deleted.
  */
 const blob = files.map((f) => readFileSync(f, "utf8")).join("\n");
 const defined = flatten(en);
 const orphans = defined.filter((full) => {
   if (used.has(full)) return false;
   const parts = full.split(".");
+  const last = parts[parts.length - 1];
+  // `p(`${slug}.have`)` / `t(`planPages.${slug}.intro`)`
+  if (blob.includes(`.${last}\``) || blob.includes(`\`${last}\``)) return false;
   for (let i = 1; i <= parts.length - 1; i++) {
     if (blob.includes(`"${parts.slice(i).join(".")}"`)) return false;
   }

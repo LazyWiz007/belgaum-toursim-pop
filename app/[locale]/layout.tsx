@@ -9,6 +9,7 @@ import { AskBelagavi } from "@/components/ask/AskBelagavi";
 import { Footer } from "@/components/site/Footer";
 import { SiteSearch } from "@/components/search/SiteSearch";
 import { buildSearchIndex } from "@/lib/search-index";
+import { PLAN_ORDER } from "@/content/plan-pages";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 import { CLIENT_NAMESPACES, pickNamespaces } from "@/i18n/client-namespaces";
 
@@ -89,6 +90,11 @@ export default async function RootLayout({
   // dotted keys rather than one namespace.
   const t = await getTranslations<never>();
   const messages = await getMessages();
+  // Resolved here so `planPages` — five pages of copy — stays off the client.
+  const planLinks = PLAN_ORDER.map((slug) => ({
+    slug,
+    label: `${t(`planPages.${slug}.title`)} ${t(`planPages.${slug}.titleItalic`)}`,
+  }));
 
   return (
     <html lang={locale} className={`${cormorant.variable} ${manrope.variable}`}>
@@ -121,7 +127,7 @@ export default async function RootLayout({
           <div id="main" tabIndex={-1} className="focus:outline-none">
             {children}
           </div>
-          <Footer />
+          <Footer planLinks={planLinks} />
           <AskBelagavi />
           {/* The index is built here, on the server, so the client gets
               data rather than the modules that produce it. */}

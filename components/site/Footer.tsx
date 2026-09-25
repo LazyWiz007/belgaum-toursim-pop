@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { taluks, talukSlug } from "@/content/destinations";
-import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
 import { PUBLICATIONS } from "@/content/publications";
 import { DISTRICT_OFFICE } from "@/content/about";
 import {
@@ -13,6 +12,16 @@ import {
   type OfficialLink,
 } from "@/content/official-links";
 import { openAsk } from "@/lib/ask-bus";
+
+/**
+ * One Plan Your Trip link, resolved by the server.
+ *
+ * The labels live in the `planPages` namespace, which is server-only — it
+ * carries the five pages' whole copy, and this is a client component. Rather
+ * than pull that namespace into the browser for five headings, the layout
+ * resolves them and passes them down, the same way it passes the search index.
+ */
+export type PlanLink = { slug: string; label: string };
 
 /**
  * The footer.
@@ -31,7 +40,7 @@ import { openAsk } from "@/lib/ask-bus";
  * Still absent: social links and a newsletter, for want of anything real to
  * point at.
  */
-export function Footer() {
+export function Footer({ planLinks }: { planLinks: PlanLink[] }) {
   const list = taluks();
   const tF = useTranslations("footer");
   const tAsk = useTranslations("ask");
@@ -115,13 +124,13 @@ export function Footer() {
               </Link>
             </h2>
             <ul className="mt-5 space-y-2.5">
-              {PLAN_ORDER.map((slug) => (
-                <li key={slug}>
+              {planLinks.map((l) => (
+                <li key={l.slug}>
                   <Link
-                    href={`/plan/${slug}`}
+                    href={`/plan/${l.slug}`}
                     className="text-[0.9375rem] text-ivory/80 transition-colors duration-500 hover:text-warm"
                   >
-                    {PLAN_PAGES[slug].title} {PLAN_PAGES[slug].titleItalic}
+                    {l.label}
                   </Link>
                 </li>
               ))}

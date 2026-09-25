@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { PLAN_PAGES } from "@/content/plan-pages";
 import { GETTING_HERE, SOURCE_READ } from "@/content/about";
 import { PlanArticle } from "@/components/plan/PlanArticle";
-import { enterLocale, type LocaleParams } from "@/i18n/params";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
-const page = PLAN_PAGES["how-to-reach"];
 
-export const metadata: Metadata = {
-  title: `${page.title} ${page.titleItalic}`,
-  description: page.intro,
-  alternates: { canonical: "/plan/how-to-reach" },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<LocaleParams>;
+}): Promise<Metadata> {
+  const locale = await localeOf(params);
+  const p = await getTranslations<"planPages">({ locale, namespace: "planPages" });
+
+  return {
+    title: `${p("how-to-reach.title")} ${p("how-to-reach.titleItalic")}`,
+    description: p("how-to-reach.intro"),
+    alternates: { canonical: "/plan/how-to-reach" },
+  };
+}
 
 export default async function Page({
   params,

@@ -1,6 +1,6 @@
 import type { getTranslations } from "next-intl/server";
 import { DESTINATIONS, taluks, talukSlug } from "@/content/destinations";
-import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
+import { PLAN_ORDER } from "@/content/plan-pages";
 import { EVENTS } from "@/content/events";
 
 /**
@@ -92,8 +92,8 @@ const TALUK_ALIASES: Record<string, string> = {
 /**
  * Built on the server so the client receives data, not the modules that
  * produce it — and so its copy comes from the catalogue like every other
- * string on the site. The translator is passed in unscoped (`getTranslations()`
- * with no namespace) because this reaches across `search`, `common` and `nav`.
+ * string on the site. The translator is passed in because this reaches across
+ * five namespaces: `search`, `common`, `nav`, `footer` and `planPages`.
  *
  * Place names, taluk names and destination summaries are NOT translated here:
  * they are the department's content, and their Kannada has to come from the
@@ -150,12 +150,11 @@ export function buildSearchIndex(t: Translator): SearchDoc[] {
   });
 
   for (const slug of PLAN_ORDER) {
-    const p = PLAN_PAGES[slug];
     docs.push({
       id: `plan:${slug}`,
-      title: `${p.title} ${p.titleItalic}`,
+      title: `${t(`planPages.${slug}.title`)} ${t(`planPages.${slug}.titleItalic`)}`,
       context: t("search.contextPlan"),
-      body: p.intro,
+      body: t(`planPages.${slug}.intro`),
       href: `/plan/${slug}`,
       group: "plan",
       weight: 0,

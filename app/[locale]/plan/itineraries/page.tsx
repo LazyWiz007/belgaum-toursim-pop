@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { PLAN_PAGES } from "@/content/plan-pages";
+import { getTranslations } from "next-intl/server";
 import { PlanArticle } from "@/components/plan/PlanArticle";
-import { enterLocale, type LocaleParams } from "@/i18n/params";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 
-const page = PLAN_PAGES["itineraries"];
 
-export const metadata: Metadata = {
-  title: `${page.title} ${page.titleItalic}`,
-  description: page.intro,
-  alternates: { canonical: "/plan/itineraries" },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<LocaleParams>;
+}): Promise<Metadata> {
+  const locale = await localeOf(params);
+  const p = await getTranslations<"planPages">({ locale, namespace: "planPages" });
+
+  return {
+    title: `${p("itineraries.title")} ${p("itineraries.titleItalic")}`,
+    description: p("itineraries.intro"),
+    alternates: { canonical: "/plan/itineraries" },
+  };
+}
 
 // `setRequestLocale` in every page is what makes the route prerender —
 // see the homepage for the details.
