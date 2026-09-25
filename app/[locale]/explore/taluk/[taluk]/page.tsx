@@ -15,6 +15,7 @@ import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { DestinationGrid } from "@/components/explore/DestinationGrid";
 import { ExploreFilters } from "@/components/explore/ExploreFilters";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 /**
  * One taluk.
@@ -44,7 +45,7 @@ export async function generateMetadata({
   return {
     title: t("metaTitle", { name }),
     description: t("metaDescription", { count: n, name }),
-    alternates: { canonical: `/explore/taluk/${taluk}` },
+    alternates: alternates(locale, `/explore/taluk/${taluk}`),
   };
 }
 

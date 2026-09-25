@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/site/PageIntro";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 export async function generateMetadata({
   params,
@@ -19,7 +20,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
-    alternates: { canonical: "/events" },
+    alternates: alternates(locale, "/events"),
   };
 }
 

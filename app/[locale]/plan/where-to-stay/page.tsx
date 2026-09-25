@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PlanArticle } from "@/components/plan/PlanArticle";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 
 export async function generateMetadata({
@@ -15,7 +16,7 @@ export async function generateMetadata({
   return {
     title: `${p("where-to-stay.title")} ${p("where-to-stay.titleItalic")}`,
     description: p("where-to-stay.intro"),
-    alternates: { canonical: "/plan/where-to-stay" },
+    alternates: alternates(locale, "/plan/where-to-stay"),
   };
 }
 

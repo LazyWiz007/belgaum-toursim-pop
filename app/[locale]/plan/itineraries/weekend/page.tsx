@@ -6,6 +6,7 @@ import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { AskAbout } from "@/components/explore/AskAbout";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 export async function generateMetadata({
   params,
@@ -18,7 +19,7 @@ export async function generateMetadata({
   return {
     title: t("weekendTitle"),
     description: t("weekendDescription"),
-    alternates: { canonical: "/plan/itineraries/weekend" },
+    alternates: alternates(locale, "/plan/itineraries/weekend"),
   };
 }
 

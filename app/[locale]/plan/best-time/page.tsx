@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { SOURCE_READ } from "@/content/about";
 import { PlanArticle } from "@/components/plan/PlanArticle";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 
 export async function generateMetadata({
@@ -16,7 +17,7 @@ export async function generateMetadata({
   return {
     title: `${p("best-time.title")} ${p("best-time.titleItalic")}`,
     description: p("best-time.intro"),
-    alternates: { canonical: "/plan/best-time" },
+    alternates: alternates(locale, "/plan/best-time"),
   };
 }
 

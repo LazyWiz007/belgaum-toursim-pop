@@ -1,10 +1,28 @@
+import type { Metadata } from "next";
 import { HeroCarousel } from "@/components/hero/HeroCarousel";
 import { TopExperiences } from "@/components/experiences/TopExperiences";
 import { PlanYourTrip } from "@/components/plan/PlanYourTrip";
 import { Heritage } from "@/components/heritage/Heritage";
 import { EventsStories } from "@/components/events/EventsStories";
 import { Publications } from "@/components/publications/Publications";
-import { enterLocale, type LocaleParams } from "@/i18n/params";
+import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
+
+/*
+ * Title and description come from the layout's `meta` namespace — the homepage
+ * is the one page that wants the site's own name unmodified, not "X · Belagavi
+ * Tourism". Only the canonical is set here, and it had been missing entirely:
+ * the most linked page on the site was the one page not declaring which URL it
+ * is.
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<LocaleParams>;
+}): Promise<Metadata> {
+  const locale = await localeOf(params);
+  return { alternates: alternates(locale, "/") };
+}
 
 /**
  * The homepage is now just its sections — Nav and Ask Belagavi moved to

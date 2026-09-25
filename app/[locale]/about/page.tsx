@@ -12,6 +12,7 @@ import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 export async function generateMetadata({
   params,
@@ -24,7 +25,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
-    alternates: { canonical: "/about" },
+    alternates: alternates(locale, "/about"),
     openGraph: { images: [{ url: ogImage("belagavi-city") }] },
   };
 }

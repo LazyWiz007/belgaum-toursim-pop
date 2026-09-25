@@ -4,6 +4,7 @@ import { SOURCE_READ } from "@/content/about";
 import { TRAVEL_ASSUMPTIONS } from "@/lib/geo";
 import { PlanArticle } from "@/components/plan/PlanArticle";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 
 export async function generateMetadata({
@@ -17,7 +18,7 @@ export async function generateMetadata({
   return {
     title: `${p("getting-around.title")} ${p("getting-around.titleItalic")}`,
     description: p("getting-around.intro"),
-    alternates: { canonical: "/plan/getting-around" },
+    alternates: alternates(locale, "/plan/getting-around"),
   };
 }
 

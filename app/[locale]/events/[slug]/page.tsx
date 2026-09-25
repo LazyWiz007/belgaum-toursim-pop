@@ -8,6 +8,7 @@ import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 export const dynamicParams = false;
 
@@ -28,7 +29,7 @@ export async function generateMetadata({
   return {
     title: e.title,
     description: t(`cards.${e.slug}.summary`),
-    alternates: { canonical: `/events/${e.slug}` },
+    alternates: alternates(locale, `/events/${e.slug}`),
     openGraph: { images: [{ url: ogImage(e.media) }] },
   };
 }

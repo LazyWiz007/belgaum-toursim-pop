@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { taluks, talukSlug, byTaluk, cardImage } from "@/content/destinations";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 export async function generateMetadata({
   params,
@@ -17,7 +18,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
-    alternates: { canonical: "/explore/taluk" },
+    alternates: alternates(locale, "/explore/taluk"),
   };
 }
 

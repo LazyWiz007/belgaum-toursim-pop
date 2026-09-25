@@ -12,6 +12,7 @@ import { DestinationGrid } from "@/components/explore/DestinationGrid";
 import { ExploreFilters } from "@/components/explore/ExploreFilters";
 import { TalukBrowse } from "@/components/explore/TalukBrowse";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 export async function generateMetadata({
   params,
@@ -24,7 +25,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
-    alternates: { canonical: "/explore" },
+    alternates: alternates(locale, "/explore"),
   };
 }
 

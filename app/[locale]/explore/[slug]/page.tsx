@@ -11,6 +11,7 @@ import { VineDivider } from "@/components/ornament/Pattern";
 import { DestinationHero } from "@/components/explore/DestinationHero";
 import { DestinationCard } from "@/components/explore/DestinationCard";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { alternates } from "@/lib/canonical";
 
 /**
  * One destination.
@@ -49,7 +50,7 @@ export async function generateMetadata({
   return {
     title,
     description: d.summary,
-    alternates: { canonical: `/explore/${d.slug}` },
+    alternates: alternates(locale, `/explore/${d.slug}`),
     openGraph: {
       title,
       description: d.summary,
