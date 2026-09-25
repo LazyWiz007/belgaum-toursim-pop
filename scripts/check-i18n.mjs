@@ -19,7 +19,7 @@
  *      NextIntlClientProvider — a missed one is a runtime throw, not a blank
  */
 
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
@@ -187,10 +187,14 @@ for (const file of readdirSync(path.join(ROOT, "messages"))) {
 
 /* ── 5: the client provider must carry every client namespace ─────────── */
 
-const layout = readFileSync(path.join(ROOT, "app/[locale]/layout.tsx"), "utf8");
-const pickMatch = layout.match(/pick\(\s*messages\s*,\s*\[([\s\S]*?)\]/);
-if (pickMatch) {
-  const picked = new Set([...pickMatch[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]));
+const nsFile = path.join(ROOT, "i18n/client-namespaces.ts");
+const nsSrc = readFileSync(nsFile, "utf8");
+const listMatch = nsSrc.match(/CLIENT_NAMESPACES\s*=\s*\[([\s\S]*?)\]/);
+if (listMatch) {
+  const picked = new Set([...listMatch[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]));
+  for (const ns of picked) {
+    if (!(ns in en)) fail(`CLIENT_NAMESPACES lists "${ns}", which en.json does not define`);
+  }
   for (const f of files) {
     const src = readFileSync(f, "utf8");
     if (!/^\s*["']use client["']/m.test(src)) continue;
@@ -198,14 +202,15 @@ if (pickMatch) {
       const ns = m[1].split(".")[0];
       if (!picked.has(ns)) {
         fail(
-          `${rel(f)} is a client component using the "${ns}" namespace, ` +
-            `which NextIntlClientProvider does not pass — that throws at runtime`,
+          `${rel(f)} is a client component using the "${ns}" namespace, which ` +
+            `CLIENT_NAMESPACES omits — NextIntlClientProvider will not pass it ` +
+            `and useTranslations("${ns}") throws at runtime`,
         );
       }
     }
   }
 } else {
-  console.log("NextIntlClientProvider passes the whole catalogue (no pick) — skipping check 5.");
+  fail("could not read CLIENT_NAMESPACES out of i18n/client-namespaces.ts");
 }
 
 /* ── report ───────────────────────────────────────────────────────────── */

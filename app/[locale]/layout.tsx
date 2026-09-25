@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "../globals.css";
 import { NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Nav } from "@/components/site/Nav";
 import { AskBelagavi } from "@/components/ask/AskBelagavi";
@@ -10,6 +10,7 @@ import { Footer } from "@/components/site/Footer";
 import { SiteSearch } from "@/components/search/SiteSearch";
 import { buildSearchIndex } from "@/lib/search-index";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
+import { CLIENT_NAMESPACES, pickNamespaces } from "@/i18n/client-namespaces";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -87,6 +88,7 @@ export default async function RootLayout({
   // reaches across `search`, `common`, `nav` and `footer`, so it takes full
   // dotted keys rather than one namespace.
   const t = await getTranslations<never>();
+  const messages = await getMessages();
 
   return (
     <html lang={locale} className={`${cormorant.variable} ${manrope.variable}`}>
@@ -111,7 +113,10 @@ export default async function RootLayout({
             move the visual viewport on a fragment jump but leave focus in
             the link, so the next Tab goes back into the nav. The wrapper
             exists so this is one change rather than an id on all 17 pages. */}
-        <NextIntlClientProvider>
+        {/* Only the namespaces client components actually use — see
+            `i18n/client-namespaces.ts`. Passing nothing ships all 319
+            strings to every visitor on every page. */}
+        <NextIntlClientProvider messages={pickNamespaces(messages, CLIENT_NAMESPACES)}>
           <Nav />
           <div id="main" tabIndex={-1} className="focus:outline-none">
             {children}
