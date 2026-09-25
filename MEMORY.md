@@ -190,6 +190,43 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — Ask Belagavi answers in blocks, with the numbers picked out
+
+The assistant was replying in long unbroken paragraphs. Two causes, both fixed.
+
+**The prompt was asking for it.** "How to answer" literally said *"Use plain
+prose … otherwise write sentences."* Replaced with a **Shape** section: lead
+with one sentence, never a paragraph over three sentences, anything that is a
+list goes in a list, blank line between blocks, ~150 words (250 for a full
+itinerary). Plus a **What to put in bold** section — bold is for place names
+heading a list item and for stage headings (`**Morning**`, `**Day 2**`), and
+for nothing else, because bolding a whole sentence bolds nothing.
+
+**The renderer could not express structure.** `RichText` only did links, bold
+and `<br>` — a list arrived as prose no matter how the model wrote it. It now
+parses blocks: `- `, `* `, `•` and `1.` become a real `<ul>` with the site's
+turmeric rule as the marker, blank lines separate paragraphs.
+
+**Distances and times are highlighted automatically**, in a gold chip. Done in
+the renderer, not by asking the model to bold them — the model is inconsistent
+about it, and the prompt now explicitly tells it *not* to, so the two do not
+fight. The regex is deliberately narrow (km / kilometres / hours / minutes and
+their short forms, including ranges like "40–60 minutes"). Bare `m` for metres
+is excluded — it fires inside ordinary words. Visitor counts and years are
+excluded too: if everything is highlighted, nothing is.
+
+Link labels are not run through bold or highlight — a gold chip inside an
+underlined link reads as two controls stacked.
+
+**The message container had to stop being a `<p>`.** A `<ul>` inside a `<p>`
+is invalid; the browser closes the paragraph early and React reports a
+hydration mismatch. It is a `<div>` now, carrying the same typography.
+
+Verified live against the real API, not a mock: one question produced 3
+lists / 8 items / 18 bold runs, and 13 highlighted measurements — "60
+minutes", "48 km", "5 hours", "20 km", "25 minutes" — with nothing else
+caught. 145 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+
 ### 2026-09-25 — Rohit Singh, IAS added to the district group
 
 Eighth office-holder on `/about`, in "District Administration and Tourism
