@@ -49,6 +49,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { flattenStrings, nest } from "./lib/message-tree.mjs";
 
 const KEY = process.env.GOOGLE_MAPS_API_KEY;
 const SOURCE = "messages/en.json";
@@ -131,33 +132,6 @@ async function translateBatch(strings) {
 
 const hash = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
 
-/** `{a: {b: "x"}}` -> `[["a.b", "x"]]` */
-function flatten(node, trail = []) {
-  return Object.entries(node).flatMap(([k, v]) =>
-    typeof v === "string" ? [[[...trail, k].join("."), v]] : flatten(v, [...trail, k]),
-  );
-}
-
-/** `[["a.b", "x"]]` -> `{a: {b: "x"}}`, key order following `shape`. */
-function nest(pairs, shape) {
-  const flat = new Map(pairs);
-  const build = (node, trail) => {
-    const out = {};
-    for (const [k, v] of Object.entries(node)) {
-      const path = [...trail, k];
-      if (typeof v === "string") {
-        const hit = flat.get(path.join("."));
-        if (hit !== undefined) out[k] = hit;
-      } else {
-        const child = build(v, path);
-        if (Object.keys(child).length) out[k] = child;
-      }
-    }
-    return out;
-  };
-  return build(shape, []);
-}
-
 async function main() {
   if (!KEY) {
     console.error("No GOOGLE_MAPS_API_KEY. Set it in .env.local.");
@@ -171,14 +145,16 @@ async function main() {
     taluks().map((t) => t.taluk),
   );
 
-  const all = flatten(en);
+  const all = flattenStrings(en);
   const skipped = all.filter(([, v]) => COMPLEX_ICU.test(v));
   const jobs = all.filter(([, v]) => v.trim() && !COMPLEX_ICU.test(v));
 
   const cache = existsSync(CACHE) ? JSON.parse(await readFile(CACHE, "utf8")) : { strings: {} };
   // Anything already in the draft counts as reviewed-or-drafted; keep it
   // unless its English has changed underneath it.
-  const draft = existsSync(OUT) ? new Map(flatten(JSON.parse(await readFile(OUT, "utf8")))) : new Map();
+  const draft = existsSync(OUT)
+    ? new Map(flattenStrings(JSON.parse(await readFile(OUT, "utf8"))))
+    : new Map();
 
   const done = [];
   const todo = [];

@@ -48,14 +48,6 @@ export function Frame({
   position = "center",
 }: Props) {
   const t = useTranslations("mediaAlt");
-  /*
-   * `MEDIA` is generated as `Record<string, MediaAsset>`, so a slug is a plain
-   * `string` and cannot index the catalogue's typed keys. One cast here beats a
-   * hand-maintained union of 127 image names that the pipeline would overwrite;
-   * `npm run check:i18n` asserts every described asset has a matching key,
-   * which is the guarantee the type would have given.
-   */
-  const altKey = slug as Parameters<typeof t>[0];
   const asset = MEDIA[slug];
 
   if (!asset) {
@@ -65,6 +57,15 @@ export function Frame({
     }
     return null;
   }
+
+  /*
+   * `MEDIA` is generated as `Record<string, MediaAsset>`, so a slug is a plain
+   * `string` and cannot index the catalogue's typed keys. One cast here beats a
+   * hand-maintained union of 127 image names that the pipeline would overwrite;
+   * `npm run check:i18n` asserts every described asset has a matching key,
+   * which is the guarantee the type would have given.
+   */
+  const altKey = slug as Parameters<typeof t>[0];
 
   return (
     <picture>

@@ -5,6 +5,7 @@ import { TRAVEL_ASSUMPTIONS } from "@/lib/geo";
 import { PlanArticle } from "@/components/plan/PlanArticle";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 import { alternates } from "@/lib/canonical";
+import { messageList } from "@/lib/messages";
 
 
 export async function generateMetadata({
@@ -35,7 +36,7 @@ export default async function Page({
   return (
     <PlanArticle slug="getting-around">
       <div className="mt-14 flex flex-wrap gap-x-12 gap-y-6">
-        {(a.raw("gettingAround") as string[]).map((m: string) => (
+        {messageList(a.raw("gettingAround"), "about.gettingAround").map((m) => (
           <p key={m} className="font-serif text-[1.75rem] text-forest">
             {m}
           </p>

@@ -51,8 +51,12 @@ export async function localeOf(params: Promise<LocaleParams>): Promise<Locale> {
  * preloads. It was caught only by diffing the prerendered file set against
  * the route list, and it is silent otherwise.
  *
- * Wrapping it in this helper is the point: a page cannot read its locale
- * without also declaring it, so the trap cannot be re-entered by omission.
+ * Wrapping it in this helper is half the point — reading the locale and
+ * declaring it become one call, so the correct path is also the convenient
+ * one. The other half is check 7 of `npm run check:i18n`, which fails the
+ * build if any page or layout under `app/[locale]/` does not call this. A
+ * convention alone would not have held; nothing about forgetting it is
+ * visible.
  */
 export async function enterLocale(params: Promise<LocaleParams>): Promise<Locale> {
   const locale = await localeOf(params);

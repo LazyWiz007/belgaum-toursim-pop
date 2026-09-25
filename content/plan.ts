@@ -1,9 +1,13 @@
 /**
- * Plan Your Trip — the practical entry points, and one featured itinerary.
+ * Plan Your Trip — where the homepage's entry points lead.
  *
- * These are navigation labels rather than factual claims, so nothing here
- * needs sourcing. The pages they point at are built — see `app/plan/` and
- * `content/plan-pages.ts`, which holds their copy and their open questions.
+ * Only routing and assets are left here: slugs, hrefs, icon names, media
+ * slugs. Every word moved to `messages/en.json` on 2026-09-25 — the entry
+ * labels and hints to `plan.entries.*`, the featured itinerary to
+ * `plan.featured.*`, the homepage heritage band to `heritage.teaser.*`.
+ *
+ * The sourcing rules that governed that copy live with the pages it belongs
+ * to; see the header of `content/plan-pages.ts`.
  */
 
 import type { PlanSlug } from "./plan-pages.ts";
@@ -25,12 +29,13 @@ export const PLAN_ENTRIES: PlanEntry[] = [
 ];
 
 /**
- * The featured itinerary.
+ * The featured itinerary. Copy: `plan.featured.*`.
  *
  * The page exists (`app/plan/itineraries/weekend/page.tsx`) but deliberately
- * publishes no route: the places below are all in the department's 2024 list,
- * the day-by-day ordering is not, and it cannot be written honestly without
- * opening hours. TODO carried on that page's own To-be-confirmed block.
+ * publishes no route: the places it names are all in the department's 2024
+ * list, the day-by-day ordering is not, and it cannot be written honestly
+ * without opening hours. TODO carried on that page's own To-be-confirmed
+ * block.
  */
 export const FEATURED_ITINERARY = {
   href: "/plan/itineraries/weekend",
@@ -38,9 +43,12 @@ export const FEATURED_ITINERARY = {
 };
 
 /**
- * Heritage.
+ * The homepage heritage band. Copy: `heritage.teaser.*` in `messages/en.json`.
  *
- * Every dynasty and date below is drawn from
+ * ── SOURCING FOR `heritage.teaser.body` AND `.note` ─────────────────────
+ *
+ * The copy moved to the catalogue, which cannot hold comments, so its
+ * provenance stays here. Every dynasty and date in it is drawn from
  * "Belagavi_District_New_Tourist_Places_English_Official (1).pdf":
  *  - Rattas — Kamal Basadi (1204, Ratta King Kartavirya IV), Parasgad (10th c.),
  *    Chachadi agrahara (1124)
@@ -50,6 +58,9 @@ export const FEATURED_ITINERARY = {
  *  - British — Rani Chennamma's revolt at Kittur (1824); the 39th Congress
  *    Session at Belagavi presided over by Gandhi (December 1924)
  *  - Chalukyan / Rashtrakuta / Dravidian styles — Saundatti Yellamma (1514)
+ *
+ * Do not edit those sentences in `en.json` without checking them back against
+ * that PDF.
  */
 export const HERITAGE = {
   href: "/heritage",

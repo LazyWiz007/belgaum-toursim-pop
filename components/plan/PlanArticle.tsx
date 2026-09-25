@@ -5,6 +5,7 @@ import { PLAN_ORDER, type PlanSlug } from "@/content/plan-pages";
 import { PageIntro } from "@/components/site/PageIntro";
 import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
+import { messageList } from "@/lib/messages";
 
 /**
  * The shell every Plan Your Trip page uses: intro, whatever we can honestly
@@ -43,9 +44,11 @@ export function PlanArticle({ slug, children }: { slug: PlanSlug; children?: Rea
           {children}
 
           <div className="mt-16">
-            {/* `t.raw` because this one message is a list, not a string.
-                next-intl types raw access as `unknown`. */}
-            <ToBeConfirmed items={p.raw(`${slug}.confirm`) as string[]} />
+            {/* `raw` because this message is a list, not a string — see
+                `messageList`, which checks that it really is one. */}
+            <ToBeConfirmed
+              items={messageList(p.raw(`${slug}.confirm`), `planPages.${slug}.confirm`)}
+            />
           </div>
 
           <VineDivider className="mt-24" />

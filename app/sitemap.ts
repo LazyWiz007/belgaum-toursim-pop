@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import type { Locale } from "next-intl";
 import { SITE_URL } from "@/lib/site-url";
 import { DESTINATIONS, taluks, talukSlug } from "@/content/destinations";
 import { PLAN_ORDER } from "@/content/plan-pages";
@@ -22,46 +23,46 @@ import { localePath } from "@/lib/canonical";
  * build, not just the runtime, or every URL here points at localhost while the
  * site still looks fine. `next.config.ts` fails the build without it.
  */
+type Page = { path: string; priority: number };
+
 export default function sitemap(): MetadataRoute.Sitemap {
   /** Every path the site publishes, with how much it matters. */
-  const paths: [string, number][] = [
-    ["/", 1],
-    ["/explore", 0.9],
-    ["/explore/taluk", 0.6],
-    ...taluks().map(
-      (t) => [`/explore/taluk/${talukSlug(t.taluk)}`, 0.7] as [string, number],
-    ),
-    ...DESTINATIONS.map((d) => [`/explore/${d.slug}`, 0.6] as [string, number]),
-    ["/plan", 0.7],
-    ...PLAN_ORDER.map((slug) => [`/plan/${slug}`, 0.6] as [string, number]),
-    ["/plan/itineraries/weekend", 0.5],
-    ["/heritage", 0.6],
-    ["/events", 0.6],
-    ...EVENTS.filter((e) => e.kind === "event").map(
-      (e) => [`/events/${e.slug}`, 0.5] as [string, number],
-    ),
-    ["/stories", 0.4],
-    ["/about", 0.5],
+  const pages: Page[] = [
+    { path: "/", priority: 1 },
+    { path: "/explore", priority: 0.9 },
+    { path: "/explore/taluk", priority: 0.6 },
+    ...taluks().map((t) => ({ path: `/explore/taluk/${talukSlug(t.taluk)}`, priority: 0.7 })),
+    ...DESTINATIONS.map((d) => ({ path: `/explore/${d.slug}`, priority: 0.6 })),
+    { path: "/plan", priority: 0.7 },
+    ...PLAN_ORDER.map((slug) => ({ path: `/plan/${slug}`, priority: 0.6 })),
+    { path: "/plan/itineraries/weekend", priority: 0.5 },
+    { path: "/heritage", priority: 0.6 },
+    { path: "/events", priority: 0.6 },
+    ...EVENTS.filter((e) => e.kind === "event").map((e) => ({
+      path: `/events/${e.slug}`,
+      priority: 0.5,
+    })),
+    { path: "/stories", priority: 0.4 },
+    { path: "/about", priority: 0.5 },
   ];
 
-  const multilingual = routing.locales.length > 1;
+  const url = (locale: Locale, path: string) => `${SITE_URL}${localePath(locale, path)}`;
+
+  // Reciprocal hreflang: each entry lists every locale's version of the same
+  // page, itself included. Omitted entirely at one locale, where a set of one
+  // would be noise.
+  const languagesFor =
+    routing.locales.length > 1
+      ? (path: string) => ({
+          languages: Object.fromEntries(routing.locales.map((l) => [l, url(l, path)])),
+        })
+      : () => undefined;
 
   return routing.locales.flatMap((locale) =>
-    paths.map(([path, priority]) => ({
-      url: `${SITE_URL}${localePath(locale, path)}`,
+    pages.map(({ path, priority }) => ({
+      url: url(locale, path),
       priority,
-      // Reciprocal hreflang: each entry lists every locale's version of the
-      // same page, itself included. Omitted entirely at one locale, where a
-      // set of one would be noise.
-      ...(multilingual
-        ? {
-            alternates: {
-              languages: Object.fromEntries(
-                routing.locales.map((l) => [l, `${SITE_URL}${localePath(l, path)}`]),
-              ),
-            },
-          }
-        : {}),
+      alternates: languagesFor(path),
     })),
   );
 }

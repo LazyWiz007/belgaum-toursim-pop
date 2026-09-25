@@ -3,6 +3,7 @@ import { HERITAGE } from "@/content/plan";
 import { Frame } from "@/components/media/Frame";
 import { Pattern } from "@/components/ornament/Pattern";
 import { ScriptNote } from "@/components/ornament/ScriptNote";
+import { messageList } from "@/lib/messages";
 
 /**
  * Heritage.
@@ -40,7 +41,7 @@ export async function Heritage() {
               }}
             />
             <ScriptNote
-              lines={t.raw("teaser.script") as string[]}
+              lines={messageList(t.raw("teaser.script"), "heritage.teaser.script")}
               className="absolute bottom-7 left-6 text-[1.375rem] sm:left-9 sm:text-[1.625rem]"
             />
           </div>

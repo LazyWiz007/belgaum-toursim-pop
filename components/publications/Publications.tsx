@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { PUBLICATIONS } from "@/content/publications";
 import { Frame } from "@/components/media/Frame";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
+import { messageList } from "@/lib/messages";
 
 /**
  * The department's two publications.
@@ -81,7 +82,7 @@ export function Publications() {
 
                 {p.contentsKey && (
                   <ul className="mt-5 max-w-xl space-y-2">
-                    {(t.raw(p.contentsKey) as string[]).map((c: string) => (
+                    {messageList(t.raw(p.contentsKey), `publications.${p.contentsKey}`).map((c) => (
                       <li key={c} className="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/70">
                         <span aria-hidden="true" className="mt-[0.6em] h-px w-4 shrink-0 bg-turmeric" />
                         <span>{c}</span>

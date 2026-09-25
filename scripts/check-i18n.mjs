@@ -17,10 +17,15 @@
  *      live in routing.locales) no fewer
  *   5. every namespace a client component uses is passed to
  *      NextIntlClientProvider — a missed one is a runtime throw, not a blank
+ *   6. `scripts/lib/message-tree.mjs` round-trips en.json, so
+ *      `npm run translate` cannot write a deformed catalogue
+ *   7. every page and layout under `app/[locale]/` calls `enterLocale`, or it
+ *      silently loses its static prerender
  */
 
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { flattenMessages, flattenStrings, nest } from "./lib/message-tree.mjs";
 
 const ROOT = process.cwd();
 const EN = path.join(ROOT, "messages/en.json");
@@ -42,21 +47,6 @@ const files = [];
 })(ROOT);
 
 const rel = (f) => path.relative(ROOT, f);
-
-/**
- * `{a: {b: "x"}}` -> ["a.b"]
- *
- * An array is one leaf, not one per element: next-intl serves a list through
- * `t.raw(key)` as a whole, so `planPages.best-time.confirm` is the message and
- * `…confirm.0` is not a key anyone can ask for.
- */
-function flatten(node, trail = []) {
-  return Object.entries(node).flatMap(([k, v]) =>
-    typeof v === "string" || Array.isArray(v)
-      ? [[...trail, k].join(".")]
-      : flatten(v, [...trail, k]),
-  );
-}
 
 /**
  * The message at a dotted key, or undefined.
@@ -141,7 +131,7 @@ for (const f of files) {
  * behind after the component that rendered it was deleted.
  */
 const blob = files.map((f) => readFileSync(f, "utf8")).join("\n");
-const defined = flatten(en);
+const defined = flattenMessages(en);
 const orphans = defined.filter((full) => {
   if (used.has(full)) return false;
   const parts = full.split(".");
@@ -219,7 +209,7 @@ const liveLocales = [
 for (const file of readdirSync(path.join(ROOT, "messages"))) {
   if (!file.endsWith(".json") || file === "en.json" || file.startsWith(".")) continue;
   const locale = file.replace(/\.partial\.json$|\.json$/, "");
-  const keys = flatten(JSON.parse(readFileSync(path.join(ROOT, "messages", file), "utf8")));
+  const keys = flattenMessages(JSON.parse(readFileSync(path.join(ROOT, "messages", file), "utf8")));
   const unknown = keys.filter((k) => lookup(k) === undefined);
   for (const k of unknown) fail(`messages/${file} has a key en.json does not: ${k}`);
 
@@ -262,6 +252,62 @@ if (listMatch) {
   }
 } else {
   fail("could not read CLIENT_NAMESPACES out of i18n/client-namespaces.ts");
+}
+
+/* ── 6: the translation script must not deform the catalogue ──────────── */
+
+/*
+ * `npm run translate` flattens en.json, translates each string, and rebuilds
+ * the tree. If that round trip is not lossless the draft is silently deformed,
+ * and the way it broke first was lists: rebuilt as `{"0": …, "1": …}` instead
+ * of arrays, which makes `t.raw()` hand a component an object and `.map()`
+ * throw. Nothing caught it, because the script has never been able to run —
+ * Cloud Translation is not enabled on the key. So assert the round trip here,
+ * where it costs nothing.
+ */
+const rebuilt = nest(flattenStrings(en), en);
+if (JSON.stringify(rebuilt) !== JSON.stringify(en)) {
+  fail(
+    "scripts/lib/message-tree.mjs does not round-trip en.json — " +
+      "`npm run translate` would write a deformed catalogue",
+  );
+}
+
+/* ── 7: every page must declare its locale ────────────────────────────── */
+
+/*
+ * A page that initialises no i18n does not get a static prerender. The build
+ * still reports it generated, writes no HTML for it, serves it on demand, and
+ * drops its font preloads — and nothing anywhere says so. It was caught once
+ * by diffing the prerendered file set against the route list, which is not a
+ * thing anyone remembers to do.
+ *
+ * `enterLocale` (i18n/params.ts) is the one call that validates the segment and
+ * calls `setRequestLocale`, so requiring it in every route file makes the trap
+ * impossible to re-enter by omission.
+ */
+const LOCALE_OPT_OUT = {
+  // `not-found.tsx` receives no params, so there is no locale to declare. Its
+  // body renders inside the layout's request context.
+  "app/[locale]/not-found.tsx": "receives no params",
+  // Exists only to call notFound() so the styled 404 renders; it emits no HTML
+  // of its own to prerender.
+  "app/[locale]/[...rest]/page.tsx": "calls notFound() and nothing else",
+};
+
+for (const f of files) {
+  const r = rel(f);
+  if (!r.startsWith("app/[locale]/")) continue;
+  const base = path.basename(r);
+  if (base !== "page.tsx" && base !== "layout.tsx" && base !== "not-found.tsx") continue;
+  if (r in LOCALE_OPT_OUT) continue;
+  if (!/\benterLocale\s*\(/.test(readFileSync(f, "utf8"))) {
+    fail(
+      `${r} does not call enterLocale — it will silently lose its static ` +
+        `prerender while the build still reports it generated ` +
+        `(add it, or opt out in LOCALE_OPT_OUT with a reason)`,
+    );
+  }
 }
 
 /* ── report ───────────────────────────────────────────────────────────── */
