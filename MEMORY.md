@@ -190,6 +190,12 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — Mohammad Roshan carries his IAS suffix
+
+`Mohammad Roshan` → `Mohammad Roshan, IAS` in `content/officials.ts`, matching
+Rohit Singh, IAS in the same row. It flows to the caption and the portrait's
+alt text from the one field.
+
 ### 2026-09-25 — "Where this comes from" off the About page
 
 Removed the two provenance columns; kept the contact block beneath them and

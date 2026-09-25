@@ -92,7 +92,7 @@ export const STATE_OFFICIALS: Official[] = [
 export const DISTRICT_OFFICIALS: Official[] = [
   {
     slug: "mohammad-roshan",
-    name: "Mohammad Roshan",
+    name: "Mohammad Roshan, IAS",
     role: "Deputy Commissioner",
     // DTDC is left unexpanded on purpose: the source does not say what it
     // stands for and guessing at the name of a statutory committee on a
