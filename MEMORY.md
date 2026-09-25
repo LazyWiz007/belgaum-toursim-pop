@@ -201,6 +201,74 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-26 — Code review of the i18n work: one real bug, two new guards
+
+Reviewed all 10 i18n commits. Four commits of fixes (`c016663`..`2814af3`).
+
+**The one real bug — `npm run translate` would have crashed every Plan page in
+Kannada.** Its `nest` did not know about arrays, so it rebuilt every list
+message as `{"0": …, "1": …}` instead of `[…]`. `t.raw()` would then hand a
+component an object and `.map()` would throw — the Plan pages' `confirm`
+bullets, the heritage script lines, the guide's contents.
+
+It hid for two compounding reasons, both worth remembering: the script has
+**never been able to run** (Cloud Translation is not enabled on the key), so
+nothing exercised it; and the round-trip test written when it was retargeted
+passed because **the catalogue had no arrays yet** — they arrived two commits
+later with the Plan pages. A test that passes before the feature it guards
+exists is not a test.
+
+`flatten`/`nest` were also duplicated across `translate.mjs` and
+`check-i18n.mjs`, and the two copies disagreed about exactly this case. Now one
+`scripts/lib/message-tree.mjs`.
+
+**Two guards added, both fault-injected:**
+- **Check 6** — `message-tree.mjs` must round-trip `en.json`. Restoring the
+  array-blind `nest` fails the build.
+- **Check 7** — every page and layout under `app/[locale]/` must call
+  `enterLocale`. The "page with no i18n silently loses its static prerender"
+  trap was documented in three places and enforced nowhere, and it has no
+  visible symptom. `not-found.tsx` and the `[...rest]` catch-all opt out with
+  stated reasons.
+
+**`lib/messages.ts`** replaces four blind `as string[]` casts on list messages
+with `messageList(raw, key)`, which throws naming the key. A blind cast turns a
+deformed catalogue into `.map is not a function` from inside a component,
+identifying neither the key nor the file. It throws rather than degrading: these
+lists are the department's outstanding questions, and rendering nothing where a
+list of commitments belongs is worse than failing the build.
+
+**Comments that had gone stale or were overclaiming.** `content/plan.ts` still
+said "every dynasty and date below is drawn from [the PDF]" after those
+sentences moved to `heritage.teaser.body` — load-bearing provenance pointing at
+nothing. It now names the keys and says not to edit them without re-checking the
+source; JSON cannot hold that note, so it has to live beside the data. And
+`i18n/params.ts` claimed a page "cannot read its locale without declaring it",
+which was simply untrue until check 7 made it so.
+
+**Catalogue duplication, reviewed and mostly kept.** 23 strings appear under
+more than one key. Only one was real: all five `planPages.*.eyebrow` held
+"Plan Your Trip", one section label wearing five keys. The rest — "Events" as
+`nav.events`, `footer.events`, `events.title`, `search.groupEvents` — are the
+same English word in different UI roles, and a Kannada translator may want a nav
+label to read differently from a page heading. Collapsing them would save lines
+and cost the translation its freedom.
+
+**Client payload, measured properly:** 9.5 KB of the 33.2 KB catalogue reaches
+the browser (29%), of which `mediaAlt` is 2.4 KB — the cost of `Frame` being
+compiled into the client bundle by its four client callers. Net 23.7 KB of JSON
+stays server-side on every page.
+
+**Hygiene:** `next build` **appends its dist directory's types to
+`tsconfig.json`**, so each throwaway measurement build (`.next-kn`,
+`.next-nopick`) left a dead `include` entry. Removed, and `.gitignore` now
+covers `.next-*/` with that side effect written down beside it.
+
+Verified after every fix: tsc clean, eslint 0, `check:i18n` PASS (all 7),
+`check:corpus` PASS on the unchanged golden hash, 145 pages, 141 prerendered
+files, sitemap byte-identical at 140 URLs, and every list message still
+rendering.
+
 ### 2026-09-25 — i18n finished: next-intl is the only string system
 
 **8 commits on `next-intl-foundation`, `bebeefd`..`342ad19`.** The earlier
@@ -1696,6 +1764,9 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 | 2026-09-25 | next-intl adopted: `app/[locale]/` + middleware, **en only**, as-needed prefixes | The i18n foundation the user asked for. One locale means the same 145 URLs and zero visible change, but the tree is shaped for `/kn`. Most of the original Phase 2 list is now *done* — the `ui-strings` merge, hreflang, locale-aware canonicals and the sitemap loop all shipped 2026-09-25 and were tested with `kn` switched on. What is left is genuinely only: add `"kn"` to `routing.locales`, and supply a reviewed `messages/kn.json`. Kannada stays gated on real content. |
 | 2026-09-25 | ~~`LanguageProvider` + `content/ui-strings.ts` stay until Phase 2~~ **Superseded the same day: both deleted.** | Two string systems in one render was a bug in waiting, not just duplication — they contended over `<html lang>`, and 11 strings existed twice. The user's call: one mechanism, no legacy baggage. The EN/ಕನ್ನಡ toggle went with them; its 23 Kannada strings are kept, unshipped, in `messages/kn.partial.json`. |
 | 2026-09-25 | `[locale]` + middleware over route groups, accepting the no-JS 404 limitation | Route groups (the reverted 2026-09-23 architecture) render full-HTML 404s with no middleware, but forfeit next-intl's typed navigation. User chose the canonical next-intl structure; the cost is that 404 bodies are flight-payload-only for no-JS visitors (open Next.js bug with middleware rewrites). Status 404 + `noindex` are unaffected. |
+| 2026-09-26 | List messages are read through `messageList()`, never a bare `as string[]` | A blind cast on `t.raw()` turns a deformed catalogue into `.map is not a function` thrown from inside a component, naming neither the key nor the file. The checked version names the key. It throws rather than rendering nothing, because the lists are the department's outstanding questions. |
+| 2026-09-26 | `flatten`/`nest` live in one place (`scripts/lib/message-tree.mjs`), with a round-trip assertion | Two copies existed and disagreed about arrays, which is how `npm run translate` came to rebuild every list as an object. A list is one leaf for key lookup but many strings for translation; that distinction is now stated once. |
+| 2026-09-26 | `enterLocale` in every route file is **enforced**, not conventional (check 7) | The prerender loss it prevents has no visible symptom — the build reports the page generated and serves it on demand. A comment had asserted the invariant was structural; it was not. |
 | 2026-09-25 | **next-intl is the only translation mechanism**; `content/*.ts` holds data only | The user's explicit instruction — "one way to do translation, no legacy baggage". The dividing line that survives it: strings the site authors live in `messages/*.json`; slugs, hrefs, media refs, numbers, dates, contacts and the department's own sourced text stay data. Department destination text is not an exception to "one system" — it is not interface copy at all, and its Kannada has to come from the department. |
 | 2026-09-25 | `params.locale` typed `string`, narrowed in `i18n/params.ts` — never `Locale` at the boundary | Next generates a props type per route where `params` is `Promise<{ locale: string }>`. Declaring `Locale` is narrower than that contract and fails the build's own validator. Narrow once, inside `enterLocale`/`localeOf`, and 404 on an unknown locale rather than falling back to English (which would be a soft 404). |
 | 2026-09-25 | `setRequestLocale` is called *inside* `enterLocale`, not by each page | A page that initialises no i18n silently loses its static prerender while the build still reports it generated. Hiding the call would normally be wrong, but here it means a page cannot read its locale without declaring it, so the trap cannot be re-entered by omission. |
