@@ -1,4 +1,5 @@
-import type { Destination } from "@/content/destinations";
+import Link from "next/link";
+import { talukSlug, type Destination } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
 import { Pattern, MOTIF_CYCLE } from "@/components/ornament/Pattern";
 import { distanceHint } from "@/lib/relations";
@@ -43,6 +44,39 @@ export function DestinationHero({ destination: d }: { destination: Destination }
 
       <div className="relative mx-auto flex max-w-[1600px] flex-col gap-10 px-4 pb-16 pt-40 sm:px-8 sm:pb-20 sm:pt-48 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
+          {/* The way out, where the reader actually lands.
+ 
+              A breadcrumb already sits further down the page, but this hero
+              is full-bleed with `pt-40`, so on arrival there is nothing
+              visible to leave by — you have to scroll past the photograph to
+              find it. This is the same destination, put where it is needed.
+ 
+              A real link, not `history.back()`: it works when the page was
+              opened cold from search or a shared URL, it can be
+              middle-clicked, and a crawler can follow it. `back()` on a
+              first page view leaves the site entirely. */}
+          <Link
+            href={d.taluk ? `/explore/taluk/${talukSlug(d.taluk)}` : "/explore"}
+            className="group -ml-1 mb-6 inline-flex min-h-11 items-center gap-2.5 pr-2
+                       text-ivory/85 transition-colors duration-500 hover:text-warm"
+            style={{ textShadow: d.media ? "0 1px 14px rgba(10,24,17,0.9)" : undefined }}
+          >
+            <svg
+              width="15"
+              height="10"
+              viewBox="0 0 15 10"
+              fill="none"
+              aria-hidden="true"
+              className="shrink-0 transition-transform duration-500 group-hover:-translate-x-1"
+              style={{ transitionTimingFunction: "var(--ease-cine)" }}
+            >
+              <path d="M5 1L1 5l4 4M1 5h13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+            <span className="label">
+              {d.taluk ? `Back to ${d.taluk} taluk` : "Back to all places"}
+            </span>
+          </Link>
+
           <p className="label text-warm">
             {d.taluk ? `${d.taluk} Taluk` : "Belagavi District"}
             {d.officialCategory ? ` · ${d.officialCategory}` : ""}

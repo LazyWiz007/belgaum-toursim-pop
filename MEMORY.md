@@ -190,6 +190,28 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-25 — A back link on every destination page
+
+Landing on a place from a taluk listing, there was no visible way out. A
+breadcrumb existed, but the hero is full-bleed with `pt-40`, so it sat below
+the fold — you had to scroll past the photograph to find the way back.
+
+`DestinationHero` now opens with **"← Back to <Taluk> taluk"**, or "Back to
+all places" for the seven destinations with no taluk. 44px target, ivory over
+both the photographic and the forest ground.
+
+**A real `<Link>`, not `history.back()`.** `back()` is wrong on a page opened
+cold — from search, or a shared URL — where it leaves the site entirely, and
+it cannot be middle-clicked or followed by a crawler. The taluk is a fact
+about the place, so the destination is always known without needing history.
+
+The breadcrumb below stays: it carries the "Explore" level too, and serves
+orientation while reading rather than escape on arrival.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS. All
+**111** destination pages carry it. On mobile it clears the header at 44px
+with no overflow; the no-taluk case resolves to `/explore`.
+
 ### 2026-09-25 — Mohammad Roshan carries his IAS suffix
 
 `Mohammad Roshan` → `Mohammad Roshan, IAS` in `content/officials.ts`, matching
