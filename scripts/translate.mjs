@@ -70,7 +70,19 @@ const TARGET_NAME = "Kannada";
  * all of `filters.*` together reads as a set rather than as 17 orphans.
  */
 const BATCH = 40;
-const MAX_TOKENS = 8192;
+
+/*
+ * Output ceiling per request.
+ *
+ * Generous on purpose. The worst batch is ~3,000 characters of English, and
+ * Kannada tokenises far more heavily than Latin script — an Indic codepoint can
+ * cost a token on its own — so the reply plus its JSON scaffolding, confidences
+ * and notes can run several times the input. At 8192 the longest batches
+ * (`about`, `plan`, `planPages`) sat close enough to the ceiling that a
+ * truncated reply was a real risk, and a truncated reply is invalid JSON: the
+ * batch would fail for a reason that looked like a parse bug.
+ */
+const MAX_TOKENS = 16384;
 
 const REDO = process.argv.includes("--all");
 const DRY = process.argv.includes("--dry");
@@ -213,6 +225,14 @@ async function translateBatch(client, chunk) {
     ],
   });
 
+  // Say so plainly. Truncation otherwise surfaces as "did not return JSON",
+  // which sends you looking for a parsing bug instead of raising the ceiling.
+  if (message.stop_reason === "max_tokens") {
+    throw new Error(
+      `Reply hit max_tokens (${MAX_TOKENS}) and is truncated. Lower BATCH or raise MAX_TOKENS.`,
+    );
+  }
+
   const text = message.content
     .filter((b) => b.type === "text")
     .map((b) => b.text)
@@ -313,7 +333,26 @@ async function main() {
 
   for (let i = 0; i < todo.length; i += BATCH) {
     const chunk = todo.slice(i, i + BATCH);
-    const { translations, usage } = await translateBatch(client, chunk);
+
+    /*
+     * One bad batch must not cost the other eleven.
+     *
+     * Everything already translated is on disk (written after each batch), so
+     * the useful behaviour on a failure is to record which strings were lost,
+     * carry on, and let a re-run pick them up — the cache means only the
+     * missing ones are paid for again. Aborting here would strand the rest of
+     * the catalogue for a single malformed reply.
+     */
+    let translations;
+    let usage;
+    try {
+      ({ translations, usage } = await translateBatch(client, chunk));
+    } catch (err) {
+      for (const c of chunk) suspect.push([c.key, `batch failed: ${err.message}`]);
+      process.stdout.write(`  ${Math.min(i + BATCH, todo.length)}/${todo.length} — batch failed\n`);
+      continue;
+    }
+
     cacheWrite += usage.cache_creation_input_tokens ?? 0;
     cacheRead += usage.cache_read_input_tokens ?? 0;
     outTokens += usage.output_tokens ?? 0;
