@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 import { EVENTS } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 import { alternates } from "@/lib/canonical";
@@ -76,17 +75,6 @@ export default async function EventsPage({
               </li>
             ))}
           </ul>
-
-          <div className="mt-20">
-            <ToBeConfirmed
-              items={[
-                t("tbcProgramme"),
-                t("tbcRajyotsava"),
-                t("tbcJatra"),
-                t("tbcOtherEvents"),
-              ]}
-            />
-          </div>
 
           <VineDivider className="mt-24" />
         </div>

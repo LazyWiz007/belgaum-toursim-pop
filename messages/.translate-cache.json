@@ -257,7 +257,7 @@
     "about.publishedFor": {
       "hash": "081a372dd98a",
       "en": "This site is published for the {department}.",
-      "kn": "ಈ ತಾಣವನ್ನು {department} ಗಾಗಿ ಪ್ರಕಟಿಸಲಾಗಿದೆ.",
+      "kn": "ಈ ಜಾಲತಾಣವನ್ನು {department} ಗಾಗಿ ಪ್ರಕಟಿಸಲಾಗಿದೆ.",
       "machine": true,
       "confidence": "high"
     },
@@ -604,9 +604,9 @@
       "confidence": "high"
     },
     "categories.temples": {
-      "hash": "4ec77ede7887",
-      "en": "Temples",
-      "kn": "ದೇವಾಲಯಗಳು",
+      "hash": "9c809148f710",
+      "en": "Religious Places",
+      "kn": "ಧಾರ್ಮಿಕ ಸ್ಥಳಗಳು",
       "machine": true,
       "confidence": "high"
     },
@@ -3358,6 +3358,66 @@
       "hash": "8d5a43816386",
       "en": "{count} {count, plural, one{place} other{places}} the department records here.",
       "kn": "{count} {count, plural, one{ಸ್ಥಳವನ್ನು} other{ಸ್ಥಳಗಳನ್ನು}} ಇಲಾಖೆ ಇಲ್ಲಿ ದಾಖಲಿಸಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.publisherH2": {
+      "hash": "9d67c768ae65",
+      "en": "Who publishes<em> this site</em>",
+      "kn": "<em>ಈ ಜಾಲತಾಣವನ್ನು</em> ಪ್ರಕಟಿಸುವವರು ಯಾರು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada word order places the <em>-wrapped object first; the tag still surrounds 'this site'."
+    },
+    "explore.backToAll": {
+      "hash": "cc29883e97ac",
+      "en": "Back to all places",
+      "kn": "ಎಲ್ಲಾ ಸ್ಥಳಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.backToTaluk": {
+      "hash": "8ccfe6062e5a",
+      "en": "Back to {taluk} taluk",
+      "kn": "{taluk} ತಾಲ್ಲೂಕಿಗೆ ಹಿಂತಿರುಗಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "films.headingA": {
+      "hash": "bddf32be9c99",
+      "en": "See the district",
+      "kn": "ಜಿಲ್ಲೆಯನ್ನು ನೋಡಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Part of a two-line heading; in natural Kannada the 'on film' phrase would precede the verb, so the split reads slightly inverted."
+    },
+    "films.headingB": {
+      "hash": "cdc4f0704cc4",
+      "en": "on film",
+      "kn": "ಚಿತ್ರರೂಪದಲ್ಲಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Second line of a split heading; kept short to match layout."
+    },
+    "films.kicker": {
+      "hash": "1fbd37a7efe7",
+      "en": "From the department’s channel",
+      "kn": "ಇಲಾಖೆಯ ಚಾನೆಲ್‌ನಿಂದ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "films.onFilm": {
+      "hash": "5afee789f0ce",
+      "en": "On film",
+      "kn": "ಚಿತ್ರರೂಪದಲ್ಲಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "No settled Kannada term for 'on film' as a label; 'ಚಿತ್ರರೂಪದಲ್ಲಿ' chosen for brevity."
+    },
+    "films.subscribe": {
+      "hash": "be58c4753272",
+      "en": "Subscribe on YouTube",
+      "kn": "YouTube ನಲ್ಲಿ ಚಂದಾದಾರರಾಗಿ",
       "machine": true,
       "confidence": "high"
     }

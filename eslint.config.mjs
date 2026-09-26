@@ -32,6 +32,8 @@ const eslintConfig = [
       "components/site/Footer.tsx",
       "components/ornament/Pattern.tsx",
       "components/about/Portrait.tsx",
+      "components/video/VideoCarousel.tsx",
+      "components/video/DestinationFilm.tsx",
     ],
     rules: { "@next/next/no-img-element": "off" },
   },

@@ -13,6 +13,8 @@ import { DestinationCard } from "@/components/explore/DestinationCard";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 import { alternates } from "@/lib/canonical";
 import { EnglishContentNotice } from "@/components/site/EnglishContentNotice";
+import { videoFor } from "@/content/videos";
+import { DestinationFilm } from "@/components/video/DestinationFilm";
 
 /**
  * One destination.
@@ -81,6 +83,7 @@ export default async function DestinationPage({
   const alsoHere = sameTaluk(d);
   const talukTotal = d.taluk ? byTaluk(d.taluk).length : 0;
   const rank = visitorRank(d);
+  const video = videoFor(slug);
 
   /**
    * Structured data. `geo` is published ONLY for a real point.
@@ -140,11 +143,12 @@ export default async function DestinationPage({
               <p className="mt-3 leading-relaxed text-charcoal/80">
                 {t("notInListBody")}
               </p>
-              {d.todo && (
-                <p className="mt-3 text-[0.9375rem] italic leading-relaxed text-moss">
-                  {t("todoTemplate", { todo: d.todo })}
-                </p>
-              )}
+              {/* `d.todo` is NOT rendered. The paragraph above is the part a
+                  visitor needs — this place is outside the official list, so
+                  treat the description as limited. `todo` is our own note of
+                  what to ask the department ("confirm name and location"),
+                  which is an internal ticket and read as one. Kept in the
+                  data as the record; see `content/destinations.ts`. */}
             </div>
           )}
 
@@ -258,6 +262,13 @@ export default async function DestinationPage({
               </p>
             </div>
           )}
+
+          {/* ── The department's film, where there is one ────────────────
+              Only 8 of the channel's 52 videos are mapped to a destination,
+              because only 8 matched a name or alias outright. The rest wait
+              on the department's confirmation rather than a guess — see
+              `content/videos.ts`. */}
+          {video && <DestinationFilm video={video} />}
 
           {/* ── Visitor rank ─────────────────────────────────────────────
               Real, sourced, comparative, and available nowhere else. */}

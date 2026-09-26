@@ -408,6 +408,296 @@ Verified after every fix: tsc clean, eslint 0, `check:i18n` PASS (all 7),
 files, sitemap byte-identical at 140 URLs, and every list message still
 rendering.
 
+### 2026-09-25 — Geetha Kaulagi has her photograph
+
+Supplied the same day the monogram went in, so it is already gone. Cropped
+from a 1221×1289 portrait to 230px — the same size as `rohit-singh`, and
+2.6× at the 88px render, so she is among the sharp ones rather than the soft
+ones.
+
+The crop was set by rendering four framings beside Mohammad Roshan and
+matching the scale, then widened once (760px → 840px of source) because the
+first pass sat tighter on the face than the two men either side of her.
+
+**The monogram fallback stays in `Portrait`.** It is unused today, but the
+next appointment will very likely arrive without a photograph too, and
+rebuilding it then would be silly. `photo?: false` remains in the type.
+
+Every portrait file is now referenced and every reference has a file — six
+each, none orphaned.
+
+Still open: proper portraits for **Dr. G. Parameshwara** and **K. J. George**,
+who remain at 98px from the ministers banner.
+
+### 2026-09-25 — A back link on every destination page
+
+Landing on a place from a taluk listing, there was no visible way out. A
+breadcrumb existed, but the hero is full-bleed with `pt-40`, so it sat below
+the fold — you had to scroll past the photograph to find the way back.
+
+`DestinationHero` now opens with **"← Back to <Taluk> taluk"**, or "Back to
+all places" for the seven destinations with no taluk. 44px target, ivory over
+both the photographic and the forest ground.
+
+**A real `<Link>`, not `history.back()`.** `back()` is wrong on a page opened
+cold — from search, or a shared URL — where it leaves the site entirely, and
+it cannot be middle-clicked or followed by a crawler. The taluk is a fact
+about the place, so the destination is always known without needing history.
+
+The breadcrumb below stays: it carries the "Explore" level too, and serves
+orientation while reading rather than escape on arrival.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS. All
+**111** destination pages carry it. On mobile it clears the header at 44px
+with no overflow; the no-taluk case resolves to `/explore`.
+
+### 2026-09-25 — Mohammad Roshan carries his IAS suffix
+
+`Mohammad Roshan` → `Mohammad Roshan, IAS` in `content/officials.ts`, matching
+Rohit Singh, IAS in the same row. It flows to the caption and the portrait's
+alt text from the one field.
+
+### 2026-09-25 — "Where this comes from" off the About page
+
+Removed the two provenance columns; kept the contact block beneath them and
+renamed the section "Who publishes this site". See the Decision Log.
+
+Cleared four unused computations and two imports the block had needed, and a
+"Browse all 111 places" link the earlier counts sweep missed — so `/about`
+now has no place counts at all.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+"Where this", "The source" and "What it does not contain" all gone from the
+prerendered page; contact details, the department links and the source
+attribution all still there.
+
+### 2026-09-25 — The "to be confirmed" block comes off the public site
+
+Removed from `/heritage`, `/about`, `/stories`, `/events`, each event page,
+every `/plan/*` page and the weekend itinerary — eight places — and the
+component deleted. The per-destination `todo` line went with it.
+
+The `confirm` and `todo` data stays, annotated as no longer rendered: it is
+the brief for what the department still owes us, and losing it would lose the
+record. See the Decision Log for what was kept and why.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+**"confirmed with the Department" now appears on zero prerendered pages**,
+down from 11. The nine remaining "to be confirmed" strings are event dates,
+which is ordinary public copy.
+
+### 2026-09-25 — "Temples" is now "Religious Places"
+
+Category 03 renamed. The label only — **`id` stays `"temples"`**, because it
+is the value in `?category=temples`, in the grid's `data-category`, and in
+any filter link already shared. Renaming the key to match the label would
+break those and buy nothing; the label is what a visitor reads, the id is a
+key.
+
+The name is also more accurate: the 76 places in that bucket include dargas,
+basadis, mutts and a church, not only temples.
+
+**The corpus guard earned its keep.** `lib/corpus.ts` prints the category
+labels into the assistant's reference, so the rename changed the corpus and
+`check:corpus` failed with the old golden hash — exactly what it is for.
+`GOLDEN_SHA256` updated to
+`d5f705e8355b01a617837af40c0a76273f34906ee5c8ec91f655de7963c8e86f`, with the
+reason recorded beside it. One prompt-cache miss, then it warms again.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS. In
+the browser the control reads "03 Religious Places", the filter still returns
+76 places, and the URL is still `?category=temples`.
+
+### 2026-09-25 — Geetha Kaulagi replaces Soumya Bapat; Sadashiv Badiger removed
+
+The district row is now Mohammad Roshan, **Geetha Kaulagi** (Joint Director,
+Tourism Department, Belagavi Div.) and Rohit Singh. Both removed portraits
+are deleted, not just unlinked.
+
+**No photograph was supplied for Geetha Kaulagi**, so `Portrait` gained a
+fallback: `photo: false` renders a monogram — her initials in a sandstone
+circle — instead of the image. A stock silhouette or a borrowed face would
+both be worse; the monogram holds the row's rhythm and is honest about what
+we have. Drop a `geetha-kaulagi.webp` in and remove the flag when one
+arrives; it is in Open Questions.
+
+**This settles the duplicate Deputy Director.** Badiger and Rohit Singh both
+read "Deputy Director / Tourism Department, Belagavi", which was flagged on
+2026-09-25 as more likely a succession recorded by halves than two concurrent
+posts. The client removing Badiger confirms it. That open question is closed
+and the note in `content/officials.ts` updated to say so.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+Geetha Kaulagi and her "GK" monogram are in the prerendered `/about`; both
+old names gone; the five portrait references all have files and no file is
+orphaned.
+
+### 2026-09-25 — The state ministers are replaced
+
+The row was out of date. Now, from a banner the client supplied
+(`public/brand/Ministers 2026.webp`):
+
+- **D.K Shivakumar** — Hon'ble Chief Minister (was Deputy)
+- **Dr. G. Parameshwara** — Hon'ble Deputy Chief Minister (new)
+- **K. J. George** — Hon'ble Minister for Energy and Tourism (new)
+
+Out: **Siddaramaiah** (was Chief Minister), **H.K Patil** (was Tourism), and
+**Satish Jarkiholi**. Their portrait files are deleted, not just unlinked.
+
+⚠️ **Dropping Satish Jarkiholi was a judgement call, not an instruction.** He
+held a DISTRICT post — In-charge Minister for Belagavi — and the banner lists
+only the three state ministers, so there was nothing to update him from.
+Leaving one stale entry beside three fresh ones is the worse error on a
+government page, so he came out. Raised with the client; in Open Questions.
+
+Shivakumar keeps his existing 152px portrait from the first composite rather
+than the new banner's — compared side by side, the old crop is sharper and
+better framed. The two new portraits are **98px**, cut from a 2000×165
+banner: against an 88px render that is **1.1×**, effectively no retina
+resolution and visibly softer than the rest of the row. Upscaling would not
+help. Added to Open Questions.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS. All
+three new names in the prerendered `/about`; all three old names gone; seven
+portraits referenced and no dead references to the deleted files.
+
+### 2026-09-25 — The films move up, below Heritage
+
+The video carousel now sits straight after Heritage ("A meeting point of
+empires and cultures") rather than last on the page. The films are the
+district's history and landscape on screen, so they read as a continuation of
+that section rather than as an appendix below the footer links.
+
+It also fixes something that was wrong at the bottom: the carousel is
+`bg-forest` and so is the footer, so as the last section it ran straight into
+the footer with no visual break. The order is now ivory → forest → ivory,
+which is the page's existing rhythm.
+
+Renamed the heading while moving it. It was "See the district / **before you
+go**", and Publications two sections down is "Read the district / **before
+you go**" — the same construction twice on one page reads as a template. The
+films are now "See the district / on film".
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+Section order in the browser: Hero, Top Experiences, Plan, Heritage, Films,
+Events, Publications — alternating forest and ivory throughout.
+
+### 2026-09-25 — Favicon, and the department's YouTube channel
+
+**Favicon.** The client's `favicon_io` set (the state emblem, matching the new
+masthead) is installed via Next's App Router conventions: `app/favicon.ico`,
+`app/icon.png`, `app/apple-icon.png`. The 512px icon was 304 KB and is now
+79 KB; apple-touch 54 KB → 16 KB.
+
+The generator's `site.webmanifest` was **not** shipped — empty `name` and
+`short_name` (an installed icon with no label) and `#ffffff` for both colours,
+which is not this palette. Replaced with `app/manifest.ts`: real name,
+forest `theme_color`, ivory background.
+
+**YouTube.** Scraped `@BelagaviTourismofficial` — all **52** videos. The
+channel page only renders 30, so the rest came through the innertube
+continuation API. YouTube has moved from `videoRenderer` to
+`lockupViewModel`; a parser looking for the old shape finds zero videos and
+reports success.
+
+**Homepage carousel** (`components/video/VideoCarousel.tsx`), last section
+before the footer, with the subscribe call to action. 38 cards — one per
+place, re-uploads excluded.
+
+Two deliberate choices, both about not leaking visitors to Google:
+
+- **No embeds.** An iframe per card loads YouTube's player and cookies for
+  everyone who scrolls past, on a government homepage, before anyone has
+  chosen to watch. Each card is a plain link.
+- **Thumbnails are our own copies** in `public/media/video/`, not hotlinked
+  from `i.ytimg.com`, for the same reason. 52 at 640×360 = 1.6 MB, lazy.
+
+Scroll-snap, not a JS carousel: the row is a real scrolling list, so trackpad,
+touch, scrollbar and keyboard all work without us writing them. The arrows
+only nudge `scrollLeft`, and are `aria-hidden` — a keyboard user reaches the
+same links by tabbing.
+
+**Only 8 of 52 are linked to a destination, and that is the point.** See Open
+Questions. A fuzzy matcher was written and thrown away: it matched "Chachadi
+Fort" to Adi because "adi" is inside "Chachadi", and "Shri Mayakka Devi
+Temple" to "Sri Mavuli Devi Temple, Kankumbi" at 107 against a runner-up of 17
+— a six-fold lead and still wrong. `scripts/match-youtube.mts` now accepts
+**only** an exact name or an exact alias phrase; fuzzy runs but is advisory,
+written to `content/youtube-review.json` for the department.
+
+Alias matching is by PHRASE, not by word: `alt` holds "yellur gadh yellur
+fort", and splitting on spaces would index "fort" alone, matching every fort
+in the district.
+
+Verified: 149 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+Homepage ships 38 cards, the subscribe link, **no `<iframe>` and no
+`i.ytimg.com`**; the film block appears on kittur-fort, halasi and hidkal-dam;
+favicon, icon, apple-icon and manifest all serve 200.
+
+### 2026-09-25 — Ask Belagavi answers in blocks, with the numbers picked out
+
+The assistant was replying in long unbroken paragraphs. Two causes, both fixed.
+
+**The prompt was asking for it.** "How to answer" literally said *"Use plain
+prose … otherwise write sentences."* Replaced with a **Shape** section: lead
+with one sentence, never a paragraph over three sentences, anything that is a
+list goes in a list, blank line between blocks, ~150 words (250 for a full
+itinerary). Plus a **What to put in bold** section — bold is for place names
+heading a list item and for stage headings (`**Morning**`, `**Day 2**`), and
+for nothing else, because bolding a whole sentence bolds nothing.
+
+**The renderer could not express structure.** `RichText` only did links, bold
+and `<br>` — a list arrived as prose no matter how the model wrote it. It now
+parses blocks: `- `, `* `, `•` and `1.` become a real `<ul>` with the site's
+turmeric rule as the marker, blank lines separate paragraphs.
+
+**Distances and times are highlighted automatically**, in a gold chip. Done in
+the renderer, not by asking the model to bold them — the model is inconsistent
+about it, and the prompt now explicitly tells it *not* to, so the two do not
+fight. The regex is deliberately narrow (km / kilometres / hours / minutes and
+their short forms, including ranges like "40–60 minutes"). Bare `m` for metres
+is excluded — it fires inside ordinary words. Visitor counts and years are
+excluded too: if everything is highlighted, nothing is.
+
+Link labels are not run through bold or highlight — a gold chip inside an
+underlined link reads as two controls stacked.
+
+**The message container had to stop being a `<p>`.** A `<ul>` inside a `<p>`
+is invalid; the browser closes the paragraph early and React reports a
+hydration mismatch. It is a `<div>` now, carrying the same typography.
+
+Verified live against the real API, not a mock: one question produced 3
+lists / 8 items / 18 bold runs, and 13 highlighted measurements — "60
+minutes", "48 km", "5 hours", "20 km", "25 minutes" — with nothing else
+caught. 145 pages build, `tsc` and `eslint` clean, `check:corpus` PASS.
+
+### 2026-09-25 — Rohit Singh, IAS added to the district group
+
+Eighth office-holder on `/about`, in "District Administration and Tourism
+Department, Belagavi", from `public/brand/Rohit singh.jpeg`. The group is now
+four, which fills the row.
+
+The source is an 800×800 full-length office portrait, not a head-and-shoulders
+circle like the other seven. Cropped to 230×230 centred on (400, 475) —
+picked by rendering four framings beside an existing portrait and matching
+the scale, rather than guessing a box. At 230px it is the sharpest of the
+eight (2.6× at the 88px display size) and the only one not limited by the
+composite's 152px circles. Same circular alpha mask; corner alpha 0, centre
+255.
+
+⚠️ **Two entries now read "Deputy Director / Tourism Department, Belagavi"** —
+Sadashiv Badiger and Rohit Singh. Added exactly as instructed and NOT
+reconciled: that duplication is usually the shape of a succession recorded by
+halves, or of two posts whose designations differ. Raised with the client and
+recorded in Open Questions and in `content/officials.ts`.
+
+Note for later: the portrait files are deliberately **not** all one pixel
+size. Every one is square, and the tag's `width`/`height` are an aspect-ratio
+hint for layout stability, not a rendered size.
+
+Verified: `tsc` clean, `eslint` clean, 145 pages build, `check:corpus` PASS.
+All four district names in the prerendered `/about`, eight portraits
+referenced, all eight fetch 200 at their stated dimensions.
 ### 2026-09-25 — i18n finished: next-intl is the only string system
 
 **8 commits on `next-intl-foundation`, `bebeefd`..`342ad19`.** The earlier
@@ -1898,6 +2188,82 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 
 ## Decision Log
 
+### 2026-09-25 — "Where this comes from" removed from /about
+
+The provenance block — "The source" and "What it does not contain" — is gone.
+Same reasoning as the "to be confirmed" block removed the same day: it was
+written for an internal reader, cataloguing the gaps in the department's 2024
+list (no hours, no fees, a reliable coordinate for 89 of 111, 108 of 111
+photographed), and on a public site that reads as a list of our own
+shortcomings rather than as candour.
+
+What stayed, in the same section: the department's and the district office's
+contact details. That is what a visitor came for. The section heading is now
+"Who publishes this site".
+
+**Provenance is not lost.** The source line under the district story still
+names the document — *List of Tourist Places, Belagavi District, January to
+December 2024* — and the date it was read, and the footer carries the same
+attribution on every page. A government site should credit its source; it
+does not need to publish an audit of it.
+
+Removing the block also cleared the last stray place counts on `/about`
+(101, 111, 89, 108) and a "Browse all 111 places" link that the earlier
+counts sweep had missed.
+
+
+### 2026-09-25 — "To be confirmed with the Department" removed: site is public
+
+The `ToBeConfirmed` aside is deleted and gone from all eight pages that
+carried it, along with the per-destination `todo` line.
+
+It was a deliberate design decision, recorded as such: the department's 2024
+list has no opening hours, fees, timetables or festival dates, nothing may be
+invented (CLAUDE.md §3), and the block said plainly what was missing and what
+we had asked for. **Superseded.** The site is now open to the public, and a
+published list of open questions to a government department reads as an
+internal ticket that escaped, not as candour.
+
+**The data is kept, and that is the point.** `confirm` in
+`content/plan-pages.ts` and `todo` in the destination records both stay,
+annotated as no longer rendered. They are the brief for what is still missing
+from the department, and deleting them would lose the record along with the
+display.
+
+**Not removed, and deliberately:** two pieces of event copy that also read
+"to be confirmed" — `dateNote` on Kannada Rajyotsava ("Statewide date —
+district programme to be confirmed") and the "Dates to be confirmed" fallback
+where an event has no date. Those are ordinary public listing language about
+a date that genuinely is not fixed. The alternatives are to show nothing or
+to invent a date, and both are worse.
+
+Also kept: the "Not in the department's list" note on the five destinations
+outside the official list. That tells a visitor the description is limited,
+which is for them, not for us.
+
+
+### 2026-09-25 — Utility strip above the header: built, then rejected
+
+A fixed strip above the header — office phone and email on the left, a
+turmeric **Contribute** tab flush right — was asked for, built, shipped in
+`34bfe2f`, and reverted in the next commit. The client did not like it.
+
+**Do not re-propose it.** If it is ever wanted again, the working version is
+recoverable with `git revert` of the revert; it is not lost.
+
+What it cost, for the record: the header had to stop being a single element.
+A second `fixed top-0` bar would need the header to carry a hard-coded `top`
+offset equal to the strip's height, which breaks with the font size, the
+padding or the reader's text-size setting — so the strip went *inside* the
+header, and the background, border and hero scrim moved onto an inner
+wrapper. That restructuring is what the revert undoes; the header is a single
+fixed element again.
+
+The contact details are unaffected — they were already in the footer, from
+`DISTRICT_OFFICE`, and still are. Contribute is still in the footer's
+statutory row.
+
+
 | Date | Decision | Reasoning |
 |------|----------|-----------|
 | 2026-09-25 | next-intl adopted: `app/[locale]/` + middleware, **en only**, as-needed prefixes | The i18n foundation the user asked for. One locale means the same 145 URLs and zero visible change, but the tree is shaped for `/kn`. Most of the original Phase 2 list is now *done* — the `ui-strings` merge, hreflang, locale-aware canonicals and the sitemap loop all shipped 2026-09-25 and were tested with `kn` switched on. What is left is genuinely only: add `"kn"` to `routing.locales`, and supply a reviewed `messages/kn.json`. Kannada stays gated on real content. |
@@ -1992,15 +2358,37 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 
 ## Open Questions
 
-- **Confirm the seven office-holders on `/about` before launch, and again at
+- **Confirm 44 of the 52 YouTube videos against their destinations.**
+  `content/youtube-review.json` lists each with the matcher's suggestion and
+  its score. Only 8 matched a name or alias outright and are live; the rest
+  are deliberately unlinked. The suggestions are NOT safe to accept in bulk —
+  several are confidently wrong (Malaprabha Dam→Hidkal Dam, Torgal
+  Fort→Rajahamsagad Fort, Mayakka Devi→Mavuli Devi). Fill `slug` in
+  `content/videos.ts` as each is confirmed.
+- **Nine videos name places that appear to be absent from the department's
+  own 2024 list** — Examba, Rajguru Kalmata, Shanthi Giri, Holeamma,
+  Mahasaheb Darga among them. Worth asking whether the list is incomplete or
+  the videos cover places outside it.
+
+- **Is Satish Jarkiholi still District In-charge Minister for Belagavi?** He
+  was dropped on 2026-09-25 when the state row was replaced, because the
+  banner the client supplied lists only the three state ministers and there
+  was nothing to update a district post from. If the post still exists and is
+  still his, he needs adding back.
+- **Ask for proper portraits of Dr. G. Parameshwara and K. J. George.** Theirs
+  were cut from a 2000×165 banner, so they are 98px against an 88px render —
+  about 1.1×, effectively no retina resolution, and visibly softer than the
+  rest of the row.
+- **Confirm the six office-holders on `/about` before launch, and again at
   every cabinet reshuffle or district posting.** `content/officials.ts` names
   the Chief Minister, Deputy Chief Minister, District In-charge Minister,
   Minister of Tourism, Deputy Commissioner, Joint Director and Deputy
   Director. Nothing in the build will notice when one of them changes, and a
   wrong minister on a government site is not a cosmetic bug. `REVIEWED` in
   that file is the last date a human checked: 2026-09-24.
-- **Ask the department for higher-resolution portraits.** The seven supplied
-  are 152×152, cut from one composite. They render at 88px, so only ~1.7×
+- **Ask the department for higher-resolution portraits.** Six of the eight
+  are 152×152, cut from one composite (`rohit-singh` came separately at
+  800×800 and is fine). They render at 88px, so only ~1.7×
   density — slightly soft on a retina screen, and they cannot be shown larger.
 
 1. **Photography rights** — are all `photos/` assets cleared for public use, and do

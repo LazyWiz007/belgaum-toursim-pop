@@ -1,0 +1,526 @@
+{
+  "matched": [
+    {
+      "id": "s71ubmslBCo",
+      "title": "Hidkal Dam - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Hidkal Dam",
+      "slug": "hidkal-dam",
+      "dest": "Hidkal Dam",
+      "suggestion": "Hidkal Dam",
+      "score": 99.1,
+      "runnerUp": null
+    },
+    {
+      "id": "7unmsOfASYg",
+      "title": "Halasi - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Halasi",
+      "slug": "halasi",
+      "dest": "Halasi",
+      "suggestion": "Halasi",
+      "score": 29.1,
+      "runnerUp": null
+    },
+    {
+      "id": "EoTrS-Ge5bs",
+      "title": "Western Ghats - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Western Ghats",
+      "slug": "western-ghats",
+      "dest": "The Western Ghats",
+      "suggestion": "The Western Ghats",
+      "score": 87.8,
+      "runnerUp": null
+    },
+    {
+      "id": "XPJwzpoziJg",
+      "title": "Kittur fort - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Kittur fort",
+      "slug": "kittur-fort",
+      "dest": "Kittur Fort",
+      "suggestion": "Kittur Fort",
+      "score": 86.4,
+      "runnerUp": "Rajahamsagad Fort (31.5)"
+    },
+    {
+      "id": "rr8sAYKvC6E",
+      "title": "Yellur fort - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Yellur fort",
+      "slug": "rajahamsagad-fort",
+      "dest": "Rajahamsagad Fort",
+      "suggestion": "Rajahamsagad Fort",
+      "score": 97.3,
+      "runnerUp": "Kakati Fort (18.5)"
+    },
+    {
+      "id": "vq56iz4mBvM",
+      "title": "SRI KSHETRA - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "SRI KSHETRA",
+      "slug": "sri-kshetra",
+      "dest": "Sri Kshetra",
+      "suggestion": "Sri Kshetra",
+      "score": 71.5,
+      "runnerUp": "Sri Gangambike Kshetra (63.4)"
+    },
+    {
+      "id": "q9pgHA6oc18",
+      "title": "Kittur fort - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Kittur fort",
+      "slug": "kittur-fort",
+      "dest": "Kittur Fort",
+      "suggestion": "Kittur Fort",
+      "score": 86.4,
+      "runnerUp": "Rajahamsagad Fort (31.5)"
+    },
+    {
+      "id": "T6KtwAHurS8",
+      "title": "Yellur fort - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Yellur fort",
+      "slug": "rajahamsagad-fort",
+      "dest": "Rajahamsagad Fort",
+      "suggestion": "Rajahamsagad Fort",
+      "score": 97.3,
+      "runnerUp": "Kakati Fort (18.5)"
+    }
+  ],
+  "unmatched": [
+    {
+      "id": "tXgEdXg2RT8",
+      "title": "Gokak 1 - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Gokak 1",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Gokak Falls",
+      "score": 42.9,
+      "runnerUp": "Ankalagi (3.2)"
+    },
+    {
+      "id": "FkIjwypBpGE",
+      "title": "Mahasaheb Darga - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Mahasaheb Darga",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Durga Doud",
+      "score": 9.3,
+      "runnerUp": null
+    },
+    {
+      "id": "i65rmoXg7co",
+      "title": "Malaprabha Dam - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Malaprabha Dam",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Hidkal Dam",
+      "score": 24.8,
+      "runnerUp": null
+    },
+    {
+      "id": "makFv4hrINo",
+      "title": "Panchalingeshwara temple - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Panchalingeshwara temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Munavalli Panchalingeshwar Temple",
+      "score": 49.3,
+      "runnerUp": "Kapileshwar Temple (17.3)"
+    },
+    {
+      "id": "s3g3O7yZY58",
+      "title": "Torgal Fort - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Torgal Fort",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Rajahamsagad Fort",
+      "score": 31.5,
+      "runnerUp": "Kakati Fort (18.5)"
+    },
+    {
+      "id": "94ZKcmdlm5k",
+      "title": "Yallalingeshwara Temple - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Yallalingeshwara Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Kapileshwar Temple",
+      "score": 17.3,
+      "runnerUp": "Munavalli Panchalingeshwar Temple (15.3)"
+    },
+    {
+      "id": "TJm1pFVaIdc",
+      "title": "Examba - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Examba",
+      "slug": null,
+      "dest": null,
+      "suggestion": null,
+      "score": 0,
+      "runnerUp": null
+    },
+    {
+      "id": "J0dyVqDh7W0",
+      "title": "Karisiddeshwara Temple - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Karisiddeshwara Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Kapileshwar Temple",
+      "score": 17.3,
+      "runnerUp": "Munavalli Panchalingeshwar Temple (15.3)"
+    },
+    {
+      "id": "PmS97y8VLis",
+      "title": "RAJAWADA  Nippani - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "RAJAWADA  Nippani",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Nippani Wada",
+      "score": 29.6,
+      "runnerUp": "Rajawada (29.1)"
+    },
+    {
+      "id": "aV2CaBLFi6U",
+      "title": "Rajguru Kalmata - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Rajguru Kalmata",
+      "slug": null,
+      "dest": null,
+      "suggestion": null,
+      "score": 0,
+      "runnerUp": null
+    },
+    {
+      "id": "t3zyw2UCzi0",
+      "title": "Sangolli Rayanna Punya Bhoomi - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Sangolli Rayanna Punya Bhoomi",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Sangolli Rayanna Rock Garden",
+      "score": 79.9,
+      "runnerUp": null
+    },
+    {
+      "id": "CF0KP11lEHM",
+      "title": "Shri Mayakka Devi Temple - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Shri Mayakka Devi Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Sri Mavuli Devi Temple, Kankumbi",
+      "score": 107.4,
+      "runnerUp": "Kapileshwar Temple (17.3)"
+    },
+    {
+      "id": "mp1N13X5rkQ",
+      "title": "Shanthi Giri - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Shanthi Giri",
+      "slug": null,
+      "dest": null,
+      "suggestion": null,
+      "score": 0,
+      "runnerUp": null
+    },
+    {
+      "id": "8PBWvn20mKM",
+      "title": "Sangolli Rayanna - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Sangolli Rayanna",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Sangolli Rayanna Rock Garden",
+      "score": 79.9,
+      "runnerUp": null
+    },
+    {
+      "id": "sZV4CzBiZOw",
+      "title": "PARASGHAD FORT - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "PARASGHAD FORT",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Rajahamsagad Fort",
+      "score": 31.5,
+      "runnerUp": "Kakati Fort (18.5)"
+    },
+    {
+      "id": "Mq9aUmx4N7o",
+      "title": "Beautiful Falls - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Beautiful Falls",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Godachinmalki Falls",
+      "score": 34.9,
+      "runnerUp": "Gokak Falls (21.8)"
+    },
+    {
+      "id": "lequ9lzSDl8",
+      "title": "Renuka Yeallamma Temple - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Renuka Yeallamma Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Saundatti Yellamma",
+      "score": 61.2,
+      "runnerUp": "Kapileshwar Temple (17.3)"
+    },
+    {
+      "id": "QFq0Nh4yqwg",
+      "title": "Chachadi Fort - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Chachadi Fort",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Rajahamsagad Fort",
+      "score": 31.5,
+      "runnerUp": "Chachadi (29.1)"
+    },
+    {
+      "id": "u61cQj4C4ws",
+      "title": "Belagavi Expo 2025 Inauguration Ceremony",
+      "place": "Belagavi Expo 2025 Inauguration Ceremony",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Belagavi Kunda",
+      "score": 27.2,
+      "runnerUp": "Belawadi (10.5)"
+    },
+    {
+      "id": "VuCh3CCoDn4",
+      "title": "YALLALINGESHWARA - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "YALLALINGESHWARA",
+      "slug": null,
+      "dest": null,
+      "suggestion": null,
+      "score": 0,
+      "runnerUp": null
+    },
+    {
+      "id": "gjTmeLcwwSE",
+      "title": "SHRI MALLIKARJUN TEMPLE - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "SHRI MALLIKARJUN TEMPLE",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Sri Mavuli Devi Temple, Kankumbi",
+      "score": 34.6,
+      "runnerUp": "Kapileshwar Temple (17.3)"
+    },
+    {
+      "id": "cgMYo84ijh8",
+      "title": "SAVADATTI HILLS - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "SAVADATTI HILLS",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Saundatti Fort",
+      "score": 26.2,
+      "runnerUp": "Saundatti Yellamma (19.8)"
+    },
+    {
+      "id": "4YIIV53GpwM",
+      "title": "ARANYA SIDDESHWARA TEMPLE - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "ARANYA SIDDESHWARA TEMPLE",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Kapileshwar Temple",
+      "score": 17.3,
+      "runnerUp": "Munavalli Panchalingeshwar Temple (15.3)"
+    },
+    {
+      "id": "AKv4hVffCIE",
+      "title": "HOLEAMMA - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "HOLEAMMA",
+      "slug": null,
+      "dest": null,
+      "suggestion": null,
+      "score": 0,
+      "runnerUp": null
+    },
+    {
+      "id": "ZYJMXCMk6Lg",
+      "title": "PARASGHAD FORT - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "PARASGHAD FORT",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Rajahamsagad Fort",
+      "score": 31.5,
+      "runnerUp": "Kakati Fort (18.5)"
+    },
+    {
+      "id": "NVQICjAk-qE",
+      "title": "Examba - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Examba",
+      "slug": null,
+      "dest": null,
+      "suggestion": null,
+      "score": 0,
+      "runnerUp": null
+    },
+    {
+      "id": "RcnOvFUyPlU",
+      "title": "Karisiddeshwara Temple - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Karisiddeshwara Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Kapileshwar Temple",
+      "score": 17.3,
+      "runnerUp": "Munavalli Panchalingeshwar Temple (15.3)"
+    },
+    {
+      "id": "WGXEiLpJYZw",
+      "title": "Renuka Yeallamma Temple - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Renuka Yeallamma Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Saundatti Yellamma",
+      "score": 61.2,
+      "runnerUp": "Kapileshwar Temple (17.3)"
+    },
+    {
+      "id": "wfLwggX57uc",
+      "title": "RAJAWADA  Nippani - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "RAJAWADA  Nippani",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Nippani Wada",
+      "score": 29.6,
+      "runnerUp": "Rajawada (29.1)"
+    },
+    {
+      "id": "tGN-aUcnosY",
+      "title": "Rajguru Kalamata - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Rajguru Kalamata",
+      "slug": null,
+      "dest": null,
+      "suggestion": null,
+      "score": 0,
+      "runnerUp": null
+    },
+    {
+      "id": "Chc9n92fvds",
+      "title": "Sangolli Rayanna Punya Bhoomi - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Sangolli Rayanna Punya Bhoomi",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Sangolli Rayanna Rock Garden",
+      "score": 79.9,
+      "runnerUp": null
+    },
+    {
+      "id": "oJGWwP9cD1k",
+      "title": "Sangolli Rayanna - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Sangolli Rayanna",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Sangolli Rayanna Rock Garden",
+      "score": 79.9,
+      "runnerUp": null
+    },
+    {
+      "id": "DqiU2QgwR7c",
+      "title": "Shanthi Giri - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Shanthi Giri",
+      "slug": null,
+      "dest": null,
+      "suggestion": null,
+      "score": 0,
+      "runnerUp": null
+    },
+    {
+      "id": "foNnOogYvUU",
+      "title": "Shri Mayakka Devi Temple - Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Shri Mayakka Devi Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Sri Mavuli Devi Temple, Kankumbi",
+      "score": 107.4,
+      "runnerUp": "Kapileshwar Temple (17.3)"
+    },
+    {
+      "id": "9ctlH7iKKFQ",
+      "title": "Halasi - Historic Temple in Belagavi Karnataka | Belagavi Tourism Official",
+      "place": "Halasi - Historic Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Halasi",
+      "score": 29.1,
+      "runnerUp": "Kapileshwar Temple (17.3)"
+    },
+    {
+      "id": "ykFOs9etj8o",
+      "title": "Malaprabha Dam, in Belagavi Karnataka | Belagavi Tourism Official",
+      "place": "Malaprabha Dam",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Hidkal Dam",
+      "score": 24.8,
+      "runnerUp": null
+    },
+    {
+      "id": "PTySfmCEWxw",
+      "title": "Panchalingeshwara temple in Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Panchalingeshwara temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Munavalli Panchalingeshwar Temple",
+      "score": 49.3,
+      "runnerUp": "Kapileshwar Temple (17.3)"
+    },
+    {
+      "id": "kMZICx5qMws",
+      "title": "Torgal Fort in Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Torgal Fort",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Rajahamsagad Fort",
+      "score": 31.5,
+      "runnerUp": "Kakati Fort (18.5)"
+    },
+    {
+      "id": "cMJ_3ASRuKU",
+      "title": "Majestic Western Ghats of Belagavi | Belagavi Tourism Official",
+      "place": "Majestic Western Ghats",
+      "slug": null,
+      "dest": null,
+      "suggestion": "The Western Ghats",
+      "score": 87.8,
+      "runnerUp": null
+    },
+    {
+      "id": "q2WGjeES5Ys",
+      "title": "Shree Yallalingeshwar Mutt - Temple near Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Shree Yallalingeshwar Mutt - Temple",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Kapileshwar Temple",
+      "score": 17.3,
+      "runnerUp": "Munavalli Panchalingeshwar Temple (15.3)"
+    },
+    {
+      "id": "CL0ptB9ZF44",
+      "title": "Chachadi fort in Chachadi , Belagavi, Karnataka | Belagavi Tourism Official",
+      "place": "Chachadi fort in Chachadi",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Chachadi",
+      "score": 58.2,
+      "runnerUp": "Rajahamsagad Fort (31.5)"
+    },
+    {
+      "id": "HWBTQ_z4d2E",
+      "title": "Waterfalls of Belagavi, Karnataka",
+      "place": "Waterfalls",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Suralu Waterfall",
+      "score": 8.8,
+      "runnerUp": "Vajrapoha Waterfall (8.8)"
+    },
+    {
+      "id": "IOtxFyqaVmQ",
+      "title": "Experience Gokak, Belagavi, Karnataka",
+      "place": "Experience Gokak",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Gokak Falls",
+      "score": 42.9,
+      "runnerUp": "Ankalagi (3.2)"
+    },
+    {
+      "id": "qlOh7QtDXSw",
+      "title": "Hidkal dam - Raja Lakhamagouda dam, Belagavi, Karnataka",
+      "place": "Hidkal dam - Raja Lakhamagouda dam",
+      "slug": null,
+      "dest": null,
+      "suggestion": "Hidkal Dam",
+      "score": 148.6,
+      "runnerUp": "Rajawada (9.5)"
+    }
+  ]
+}

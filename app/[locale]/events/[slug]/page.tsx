@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { EVENTS } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
@@ -98,16 +97,6 @@ export default async function EventPage({
           <p className="mt-8 max-w-xl text-[0.8125rem] leading-relaxed text-charcoal/50">
             {t("sourceLine")}
           </p>
-
-          <div className="mt-16">
-            <ToBeConfirmed
-              items={[
-                e.todo ? t(e.todo) : t("tbcFallback"),
-                t("tbcWhere"),
-                t("tbcAdvice"),
-              ]}
-            />
-          </div>
 
           <VineDivider className="mt-24" />
         </div>

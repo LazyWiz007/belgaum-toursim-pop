@@ -277,7 +277,10 @@ export function AskBelagavi() {
               </p>
             ) : (
               <div key={m.id} className="max-w-[92%]">
-                <p className="text-[0.9375rem] font-normal leading-relaxed text-charcoal/85">
+                {/* A <div>, not a <p>: `RichText` emits paragraphs and lists,
+                    and a <ul> inside a <p> is invalid — the browser closes
+                    the <p> early and React reports a hydration mismatch. */}
+                <div className="text-[0.9375rem] font-normal leading-relaxed text-charcoal/85">
                   <RichText text={m.content} />
                   {streaming && m.content === "" && (
                     <span className="inline-flex gap-1 align-middle">
@@ -296,7 +299,7 @@ export function AskBelagavi() {
                   {streaming && m.content !== "" && (
                     <span className="ml-0.5 inline-block h-3.5 w-px translate-y-0.5 bg-turmeric" />
                   )}
-                </p>
+                </div>
               </div>
             ),
           )}

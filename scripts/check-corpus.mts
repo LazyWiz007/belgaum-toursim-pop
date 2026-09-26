@@ -24,7 +24,10 @@ import { buildCorpus } from "../lib/corpus.ts";
 
 /** Updated 2026-09-19: stripped U+F0B7 private-use bullets from one
  *  officialCategory. See cleanOfficialCategory() in content/destinations.ts. */
-const GOLDEN_SHA256 = "57f7aad9426bb32d0e967854b8348ea28b5ce51f3207406b0e80703cf5e6e18c";
+// Updated 2026-09-25: the "Temples" category was renamed "Religious
+// Places", and `lib/corpus.ts` prints the category labels, so the corpus
+// text changed. One cache miss, then it warms again.
+const GOLDEN_SHA256 = "d5f705e8355b01a617837af40c0a76273f34906ee5c8ec91f655de7963c8e86f";
 
 const runs = Array.from({ length: 5 }, () => buildCorpus());
 const hashes = [...new Set(runs.map((r) => createHash("sha256").update(r).digest("hex")))];

@@ -26,6 +26,7 @@ export const CLIENT_NAMESPACES = [
   "categories",
   "common",
   "experiences",
+  "films",
   "filters",
   "footer",
   "hero",

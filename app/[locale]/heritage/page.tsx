@@ -6,7 +6,6 @@ import { HERITAGE } from "@/content/plan";
 import { allByCategory } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { DestinationCard } from "@/components/explore/DestinationCard";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
@@ -88,16 +87,6 @@ export default async function HeritagePage({
                 {t("teaser.note")} {t("noteSuffix")}
               </p>
             </div>
-          </div>
-
-          <div className="mt-20">
-            <ToBeConfirmed
-              items={[
-                t("tbcAsi"),
-                t("tbcRestrictions"),
-                t("tbcConservation"),
-              ]}
-            />
           </div>
 
           <VineDivider className="mt-24" />

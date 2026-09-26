@@ -5,6 +5,7 @@ import { PlanYourTrip } from "@/components/plan/PlanYourTrip";
 import { Heritage } from "@/components/heritage/Heritage";
 import { EventsStories } from "@/components/events/EventsStories";
 import { Publications } from "@/components/publications/Publications";
+import { VideoCarousel } from "@/components/video/VideoCarousel";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 import { alternates } from "@/lib/canonical";
 
@@ -48,6 +49,11 @@ export default async function Home({
       <TopExperiences />
       <PlanYourTrip />
       <Heritage />
+      {/* Straight after Heritage: the films are the district's history and
+          landscape on screen, so they read as a continuation of "a meeting
+          point of empires" rather than as an appendix after the footer
+          links. */}
+      <VideoCarousel />
       <EventsStories />
       <Publications />
     </main>

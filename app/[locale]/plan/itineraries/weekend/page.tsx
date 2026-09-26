@@ -2,7 +2,6 @@ import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { AskAbout } from "@/components/explore/AskAbout";
 import { VineDivider } from "@/components/ornament/Pattern";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
@@ -75,16 +74,6 @@ export default async function WeekendItineraryPage({
                 <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </Link>
-          </div>
-
-          <div className="mt-16">
-            <ToBeConfirmed
-              items={[
-                t("tbcWeekendHours"),
-                t("tbcWeekendRoute"),
-                t("tbcWeekendDarshan"),
-              ]}
-            />
           </div>
 
           <VineDivider className="mt-24" />

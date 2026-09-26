@@ -20,11 +20,18 @@
  *
  * ── THE PHOTOGRAPHS ─────────────────────────────────────────────────────
  *
- * Cut out of that one composite by `scripts/`-less one-off: each circle is
- * 152x152 in the source, so the portraits here are 152px and no larger. They
- * render at 88px, which is only ~1.7x density — slightly soft on a retina
- * screen. Higher-resolution originals from the department would fix that;
- * upscaling these would not.
+ * They come from three sources and are three different sizes. Every one is
+ * square, and the `width`/`height` on the tag are an aspect-ratio hint for
+ * layout stability, not a rendered size, so the mixture is harmless.
+ *
+ *   152px  the first composite — `dk-shivakumar` and the district four.
+ *          ~1.7x at the 88px render size.
+ *   230px  `rohit-singh`, from an 800x800 photograph. Genuinely sharp.
+ *    98px  `g-parameshwara` and `kj-george`, cut from the 2000x165 banner
+ *          the client supplied. **That is only 1.1x — effectively no retina
+ *          resolution at all, and visibly softer than the rest of the row.**
+ *          Upscaling would not help. Proper portraits of these two are worth
+ *          asking the department for; see Open Questions.
  *
  * The square crops carry white corners outside the ring, so each file has a
  * circular alpha mask baked in. Do not add `rounded-full` on top — it would
@@ -32,7 +39,7 @@
  */
 
 /** Last date a human confirmed these names and offices. */
-export const REVIEWED = "2026-09-24";
+export const REVIEWED = "2026-09-25";
 
 export type Official = {
   slug: string;
@@ -41,33 +48,43 @@ export type Official = {
   role: string;
   /** The body they hold it in. */
   body: string;
+  /** `false` when no photograph has been supplied — renders a monogram. */
+  photo?: false;
 };
 
-/** State ministers. */
+/**
+ * State ministers.
+ *
+ * Replaced wholesale on 2026-09-25 from a banner the client supplied
+ * (`public/brand/Ministers 2026.webp`). The previous four — Siddaramaiah as
+ * Chief Minister, D.K Shivakumar as his deputy, H.K Patil at Tourism, and
+ * Satish Jarkiholi as District In-charge Minister — were out of date.
+ *
+ * ⚠️ **Satish Jarkiholi was dropped, and that was a judgement call.** He held
+ * a DISTRICT post (In-charge Minister for Belagavi), and the supplied banner
+ * lists only the three state ministers, so there was nothing to update him
+ * from. Leaving a stale entry beside three fresh ones is the worse error on a
+ * government page — but if that post still exists and is still his, he needs
+ * adding back. Raised with the client; see Open Questions.
+ */
 export const STATE_OFFICIALS: Official[] = [
-  {
-    slug: "siddaramaiah",
-    name: "Siddaramaiah",
-    role: "Hon'ble Chief Minister",
-    body: "Govt. of Karnataka",
-  },
   {
     slug: "dk-shivakumar",
     name: "D.K Shivakumar",
-    role: "Deputy Chief Minister",
-    body: "Govt. of Karnataka",
+    role: "Hon'ble Chief Minister",
+    body: "Government of Karnataka",
   },
   {
-    slug: "satish-jarkiholi",
-    name: "Satish Jarkiholi",
-    role: "Dist. Incharge Minister",
-    body: "Hon'ble Minister of Public Works",
+    slug: "g-parameshwara",
+    name: "Dr. G. Parameshwara",
+    role: "Hon'ble Deputy Chief Minister",
+    body: "Government of Karnataka",
   },
   {
-    slug: "hk-patil",
-    name: "H.K Patil",
-    role: "Minister of Tourism",
-    body: "Govt. of Karnataka",
+    slug: "kj-george",
+    name: "K. J. George",
+    role: "Hon'ble Minister for Energy and Tourism",
+    body: "Government of Karnataka",
   },
 ];
 
@@ -75,7 +92,7 @@ export const STATE_OFFICIALS: Official[] = [
 export const DISTRICT_OFFICIALS: Official[] = [
   {
     slug: "mohammad-roshan",
-    name: "Mohammad Roshan",
+    name: "Mohammad Roshan, IAS",
     role: "Deputy Commissioner",
     // DTDC is left unexpanded on purpose: the source does not say what it
     // stands for and guessing at the name of a statutory committee on a
@@ -83,14 +100,27 @@ export const DISTRICT_OFFICIALS: Official[] = [
     body: "Chairman of DTDC, Belagavi",
   },
   {
-    slug: "soumya-bapat",
-    name: "Soumya Bapat",
+    // Replaced Soumya Bapat on 2026-09-25. The photograph arrived the same
+    // day, so the monogram fallback is no longer used here — but `photo`
+    // stays in the type, because the next appointment may arrive without one.
+    slug: "geetha-kaulagi",
+    name: "Geetha Kaulagi",
     role: "Joint Director",
     body: "Tourism Department, Belagavi Div.",
   },
+  /**
+   * Added 2026-09-25, from a separate photograph
+   * (`public/brand/Rohit singh.jpeg`).
+   *
+   * This briefly sat alongside a second "Deputy Director, Tourism Department,
+   * Belagavi" — Sadashiv Badiger — which was flagged as probably a
+   * succession recorded by halves rather than two concurrent posts. The
+   * client removed Badiger on 2026-09-25, which settles it: this is the post,
+   * and there is one of it.
+   */
   {
-    slug: "sadashiv-badiger",
-    name: "Sadashiv Badiger",
+    slug: "rohit-singh",
+    name: "Rohit Singh, IAS",
     role: "Deputy Director",
     body: "Tourism Department, Belagavi",
   },

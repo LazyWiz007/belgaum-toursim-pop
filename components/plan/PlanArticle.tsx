@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { PLAN_ORDER, type PlanSlug } from "@/content/plan-pages";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider } from "@/components/ornament/Pattern";
-import { messageList } from "@/lib/messages";
 
 /**
  * The shell every Plan Your Trip page uses: intro, whatever we can honestly
@@ -14,6 +12,12 @@ import { messageList } from "@/lib/messages";
  * A server component, so `planPages` never has to reach the browser — it is
  * the longest namespace in the catalogue and only these five pages render it.
  */
+/** The pages that can honestly show something beyond the intro. */
+const WITH_HAVE = ["how-to-reach", "getting-around", "best-time", "itineraries"] as const;
+type SlugWithHave = (typeof WITH_HAVE)[number];
+const hasHave = (slug: PlanSlug): slug is SlugWithHave =>
+  (WITH_HAVE as readonly string[]).includes(slug);
+
 export function PlanArticle({ slug, children }: { slug: PlanSlug; children?: ReactNode }) {
   const t = useTranslations("plan");
   const p = useTranslations("planPages");
@@ -34,22 +38,22 @@ export function PlanArticle({ slug, children }: { slug: PlanSlug; children?: Rea
           </PageIntro>
 
           {/* `where-to-stay` has no `have`: the department's list records no
-              accommodation at all, so there is nothing we can honestly show. */}
-          {p.has(`${slug}.have`) && (
+              accommodation at all, so there is nothing we can honestly show.
+              Narrowed rather than tested with `p.has()`, because
+              `planPages.where-to-stay.have` is not a valid key and a template
+              literal over every slug therefore is not either. tsc only started
+              saying so once the `confirm` arrays left this namespace —
+              next-intl's key type widens when it meets an array, so these keys
+              were going unchecked. Both directions are guarded now: a slug
+              listed here without the message fails tsc, and a message without
+              a slug listed here is an orphan `npm run check:i18n` reports. */}
+          {hasHave(slug) && (
             <p className="mt-14 max-w-2xl font-serif text-[1.25rem] leading-relaxed text-charcoal sm:text-[1.4rem]">
               {p(`${slug}.have`)}
             </p>
           )}
 
           {children}
-
-          <div className="mt-16">
-            {/* `raw` because this message is a list, not a string — see
-                `messageList`, which checks that it really is one. */}
-            <ToBeConfirmed
-              items={messageList(p.raw(`${slug}.confirm`), `planPages.${slug}.confirm`)}
-            />
-          </div>
 
           <VineDivider className="mt-24" />
 

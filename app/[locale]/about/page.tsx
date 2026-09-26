@@ -2,13 +2,12 @@ import { Link } from "@/i18n/navigation";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { DESTINATIONS, taluks, cardImage, withPhotography } from "@/content/destinations";
+import { DESTINATIONS, taluks } from "@/content/destinations";
 import { STORY_ORDER, DEPARTMENT, DISTRICT_OFFICE, SOURCE_URL, SOURCE_READ } from "@/content/about";
 import { Frame } from "@/components/media/Frame";
 import { PageIntro } from "@/components/site/PageIntro";
 import { STATE_OFFICIALS, DISTRICT_OFFICIALS } from "@/content/officials";
 import { Portrait } from "@/components/about/Portrait";
-import { ToBeConfirmed } from "@/components/site/ToBeConfirmed";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
 import { ogImage } from "@/lib/og";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
@@ -50,11 +49,6 @@ export default async function AboutPage({
   const t = await getTranslations("about");
 
   const official = DESTINATIONS.filter((d) => d.sourced).length;
-  const pictured = DESTINATIONS.filter((d) => cardImage(d)).length;
-  const highRes = withPhotography().length;
-  const rankable = DESTINATIONS.filter(
-    (d) => d.coords && d.coordsConfidence !== "taluk-only",
-  ).length;
   const totalVisitors = DESTINATIONS.reduce((s, d) => s + (d.annualVisitors ?? 0), 0);
 
   const facts = [
@@ -199,58 +193,24 @@ export default async function AboutPage({
         <div className="mx-auto max-w-[1600px] px-4 pb-28 sm:px-8">
           <VineDivider className="mb-20" />
 
+          {/* The provenance columns — "The source" and "What it does not
+              contain" — were removed on 2026-09-25 when the site went
+              public. They catalogued the gaps in the department's 2024 list
+              (no hours, no fees, 89 of 111 coordinates) for an internal
+              audience. What is left is the contact block, which is the part
+              a visitor actually wants. The provenance itself is not lost:
+              the source line under the story above still names the document
+              and the date it was read. */}
           <h2
             className="max-w-3xl font-serif font-medium leading-[1.1] text-forest"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
           >
-            {t.rich("sourceH2", {
+            {t.rich("publisherH2", {
               em: (chunks: ReactNode) => <span className="italic font-normal text-moss">{chunks}</span>,
             })}
           </h2>
 
-          <div className="mt-12 grid gap-14 lg:grid-cols-2">
-            <div>
-              <h3 className="font-serif text-[1.5rem] font-medium text-forest">{t("theSourceH3")}</h3>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                {t.rich("sourcePara1", {
-                  em: (chunks: ReactNode) => <em>{chunks}</em>,
-                })}
-              </p>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                {t("sourcePara2")}
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-serif text-[1.5rem] font-medium text-forest">
-                {t("notContainedH3")}
-              </h3>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                {t.rich("gapsPara1", {
-                  official,
-                  strong: (chunks: ReactNode) => <strong className="font-semibold text-forest">{chunks}</strong>,
-                })}
-              </p>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                {t.rich("gapsPara2", {
-                  rankable,
-                  total: DESTINATIONS.length,
-                  em: (chunks: ReactNode) => <em>{chunks}</em>,
-                })}
-              </p>
-              <p className="mt-4 max-w-xl leading-relaxed text-charcoal/80">
-                {t("gapsPara3", {
-                  pictured,
-                  total: DESTINATIONS.length,
-                  highRes,
-                  remaining: DESTINATIONS.length - pictured,
-                })}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-20 border-t border-sandstone/30 pt-10">
-            <h3 className="font-serif text-[1.5rem] font-medium text-forest">{t("contactH3")}</h3>
+          <div className="mt-12">
             <p className="mt-4 max-w-2xl leading-relaxed text-charcoal/80">
               {t("publishedFor", { department: DEPARTMENT.name })}
             </p>
@@ -313,19 +273,6 @@ export default async function AboutPage({
                 })}
               </p>
             </div>
-          </div>
-
-          <div className="mt-16">
-            <ToBeConfirmed
-              items={[
-                t("tbcHours"),
-                t("tbcCredits"),
-                t("tbcTagline"),
-                t("tbcSeason"),
-                t("tbcKannadaSource"),
-                t("tbcKannadaReview"),
-              ]}
-            />
           </div>
 
           <Link href="/explore" className="group mt-14 inline-flex min-h-[44px] items-center gap-2.5">
