@@ -1,75 +1,87 @@
 /**
- * Drafts a Kannada catalogue from the English one.
+ * Drafts the Kannada catalogue from the English one, using Claude.
  *
- *   npm run translate          # translate what has changed
- *   npm run translate -- --all # ignore the cache and redo everything
+ *   npm run translate            # translate what has changed
+ *   npm run translate -- --all   # ignore the cache and redo everything
+ *   npm run translate -- --dry   # print the ledger and the prompt, spend nothing
  *
  * Reads  `messages/en.json`
- * Writes `messages/kn.partial.json`  (the draft, nested exactly like en.json)
- *        `messages/.translate-cache.json`  (hashes, so a rerun is cheap)
+ * Writes `messages/kn.json`                  (the draft)
+ *        `messages/.translate-cache.json`    (hashes + per-string confidence)
  *
- * ── THIS PRODUCES A DRAFT, NOT A CATALOGUE ──────────────────────────────
+ * ── THIS PRODUCES A DRAFT ───────────────────────────────────────────────
  *
- * The output filename is `.partial` on purpose and nothing loads it:
- * `i18n/request.ts` imports `messages/${locale}.json` and `kn` is not in
- * `routing.locales`. Publishing Kannada is a deliberate, separate act —
- * see `messages/README.md`. **Every string needs a fluent reader first.**
- * Machine Kannada on a Karnataka government site, in the state's own
- * language, is worse than English.
+ * **Every string needs a fluent reader before the site is published.** Machine
+ * Kannada on a Karnataka government site, in the state's own language, is worse
+ * than English. The cache records a confidence per string precisely so the
+ * reviewer can start with the ones the model was unsure about rather than
+ * reading 442 strings cold; `npm run translate -- --report` prints that list.
  *
- * ── WHY BUILD TIME AND NOT RUNTIME ──────────────────────────────────────
+ * ── WHY CLAUDE AND NOT CLOUD TRANSLATION ────────────────────────────────
  *
- * Translating per page view would cost per character on every visit, add
- * latency, and keep the Kannada out of the HTML where no crawler would see
- * it. Doing it once makes it *reviewable*: a human edits the file and the
- * fix survives. The cache is keyed on a hash of the English, so an edited
- * sentence is re-translated and a reviewed one is left alone.
+ * This script used to call Google Cloud Translation v2, and never once ran —
+ * the API is not enabled on `GOOGLE_MAPS_API_KEY`, so every call came back 403.
+ * Claude needs no new billing decision (`ANTHROPIC_API_KEY` already runs Ask
+ * Belagavi), and it can do three things Translate v2 cannot:
  *
- * ── WHAT THE TRANSLATOR NEVER SEES ──────────────────────────────────────
+ *  1. Reproduce ICU and markup instead of mangling it. The old script masked
+ *     `{count}` and `<em>` behind opaque tokens and **skipped** the four
+ *     `{count, plural, …}` strings entirely as "human work". Claude can be told
+ *     to keep the syntax byte-exact and translate inside the plural branches,
+ *     which is the whole message rather than most of it.
+ *  2. Hold a register. This is a state government site: formal, plain, no
+ *     marketing lift. Translate v2 has no such notion.
+ *  3. Say when it is unsure, which is what makes the human review affordable.
  *
- * 1. Proper nouns — place names, taluk names, dynasties, people, the
- *    department's own name. MT mangles exactly these, and a wrong place name
- *    on a tourism site is the one error that actually misdirects somebody.
- *    They are masked out and restored afterwards, staying in Latin script
- *    inside Kannada text, which is normal on Indian government sites.
- *    Transliterating them is a separate, human job.
- * 2. ICU placeholders (`{count}`) and rich-text tags (`<em>`, `<link>`) —
- *    masked, because a translated `{ᴄᴏᴜɴᴛ}` is a runtime error, not a typo.
+ * ── WHAT IT STILL MUST NOT TOUCH ────────────────────────────────────────
  *
- * Strings carrying ICU **plural/select** syntax are skipped entirely rather
- * than mangled: their structure encodes grammar, and Kannada's plural rules
- * are not English's. They are listed at the end as human work.
+ * Proper nouns — place names, taluk names, dynasties, people, the department's
+ * own name. A wrong place name on a tourism site is the one error that actually
+ * misdirects somebody. They are masked out and restored afterwards, so the model
+ * never sees them and cannot "improve" them. They stay in Latin script inside
+ * Kannada text, which is normal on Indian government sites; transliterating them
+ * is a separate, human job.
  *
- * ── STATUS: THIS HAS NEVER RUN ──────────────────────────────────────────
- *
- * Cloud Translation is not enabled on `GOOGLE_MAPS_API_KEY` — the call comes
- * back 403. Enabling it is a billing decision on the department's account.
+ * The department's 111 destination descriptions are NOT here and must not be
+ * added: they are the department's own words, their Kannada has to come from the
+ * department, and `lib/corpus.ts` pins them under a golden hash. See
+ * `messages/README.md`.
  */
 
 import { readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import Anthropic from "@anthropic-ai/sdk";
 import { flattenStrings, nest } from "./lib/message-tree.mjs";
 
-const KEY = process.env.GOOGLE_MAPS_API_KEY;
+const KEY = process.env.ANTHROPIC_API_KEY;
+const MODEL = process.env.BELAGAVI_TRANSLATE_MODEL ?? "claude-opus-5";
 const SOURCE = "messages/en.json";
-const OUT = "messages/kn.partial.json";
+const OUT = "messages/kn.json";
 const CACHE = "messages/.translate-cache.json";
-const ENDPOINT = "https://translation.googleapis.com/language/translate/v2";
-const TARGET = "kn";
-/** Google's own cap is 128 segments per request; stay well under it. */
-const BATCH = 64;
-const REDO = process.argv.includes("--all");
-
-/** `{count, plural, …}` and friends. Grammar, not words — leave to a human. */
-const COMPLEX_ICU = /\{[^{}]*,\s*(plural|select|selectordinal)\s*,/;
+const TARGET_NAME = "Kannada";
 
 /**
- * Terms the translator never sees.
+ * Strings per request.
+ *
+ * Small enough that one bad response costs little and the model keeps the whole
+ * batch in view; large enough that the cached system block is amortised. Batches
+ * are grouped by namespace, so a request tends to be one screen of the site —
+ * all of `filters.*` together reads as a set rather than as 17 orphans.
+ */
+const BATCH = 40;
+const MAX_TOKENS = 8192;
+
+const REDO = process.argv.includes("--all");
+const DRY = process.argv.includes("--dry");
+const REPORT = process.argv.includes("--report");
+
+/**
+ * Terms the model never sees.
  *
  * Each is swapped for an opaque token before the call and put back after.
- * Tokens are shaped so no translator will "helpfully" translate them, and
- * so they survive a round trip intact.
+ * Tokens are shaped so nothing will "helpfully" translate them, and so they
+ * survive a round trip intact.
  */
 function protectedTerms(destinations, taluks) {
   const terms = new Set([
@@ -90,23 +102,15 @@ function protectedTerms(destinations, taluks) {
   return [...terms].filter(Boolean).sort((a, b) => b.length - a.length);
 }
 
-/** Proper nouns, ICU placeholders and rich-text tags, all held back. */
+/** U+2063 INVISIBLE SEPARATOR around an index — nothing to translate inside. */
 function mask(text, terms) {
   const found = [];
-  const token = () => `⁣${found.length - 1}⁣`;
   let out = text;
-
-  // Markup and placeholders first: they are unambiguous.
-  out = out.replace(/<\/?[a-zA-Z][^>]*>|\{[^{}]+\}/g, (m) => {
-    found.push(m);
-    return token();
-  });
-
   for (const term of terms) {
     const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "g");
     out = out.replace(re, (m) => {
       found.push(m);
-      return token();
+      return `⁣${found.length - 1}⁣`;
     });
   }
   return { masked: out, found };
@@ -116,97 +120,242 @@ function unmask(text, found) {
   return text.replace(/⁣(\d+)⁣/g, (_, i) => found[Number(i)] ?? "");
 }
 
-async function translateBatch(strings) {
-  const res = await fetch(`${ENDPOINT}?key=${KEY}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ q: strings, target: TARGET, source: "en", format: "text" }),
-  });
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Translation API ${res.status}: ${body.slice(0, 300)}`);
-  }
-  const json = await res.json();
-  return json.data.translations.map((t) => t.translatedText);
+/** Every mask token that went out must come back, exactly once. */
+function tokensIntact(masked, translated) {
+  const of = (s) => (s.match(/⁣\d+⁣/g) ?? []).sort().join(",");
+  return of(masked) === of(translated);
 }
+
+const ICU_OR_TAG = /\{[^{}]*\}|<\/?[a-zA-Z][^>]*>/g;
+
+/** Placeholders and tags must survive untouched — a translated one is a crash. */
+function markupIntact(source, translated) {
+  const of = (s) => (s.match(ICU_OR_TAG) ?? []).sort().join(",");
+  return of(source) === of(translated);
+}
+
+const SYSTEM = `You translate interface text for the official tourism website of Belagavi district, Karnataka, from English into ${TARGET_NAME}.
+
+REGISTER
+- This is a state government site. Write formal, plain, contemporary ${TARGET_NAME} — the register of an official public-information site, not literary and not colloquial.
+- No marketing language, no exclamation marks, no emoji. The English has none; do not add any.
+- Keep it short. If the English is three words, the ${TARGET_NAME} is about three words. These are buttons, labels and headings in a fixed layout, and a translation twice the length breaks it.
+- Match the sentence count of the English exactly. Do not merge, split, explain or embellish.
+
+THINGS YOU MUST REPRODUCE EXACTLY, CHARACTER FOR CHARACTER
+- Tokens shaped like ⁣0⁣ or ⁣12⁣ (a digit between two invisible separators). These stand for proper nouns that have been removed. Put every one back, unchanged, in the position ${TARGET_NAME} word order requires. Never translate, reorder the digits, drop or duplicate one.
+- ICU placeholders in braces: {count}, {name}, {taluk}, {query}, {date}. Keep the brace and the English identifier inside it.
+- ICU plural and select syntax: {count, plural, one{...} other{...}} and {n, selectordinal, ...}. Keep the structure and the English keywords (plural, select, selectordinal, one, two, few, many, other) in Latin letters. Translate only the text INSIDE each branch. ${TARGET_NAME} plural rules differ from English — if a branch does not apply, still provide it, using the form a ${TARGET_NAME} reader would expect.
+- Markup tags: <em>, <link>, <kbd>, <ordinal> and their closing tags. Keep them in place around the words they wrapped in the English.
+
+DO NOT
+- Do not translate anything inside a ⁣n⁣ token, a brace, or an angle bracket.
+- Do not add a fact the English does not state, and do not remove one. Several of these strings say what the department has not confirmed; that hedging is the point and must survive.
+- Do not transliterate the ⁣n⁣ tokens into ${TARGET_NAME} script. They are restored as Latin-script proper nouns and that is deliberate.
+
+OUTPUT
+Return ONLY a JSON object, no prose and no code fence:
+{"translations":{"<key>":{"text":"<${TARGET_NAME}>","confidence":"high"|"medium"|"low","note":"<short reason, only when not high>"}}}
+Use every key you were given and no others. Set confidence to medium or low when the English is ambiguous out of context, when a term has no settled ${TARGET_NAME} equivalent, or when you had to choose a register — and say which in the note, in English, for the human reviewer.`;
 
 const hash = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
 
+/** The namespace a dotted key belongs to, for batching. */
+const namespaceOf = (key) => key.split(".")[0];
+
+function parseResponse(text) {
+  // Be forgiving about a stray fence; be strict about the shape.
+  const body = text.trim().replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "");
+  let parsed;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    throw new Error(`Model did not return JSON. First 200 chars:\n${body.slice(0, 200)}`);
+  }
+  if (!parsed || typeof parsed.translations !== "object" || parsed.translations === null) {
+    throw new Error(`Model returned JSON without a "translations" object.`);
+  }
+  return parsed.translations;
+}
+
+async function translateBatch(client, chunk) {
+  const payload = Object.fromEntries(chunk.map((c) => [c.key, c.masked]));
+  const message = await client.messages.create({
+    model: MODEL,
+    max_tokens: MAX_TOKENS,
+    system: [
+      // One cache breakpoint, on the block that never changes between batches.
+      // Same shape as lib/system-prompt.ts, for the same reason.
+      { type: "text", text: SYSTEM, cache_control: { type: "ephemeral", ttl: "1h" } },
+    ],
+    messages: [
+      {
+        role: "user",
+        content: `Translate these ${chunk.length} strings into ${TARGET_NAME}.\n\n${JSON.stringify(payload, null, 2)}`,
+      },
+    ],
+  });
+
+  const text = message.content
+    .filter((b) => b.type === "text")
+    .map((b) => b.text)
+    .join("");
+
+  return { translations: parseResponse(text), usage: message.usage };
+}
+
 async function main() {
-  if (!KEY) {
-    console.error("No GOOGLE_MAPS_API_KEY. Set it in .env.local.");
+  const en = JSON.parse(await readFile(SOURCE, "utf8"));
+  const all = flattenStrings(en);
+
+  const cache = existsSync(CACHE) ? JSON.parse(await readFile(CACHE, "utf8")) : { strings: {} };
+
+  if (REPORT) {
+    // Least confident first — that is the order to review in.
+    const rank = { low: 0, medium: 1 };
+    const rows = Object.entries(cache.strings ?? {})
+      .filter(([, v]) => v.confidence && v.confidence !== "high")
+      .sort(
+        ([ka, a], [kb, b]) =>
+          (rank[a.confidence] ?? 2) - (rank[b.confidence] ?? 2) || ka.localeCompare(kb),
+      );
+    if (!rows.length) {
+      console.log("Nothing flagged. Either the draft is all high-confidence, or it has not run yet.");
+      return;
+    }
+    console.log(`${rows.length} strings the model was unsure about — review these first:\n`);
+    for (const [key, v] of rows) {
+      console.log(`${v.confidence.toUpperCase().padEnd(6)} ${key}`);
+      console.log(`       en: ${v.en}`);
+      console.log(`       kn: ${v.kn}`);
+      if (v.note) console.log(`       why: ${v.note}`);
+      console.log();
+    }
+    return;
+  }
+
+  if (!KEY && !DRY) {
+    console.error("No ANTHROPIC_API_KEY. Put it in .env.local (see .env.example).");
     process.exit(1);
   }
 
-  const en = JSON.parse(await readFile(SOURCE, "utf8"));
   const { DESTINATIONS, taluks } = await import("../content/destinations.ts");
   const terms = protectedTerms(
     DESTINATIONS.map((d) => d.name),
     taluks().map((t) => t.taluk),
   );
 
-  const all = flattenStrings(en);
-  const skipped = all.filter(([, v]) => COMPLEX_ICU.test(v));
-  const jobs = all.filter(([, v]) => v.trim() && !COMPLEX_ICU.test(v));
-
-  const cache = existsSync(CACHE) ? JSON.parse(await readFile(CACHE, "utf8")) : { strings: {} };
-  // Anything already in the draft counts as reviewed-or-drafted; keep it
-  // unless its English has changed underneath it.
+  // Anything already in the draft is kept unless the English moved underneath
+  // it, so a reviewer's correction survives every later run.
   const draft = existsSync(OUT)
     ? new Map(flattenStrings(JSON.parse(await readFile(OUT, "utf8"))))
     : new Map();
 
   const done = [];
   const todo = [];
-  for (const [key, source] of jobs) {
+  for (const [key, source] of all) {
+    if (!source.trim()) continue;
     const h = hash(source);
     const cached = cache.strings?.[key];
     const existing = draft.get(key);
     if (!REDO && existing !== undefined && cached?.hash === h) {
       done.push([key, existing]);
     } else if (!REDO && existing !== undefined && !cached) {
-      // Hand-written, never machine-touched (the seed carried over from the
-      // old ui-strings dictionary). Never silently overwrite a human.
+      // In the draft but never machine-written: a human put it there. Keep it.
       done.push([key, existing]);
-      cache.strings[key] = { hash: h, en: source, human: true };
+      cache.strings[key] = { hash: h, en: source, kn: existing, human: true };
     } else {
-      todo.push({ key, en: source, h });
+      todo.push({ key, en: source, h, ...mask(source, terms) });
     }
   }
+
+  // Group by namespace so each request is a coherent part of the site.
+  todo.sort((a, b) => namespaceOf(a.key).localeCompare(namespaceOf(b.key)) || a.key.localeCompare(b.key));
 
   const chars = todo.reduce((s, t) => s + t.en.length, 0);
-  console.log(`${all.length} strings in ${SOURCE}.`);
-  console.log(`  ${done.length} kept (cached or human-written)`);
-  console.log(`  ${skipped.length} skipped — ICU plural/select, human work`);
-  console.log(`  ${todo.length} to translate (${chars} characters)`);
+  console.log(`${all.length} strings in ${SOURCE} → ${OUT}`);
+  console.log(`  ${done.length} kept (unchanged since last run, or human-written)`);
+  console.log(`  ${todo.length} to translate — ${chars} characters, ~${Math.ceil(todo.length / BATCH)} requests`);
+  console.log(`  model: ${MODEL}`);
 
-  if (todo.length) {
-    for (let i = 0; i < todo.length; i += BATCH) {
-      const chunk = todo.slice(i, i + BATCH);
-      const masked = chunk.map((c) => mask(c.en, terms));
-      const translated = await translateBatch(masked.map((m) => m.masked));
-      chunk.forEach((c, j) => {
-        const kn = unmask(translated[j], masked[j].found);
-        done.push([c.key, kn]);
-        cache.strings[c.key] = { hash: c.h, en: c.en, kn, machine: true };
-      });
-      process.stdout.write(`  ${Math.min(i + BATCH, todo.length)}/${todo.length}\r`);
-    }
-    console.log();
+  if (DRY) {
+    console.log(`\n--dry: nothing sent. The system prompt is ${SYSTEM.length} characters.\n`);
+    console.log(SYSTEM);
+    return;
+  }
+  if (!todo.length) {
+    console.log("\nNothing to do.");
+    return;
   }
 
-  await writeFile(OUT, `${JSON.stringify(nest(done, en), null, 2)}\n`);
-  await writeFile(CACHE, `${JSON.stringify(cache, null, 2)}\n`);
+  const client = new Anthropic({ apiKey: KEY });
+  let cacheWrite = 0;
+  let cacheRead = 0;
+  let outTokens = 0;
+  const suspect = [];
+
+  for (let i = 0; i < todo.length; i += BATCH) {
+    const chunk = todo.slice(i, i + BATCH);
+    const { translations, usage } = await translateBatch(client, chunk);
+    cacheWrite += usage.cache_creation_input_tokens ?? 0;
+    cacheRead += usage.cache_read_input_tokens ?? 0;
+    outTokens += usage.output_tokens ?? 0;
+
+    for (const c of chunk) {
+      const got = translations[c.key];
+      if (!got || typeof got.text !== "string" || !got.text.trim()) {
+        suspect.push([c.key, "the model returned nothing for this key"]);
+        continue;
+      }
+      if (!tokensIntact(c.masked, got.text)) {
+        suspect.push([c.key, "proper-noun tokens came back altered — left in English"]);
+        continue;
+      }
+      const kn = unmask(got.text, c.found);
+      if (!markupIntact(c.en, kn)) {
+        suspect.push([c.key, "ICU placeholders or tags came back altered — left in English"]);
+        continue;
+      }
+      done.push([c.key, kn]);
+      cache.strings[c.key] = {
+        hash: c.h,
+        en: c.en,
+        kn,
+        machine: true,
+        confidence: got.confidence ?? "medium",
+        ...(got.note ? { note: got.note } : {}),
+      };
+    }
+
+    // Written every batch, not once at the end: a failure halfway through a
+    // 442-string run should cost the current batch, not the whole run.
+    await writeFile(OUT, `${JSON.stringify(nest(done, en), null, 2)}\n`);
+    await writeFile(CACHE, `${JSON.stringify(cache, null, 2)}\n`);
+    process.stdout.write(`  ${Math.min(i + BATCH, todo.length)}/${todo.length} translated\r`);
+  }
+  console.log();
+
+  const flagged = Object.entries(cache.strings).filter(
+    ([, v]) => v.confidence && v.confidence !== "high",
+  ).length;
 
   console.log(`\nWrote ${OUT} — ${done.length} of ${all.length} strings.`);
-  if (skipped.length) {
-    console.log(`\n${skipped.length} strings need a human (ICU plural/select):`);
-    for (const [k] of skipped) console.log(`  ${k}`);
+  console.log(`Tokens: ${outTokens} out, cache ${cacheWrite} written / ${cacheRead} read.`);
+  if (cacheRead === 0 && todo.length > BATCH) {
+    console.log("⚠ cache_read stayed at 0 across batches — the system block is not caching.");
   }
-  console.log("\nThis is MACHINE translation and nothing loads this file.");
-  console.log("Proper nouns, placeholders and markup were held back from the");
-  console.log("translator. It needs a native Kannada read before it ships —");
-  console.log("see messages/README.md.");
+
+  if (suspect.length) {
+    console.log(`\n⚠ ${suspect.length} strings were REJECTED and left in English:`);
+    for (const [key, why] of suspect) console.log(`  ${key} — ${why}`);
+    console.log("  Re-run to retry them. If one keeps failing, translate it by hand.");
+  }
+
+  console.log(`\n${flagged} strings are flagged medium or low confidence.`);
+  console.log("Run `npm run translate -- --report` for that list, English beside");
+  console.log(`${TARGET_NAME}, with the model's reason. Start the review there.`);
+  console.log("\nThis is MACHINE translation. It needs a fluent reader before the");
+  console.log("site is published — see messages/README.md.");
 }
 
 main().catch((err) => {

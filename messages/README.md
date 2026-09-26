@@ -34,53 +34,72 @@ Two smaller carve-outs, both deliberate and recorded in MEMORY.md:
 pages on other people's domains, and `content/officials.ts` names are verbatim
 transcriptions that must not be altered.
 
-## `kn.partial.json` — a seed, not a catalogue
+## `kn.json` — the Kannada catalogue
 
-**It is not loaded by anything.** `i18n/request.ts` imports
-`messages/${locale}.json`, and `kn` is not in `routing.locales`, so nothing
-resolves this file. The `.partial` in the name is the safeguard: renaming it to
-`kn.json` is not enough to ship Kannada, and shipping it as-is would put a
-92%-English page behind a Kannada URL.
+**It must be complete before `kn` joins `routing.locales`.** `check:i18n` check 4
+enforces exactly that: once a locale is live, every key in `en.json` must exist
+in its file, so an unfinished translation fails the build rather than blanking a
+page. While `kn` is not live the same check only reports coverage.
 
-It holds the 23 interface strings that the deleted `content/ui-strings.ts`
-carried, remapped onto the current namespaces. They are kept because they are
-the starting point for translation, not because they are ready:
+It used to be called `kn.partial.json`, and the `.partial` was the safety device
+— nothing could load a file by that name. That is retired: Kannada is now
+shipping, and the safeguard is the review, not the filename.
 
-> ⚠️ **These were written without a Kannada speaker.** They are standard terms
-> and more likely right than wrong, but that is not the standard for a state
-> government site in the state's own language. Every value needs a fluent
-> reader before it is published.
+> ⚠️ **This is a machine draft until a fluent reader has been through it.**
+> Machine Kannada on a Karnataka government site, in the state's own language, is
+> worse than English. `npm run translate -- --report` lists every string the
+> model was unsure about, with its reason — start there.
 
-One known drift to resolve at review time: `footer.taluksHeading` now reads
-"Browse by taluk" in English, while its Kannada still says "Explore by taluk"
-(ತಾಲ್ಲೂಕಿನ ಪ್ರಕಾರ ಅನ್ವೇಷಿಸಿ).
+The 19 strings that came from the deleted `content/ui-strings.ts` were written
+without a Kannada speaker and carry no authority; the first translation run uses
+`--all` so they are redrafted and reviewed like everything else. One known drift
+they contain: `footer.taluksHeading` reads "Browse by taluk" in English while its
+Kannada still says "Explore by taluk" (ತಾಲ್ಲೂಕಿನ ಪ್ರಕಾರ ಅನ್ವೇಷಿಸಿ).
 
-Four keys from the old dictionary were dropped rather than remapped, because
-the English they translated no longer exists: `nav.experiences` (Experiences is
-a homepage anchor, not a header link), `common.taluk`, and the two strings that
-belonged to the removed language toggle. One of those is worth keeping by hand
-if a Kannada locale ever ships — the honest notice the footer showed only in
-Kannada:
+## `npm run translate`
 
-> ಸ್ಥಳಗಳ ವಿವರಣೆಗಳು ಇಲಾಖೆಯ ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಪಠ್ಯದಲ್ಲಿವೆ. ಕನ್ನಡ ಪಠ್ಯ ಶೀಘ್ರದಲ್ಲೇ.
-> ("Destination descriptions are the department's official English text.")
+Drafts `kn.json` from `en.json` with Claude — see the header of
+`scripts/translate.mjs` for why not Cloud Translation, and for what it refuses
+to let the model touch. Three things worth knowing:
+
+- **It never overwrites a human.** A string already in `kn.json` with no
+  machine-written cache row is treated as hand-written and kept, so a reviewer's
+  correction survives every later run. The cache is keyed on a hash of the
+  ENGLISH, so editing an English string re-translates that one and nothing else.
+- **Proper nouns never reach the model.** Place names, taluk names, dynasties and
+  people are masked out and restored afterwards, staying in Latin script inside
+  Kannada text — normal on Indian government sites. Transliterating them is a
+  separate, human job.
+- **A mangled string is rejected, not published.** If the proper-noun tokens or
+  the ICU placeholders come back altered, that string is left in English and
+  named at the end of the run.
+
+It needs `ANTHROPIC_API_KEY` in `.env.local`. `--dry` prints the ledger and the
+prompt without spending anything.
+
+## What is still English on a Kannada page
+
+By decision, not omission — say so in the notice rather than filing it as a bug:
+
+1. **The department's 111 destination descriptions.** Their Kannada has to come
+   from them, and their published Kannada PDF extracts with a broken character
+   mapping. `common.englishContentNotice` tells the reader this.
+2. **`content/official-links.ts` labels** — they title English pages on other
+   people's domains.
+3. **`content/officials.ts` names and designations** — a verbatim transcription
+   from a client-supplied image. The state publishes those titles in Kannada
+   itself; ours would be an invention.
+
+Also: the search index's aliases are romanised ("belgaum belgaon", "savadatti
+sawadatti"), so a visitor typing Kannada script matches nothing. Kannada-script
+aliases are a follow-up once place names have Kannada at all.
 
 ## Turning Kannada on
 
-The route tree is already shaped for it. In order:
+1. `npm run translate -- --all`, then a fluent reader reviews `kn.json`.
+2. Add `"kn"` to `locales` in `i18n/routing.ts`. That is the whole switch — the
+   fonts, the locale-aware links, the toggle, hreflang, locale-aware canonicals
+   and the sitemap loop are all already in place and inert at one locale.
 
-1. Complete `kn.partial.json` against `en.json` — `npm run translate` drafts it,
-   then a fluent reader reviews every string.
-2. Rename it to `kn.json`, add `"kn"` to `routing.locales`.
-3. Load Noto Sans Kannada, scoped to `:lang(kn)`. Request it **without** a
-   weight array: it is a variable font, and asking `next/font` for discrete
-   weights fails the build with a webpack `TypeError` that names neither the
-   font nor the weight.
-4. hreflang and locale-aware canonicals via `lib/canonical.ts`, and the
-   `alternates.languages` loop already in `app/sitemap.ts`.
-5. Switch internal links to the typed `Link` from `@/i18n/navigation` — a plain
-   `href` on a `/kn` page leads silently back to English.
-
-Commit `3881181` is a working reference for steps 3–5 (a since-reverted attempt
-at the same thing with a different route structure). Read it for the hreflang
-and font details, not for its architecture.
+Commit `3881181` is a since-reverted attempt at the same thing with a different
+route structure. Read it for the font details, not for its architecture.
