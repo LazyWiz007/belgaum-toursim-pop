@@ -33,7 +33,7 @@ import { defineRouting } from "next-intl/routing";
  * site should not guess; the visitor picks the language with the toggle.
  */
 export const routing = defineRouting({
-  locales: ["en"],
+  locales: ["en", "kn"],
   defaultLocale: "en",
   localePrefix: "as-needed",
   localeDetection: false,
