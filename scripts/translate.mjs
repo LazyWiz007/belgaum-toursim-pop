@@ -79,9 +79,9 @@ const REPORT = process.argv.includes("--report");
 /**
  * Terms the model never sees.
  *
- * Each is swapped for an opaque token before the call and put back after.
- * Tokens are shaped so nothing will "helpfully" translate them, and so they
- * survive a round trip intact.
+ * Each is swapped for a numbered placeholder before the call and put back
+ * after, so the model never sees the name and cannot "improve" it. See TOKEN
+ * below for why the placeholder is visible rather than invisible.
  */
 function protectedTerms(destinations, taluks) {
   const terms = new Set([
@@ -102,7 +102,24 @@ function protectedTerms(destinations, taluks) {
   return [...terms].filter(Boolean).sort((a, b) => b.length - a.length);
 }
 
-/** U+2063 INVISIBLE SEPARATOR around an index — nothing to translate inside. */
+/*
+ * The placeholder a masked proper noun leaves behind.
+ *
+ * ⟦0⟧, ⟦1⟧ — VISIBLE, deliberately. The Google-era version of this script used
+ * U+2063 INVISIBLE SEPARATOR around the digit, which was a reasonable choice for
+ * a statistical translator that would leave anything strange alone. It is a bad
+ * choice for a language model: the token cannot be seen in the prompt (the
+ * example in the system prompt rendered as a bare "0"), cannot be reasoned about
+ * when deciding where a proper noun belongs in Kannada word order, and any
+ * separator quietly dropped in the JSON round trip costs the whole string —
+ * `tokensIntact` rejects it and it stays English.
+ *
+ * `⟦` and `⟧` (U+27E6/U+27E7) appear nowhere in the catalogue, checked, so there
+ * is nothing to collide with.
+ */
+const TOKEN = (i) => `\u27E6${i}\u27E7`;
+const TOKEN_RE = /\u27E6(\d+)\u27E7/g;
+
 function mask(text, terms) {
   const found = [];
   let out = text;
@@ -110,19 +127,19 @@ function mask(text, terms) {
     const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "g");
     out = out.replace(re, (m) => {
       found.push(m);
-      return `⁣${found.length - 1}⁣`;
+      return TOKEN(found.length - 1);
     });
   }
   return { masked: out, found };
 }
 
 function unmask(text, found) {
-  return text.replace(/⁣(\d+)⁣/g, (_, i) => found[Number(i)] ?? "");
+  return text.replace(TOKEN_RE, (_, i) => found[Number(i)] ?? "");
 }
 
 /** Every mask token that went out must come back, exactly once. */
 function tokensIntact(masked, translated) {
-  const of = (s) => (s.match(/⁣\d+⁣/g) ?? []).sort().join(",");
+  const of = (s) => (s.match(TOKEN_RE) ?? []).sort().join(",");
   return of(masked) === of(translated);
 }
 
@@ -143,15 +160,15 @@ REGISTER
 - Match the sentence count of the English exactly. Do not merge, split, explain or embellish.
 
 THINGS YOU MUST REPRODUCE EXACTLY, CHARACTER FOR CHARACTER
-- Tokens shaped like ⁣0⁣ or ⁣12⁣ (a digit between two invisible separators). These stand for proper nouns that have been removed. Put every one back, unchanged, in the position ${TARGET_NAME} word order requires. Never translate, reorder the digits, drop or duplicate one.
+- Placeholders shaped like \u27E60\u27E7 or \u27E612\u27E7 — a number inside white square brackets. Each stands for a proper noun (a place, a taluk, a dynasty, a person) removed before sending. Put every placeholder back exactly as it appears, in the position ${TARGET_NAME} word order requires. Never translate one, never change its number, never drop or duplicate one, and never invent one that was not there.
 - ICU placeholders in braces: {count}, {name}, {taluk}, {query}, {date}. Keep the brace and the English identifier inside it.
 - ICU plural and select syntax: {count, plural, one{...} other{...}} and {n, selectordinal, ...}. Keep the structure and the English keywords (plural, select, selectordinal, one, two, few, many, other) in Latin letters. Translate only the text INSIDE each branch. ${TARGET_NAME} plural rules differ from English — if a branch does not apply, still provide it, using the form a ${TARGET_NAME} reader would expect.
 - Markup tags: <em>, <link>, <kbd>, <ordinal> and their closing tags. Keep them in place around the words they wrapped in the English.
 
 DO NOT
-- Do not translate anything inside a ⁣n⁣ token, a brace, or an angle bracket.
+- Do not translate anything inside a \u27E6n\u27E7 placeholder, a brace, or an angle bracket.
 - Do not add a fact the English does not state, and do not remove one. Several of these strings say what the department has not confirmed; that hedging is the point and must survive.
-- Do not transliterate the ⁣n⁣ tokens into ${TARGET_NAME} script. They are restored as Latin-script proper nouns and that is deliberate.
+- Do not transliterate the \u27E6n\u27E7 placeholders, and do not write the proper noun back in yourself. They are restored afterwards as Latin-script names, which is deliberate: Latin-script proper nouns inside ${TARGET_NAME} text are normal on Indian government sites, and transliterating them is a separate human job.
 
 OUTPUT
 Return ONLY a JSON object, no prose and no code fence:
