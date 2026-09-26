@@ -9,12 +9,25 @@ import { defineRouting } from "next-intl/routing";
  * always has — `localePrefix: "as-needed"` means the default locale never
  * gets a prefix, `/explore` stays `/explore`. Nothing visible changes.
  *
- * When Kannada content is ready, Phase 2 is: add `"kn"` to `locales` here
- * and to `generateStaticParams` in `app/[locale]/layout.tsx`, and provide
- * `messages/kn.json`. English URLs never gain a prefix; Kannada gets
- * `/kn/*`. Until real Kannada content exists, a `/kn` tree would be 145
- * near-duplicate English pages claiming a Kannada site to search engines
- * — the reason the previous route-based attempt was reverted on 2026-09-23.
+ * Adding `"kn"` to `locales` is the ENTIRE switch — `generateStaticParams`
+ * already maps over this array, and the fonts, locale-aware links, language
+ * toggle, hreflang, canonicals and sitemap loop are all built and inert.
+ * English URLs never gain a prefix; Kannada gets `/kn/*`.
+ *
+ * What gates it is the Kannada itself: `messages/kn.json` must be complete
+ * (`check:i18n` check 4 enforces that for a live locale) and **read by a fluent
+ * speaker first**. `npm run translate` drafts it with Claude; a machine draft
+ * on a Karnataka government site, in the state's own language, is worse than
+ * English.
+ *
+ * ── A RULE THAT WAS REVERSED, SO IT IS NOT RE-DERIVED ───────────────────
+ *
+ * The 2026-09-23 attempt was reverted partly because a `/kn` tree whose bodies
+ * were English would be near-duplicate pages claiming a Kannada site. On
+ * 2026-09-26 the user overruled that: everything the site itself authors is
+ * translated, and the department's 111 destination descriptions stay English
+ * until they supply their source document, with `EnglishContentNotice` saying
+ * so on the pages that carry them. Partial is accepted deliberately.
  *
  * `localeDetection: false` — no Accept-Language redirecting. A government
  * site should not guess; the visitor picks the language with the toggle.

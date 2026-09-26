@@ -201,6 +201,81 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-09-26 — Kannada: Claude drafts it, and /kn is one line away
+
+Two commits, `1841403` and `2f65f69`.
+
+**The catalogue is not translated yet.** There is no `ANTHROPIC_API_KEY` in the
+environment and no `.env.local`, so `npm run translate` cannot run here. The
+script, and every piece of plumbing it feeds, is built and verified; the draft
+itself is the outstanding step.
+
+**`scripts/translate.mjs` now calls Claude.** The Google Cloud Translation path
+it replaces had never run once — the API is not enabled on
+`GOOGLE_MAPS_API_KEY`, every call 403s. `ANTHROPIC_API_KEY` already runs Ask
+Belagavi, so this needs no new credential or billing decision. What it buys:
+
+- ICU plural/select and rich-text tags are **translated instead of skipped**.
+  Translate v2 needed `{count}` and `<em>` masked behind tokens and refused the
+  4 plural strings outright; Claude is told to keep the syntax byte-exact and
+  translate inside the branches.
+- A register — formal, plain, matching sentence count. A state government site
+  has a voice and Translate v2 has no notion of one.
+- **A confidence and a reason per string.** `npm run translate -- --report`
+  lists them least-confident-first. This is what makes a 462-unit human review
+  affordable: the reviewer starts with the flagged ~40, not all of them.
+
+Proper-noun masking is kept — never a workaround for a weak translator but a
+safeguard, since a wrong place name is the error that actually misdirects
+someone. **A mangled string is rejected and left in English**, not published:
+if the proper-noun tokens or an ICU placeholder come back altered, the run names
+it at the end. The cache is written after every batch, so a mid-run failure
+costs a batch rather than 462 strings.
+
+`messages/kn.partial.json` → `messages/kn.json`. The `.partial` was the
+safeguard; it is retired because the real one is the review, and `check:i18n`
+check 4 already refuses an incomplete catalogue for a live locale.
+
+**Also fixed: no script had ever loaded `.env.local`** — no dotenv, no flag —
+so `translate` and `geocode` only ever saw shell variables. Both now run with
+`--env-file-if-exists=.env.local` (Node 26).
+
+**All of the `/kn` plumbing is in, and inert.** Adding `"kn"` to
+`routing.locales` is genuinely the whole switch; proved by doing it with a stub
+catalogue, checking everything below, and reverting.
+
+- **Locale-aware links.** 20 files imported `next/link`, plus five internal
+  `<a href={…}>` that bypassed Link. All now use the `Link` from
+  `@/i18n/navigation` that had been exported and unused since day one. On a
+  `/kn` page a plain href leads silently back to English — verified zero such
+  hrefs across the `/kn` tree.
+- **The toggle is back, route-based**, as one component rather than markup
+  duplicated twice. It renders nothing at one locale (a dead toggle has been
+  removed from this header twice). It does **not** use `<Link locale="en">`:
+  that emits a prefix even for the default locale, so switching to English gave
+  `/en/explore`, measured as a 307 to `/explore`. It uses `localePath()`
+  instead. It carries the query string via `useSyncExternalStore`, not
+  `useSearchParams`, which from the layout would have forced a Suspense
+  boundary on all 145 pages.
+- **Kannada fonts, and a 212 KB mistake caught only by measuring.** The obvious
+  implementation looked right and was not: `next/font` preloads any face whose
+  className renders, so every ENGLISH page preloaded both Noto faces — 5 files,
+  314 KB, of which 212 KB was Kannada an English reader can never see. Exactly
+  the cost these faces were deleted for in September. `preload: false` plus
+  adding the tokens only on a non-English document → 3 files / 101 KB on both
+  locales, `@font-face` and `:lang(kn)` intact so Kannada still renders on
+  demand. **Do not "optimise" this back by adding preload.**
+- `:lang(kn)` keeps **the Latin faces first** in both font stacks, so proper
+  nouns left in Latin script keep Cormorant and Manrope.
+- **`EnglishContentNotice`** says why the description is English, on the three
+  pages carrying department prose. Nothing in English, nothing at one locale.
+
+### What is left
+
+1. Put `ANTHROPIC_API_KEY` in `.env.local`, run `npm run translate -- --all`.
+2. A fluent reader reviews `/kn` on a dev server, `--report` order first.
+3. Add `"kn"` to `routing.locales`. One line.
+
 ### 2026-09-26 — Code review of the i18n work: one real bug, two new guards
 
 Reviewed all 10 i18n commits. Four commits of fixes (`c016663`..`2814af3`).
@@ -1764,6 +1839,11 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 | 2026-09-25 | next-intl adopted: `app/[locale]/` + middleware, **en only**, as-needed prefixes | The i18n foundation the user asked for. One locale means the same 145 URLs and zero visible change, but the tree is shaped for `/kn`. Most of the original Phase 2 list is now *done* — the `ui-strings` merge, hreflang, locale-aware canonicals and the sitemap loop all shipped 2026-09-25 and were tested with `kn` switched on. What is left is genuinely only: add `"kn"` to `routing.locales`, and supply a reviewed `messages/kn.json`. Kannada stays gated on real content. |
 | 2026-09-25 | ~~`LanguageProvider` + `content/ui-strings.ts` stay until Phase 2~~ **Superseded the same day: both deleted.** | Two string systems in one render was a bug in waiting, not just duplication — they contended over `<html lang>`, and 11 strings existed twice. The user's call: one mechanism, no legacy baggage. The EN/ಕನ್ನಡ toggle went with them; its 23 Kannada strings are kept, unshipped, in `messages/kn.partial.json`. |
 | 2026-09-25 | `[locale]` + middleware over route groups, accepting the no-JS 404 limitation | Route groups (the reverted 2026-09-23 architecture) render full-HTML 404s with no middleware, but forfeit next-intl's typed navigation. User chose the canonical next-intl structure; the cost is that 404 bodies are flight-payload-only for no-JS visitors (open Next.js bug with middleware rewrites). Status 404 + `noindex` are unaffected. |
+| 2026-09-26 | **`/kn` ships with the department's destination text still English** — reverses 2026-09-23 and 2026-09-25 | The user's call: "we want the entire site converted to kn our side, it's fine if it is partial en for now." The earlier rule was that `/kn` must not publish pages whose bodies are English, for duplicate-content reasons. Everything the site authors IS Kannada; only the department's 111 descriptions are not, and `EnglishContentNotice` says so on the pages that show them. `i18n/routing.ts` still carried the old rule in a comment — updated, not left to mislead. |
+| 2026-09-26 | Claude drafts the Kannada, not Google Cloud Translation | No new credential or billing decision, and it translates the ICU plural/rich-text strings Translate v2 had to skip. Decisive extra: a per-string confidence, which is what makes a 462-unit native review affordable. Machine translation of OUR interface copy is fine; the standing refusal to machine-translate the DEPARTMENT's official text is untouched. |
+| 2026-09-26 | Kannada faces use `preload: false` and are declared only on a non-English document | Measured: preloading them from the shared layout cost every English page 212 KB of font it can never render. The swap flash on a Kannada page is the smaller harm. This is the second time these faces have been a pure cost to English visitors; do not re-add preload. |
+| 2026-09-26 | The language toggle builds its href with `localePath()`, not `<Link locale=…>` | next-intl's Link prefixes even the default locale when `locale` is passed, so English links became `/en/explore` — a 307 redirect on every switch and `/en/…` URLs in the markup, both pointless under `localePrefix: "as-needed"`. |
+| 2026-09-26 | The toggle renders nothing while there is one locale | Third time of asking. A language control that cannot deliver a second language is worse on a government site than none; tying it to `routing.locales.length` means it cannot exist before it works, and needs no one to remember to add it. |
 | 2026-09-26 | List messages are read through `messageList()`, never a bare `as string[]` | A blind cast on `t.raw()` turns a deformed catalogue into `.map is not a function` thrown from inside a component, naming neither the key nor the file. The checked version names the key. It throws rather than rendering nothing, because the lists are the department's outstanding questions. |
 | 2026-09-26 | `flatten`/`nest` live in one place (`scripts/lib/message-tree.mjs`), with a round-trip assertion | Two copies existed and disagreed about arrays, which is how `npm run translate` came to rebuild every list as an object. A list is one leaf for key lookup but many strings for translation; that distinction is now stated once. |
 | 2026-09-26 | `enterLocale` in every route file is **enforced**, not conventional (check 7) | The prerender loss it prevents has no visible symptom — the build reports the page generated and serves it on demand. A comment had asserted the invariant was structural; it was not. |
