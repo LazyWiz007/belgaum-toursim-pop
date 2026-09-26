@@ -13,6 +13,7 @@ import { ExploreFilters } from "@/components/explore/ExploreFilters";
 import { TalukBrowse } from "@/components/explore/TalukBrowse";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 import { alternates } from "@/lib/canonical";
+import { EnglishContentNotice } from "@/components/site/EnglishContentNotice";
 
 export async function generateMetadata({
   params,
@@ -72,6 +73,7 @@ export default async function ExplorePage({
             <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-charcoal/75">
               {t("standfirst", { count: list.length })}
             </p>
+            <EnglishContentNotice />
           </header>
 
           {/* Taluk is the browse axis, not category: the department classifies

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
@@ -12,6 +12,7 @@ import { DestinationHero } from "@/components/explore/DestinationHero";
 import { DestinationCard } from "@/components/explore/DestinationCard";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 import { alternates } from "@/lib/canonical";
+import { EnglishContentNotice } from "@/components/site/EnglishContentNotice";
 
 /**
  * One destination.
@@ -161,6 +162,7 @@ export default async function DestinationPage({
             >
               {d.history ?? d.summary}
             </p>
+            <EnglishContentNotice />
             {d.sourced && (
               <p className="mt-6 max-w-xl text-[0.8125rem] leading-relaxed text-charcoal/50">
                 {t("sourceNote")}

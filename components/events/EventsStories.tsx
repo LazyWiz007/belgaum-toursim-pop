@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { EVENTS, EVENTS_INTRO, type EventCard } from "@/content/events";
 import { Frame } from "@/components/media/Frame";
 import { VineDivider } from "@/components/ornament/Pattern";
+import { Link } from "@/i18n/navigation";
 
 /**
  * Events & Stories.
@@ -42,7 +43,7 @@ export async function EventsStories() {
               {t("intro.body")}
             </p>
 
-            <a href={EVENTS_INTRO.href} className="group mt-8 inline-flex items-center gap-2.5">
+            <Link href={EVENTS_INTRO.href} className="group mt-8 inline-flex items-center gap-2.5">
               <span className="label text-forest transition-colors duration-500 group-hover:text-turmeric">
                 {t("intro.cta")}
               </span>
@@ -57,7 +58,7 @@ export async function EventsStories() {
               >
                 <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
               </svg>
-            </a>
+            </Link>
           </header>
 
           <ul className="grid gap-x-7 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
@@ -76,7 +77,7 @@ export async function EventsStories() {
 function Card({ event: e }: { event: EventCard }) {
   const t = useTranslations("events");
   return (
-    <a href={e.href} className="group relative block">
+    <Link href={e.href} className="group relative block">
       <div className="relative aspect-[4/3] overflow-hidden">
         <Frame
           slug={e.media}
@@ -138,6 +139,6 @@ function Card({ event: e }: { event: EventCard }) {
           style={{ transitionTimingFunction: "var(--ease-cine)" }}
         />
       </div>
-    </a>
+    </Link>
   );
 }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { cardImage, type Destination } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";

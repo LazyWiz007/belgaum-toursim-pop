@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Manrope,
+  Noto_Sans_Kannada,
+  Noto_Serif_Kannada,
+} from "next/font/google";
 import "../globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
@@ -33,6 +38,41 @@ const manrope = Manrope({
 });
 
 /*
+ * The Kannada faces.
+ *
+ * ⚠️ **No `weight` array, deliberately.** Both are variable fonts, and asking
+ * `next/font` for discrete weights fails the build with a webpack `TypeError`
+ * that names neither the font nor the weight — an hour lost the first time.
+ * Omitting it gets the full variable range, which is what we want anyway.
+ *
+ * ⚠️ **`preload: false` is load-bearing, and it is not an optimisation.**
+ * `next/font` preloads any face whose className is rendered, and these two are
+ * 90 KB and 122 KB — measured. Preloaded from a shared layout that also serves
+ * English, every English visitor downloaded 212 KB of Kannada they can never
+ * see, which is precisely the reason these faces were deleted once already.
+ * With `preload: false` the `@font-face` rules still ship but the browser
+ * fetches the files only when a glyph actually needs them, which on an English
+ * page is never.
+ *
+ * The trade is a brief fallback flash on a Kannada page instead of a preload.
+ * `display: "swap"` means the text is readable throughout, and paying that on
+ * the Kannada pages beats taxing every English one.
+ */
+const notoSerifKannada = Noto_Serif_Kannada({
+  subsets: ["kannada"],
+  variable: "--font-kannada-serif",
+  display: "swap",
+  preload: false,
+});
+
+const notoSansKannada = Noto_Sans_Kannada({
+  subsets: ["kannada"],
+  variable: "--font-kannada-sans",
+  display: "swap",
+  preload: false,
+});
+
+/*
  * This is the ROOT layout, but it lives under a dynamic `[locale]` segment
  * on purpose (see `i18n/routing.ts`). Two things only a root layout may do
  * depend on the locale, so the locale must be a route fact above it:
@@ -48,11 +88,10 @@ const manrope = Manrope({
  * build time, not per request. Today it yields one locale and the same 145
  * URLs as before; Phase 2 adds `"kn"` here and in `routing.locales`.
  *
- * The Noto Sans Kannada face was loaded here at three weights, on every
- * page, for zero rendered glyphs — the hero stopped showing Kannada script
- * and the language toggle was removed. It comes back with Kannada content,
- * scoped to `:lang(kn)`; until then it was pure cost. The `--font-kannada`
- * token went with it.
+ * The Kannada faces were removed once for being loaded on every page for zero
+ * rendered glyphs. They are back now that there is Kannada to render, and the
+ * lesson is kept: they are scoped to `:lang(kn)` in `app/globals.css`, so an
+ * English page defines the tokens and requests no files.
  */
 
 export function generateStaticParams() {
@@ -97,7 +136,17 @@ export default async function RootLayout({
   }));
 
   return (
-    <html lang={locale} className={`${cormorant.variable} ${manrope.variable}`}>
+    <html
+      lang={locale}
+      /* The Kannada tokens are added only on a Kannada document. `:lang(kn)` in
+         globals.css would already stop an English page USING them, but not
+         defining them — and belt and braces here is cheap. */
+      className={[
+        cormorant.variable,
+        manrope.variable,
+        ...(locale === "en" ? [] : [notoSerifKannada.variable, notoSansKannada.variable]),
+      ].join(" ")}
+    >
       {/* `suppressHydrationWarning` is for browser extensions, not for us.
           Grammarly and friends write attributes onto <body> (
           `data-gr-ext-installed`, `data-new-gr-c-s-check-loaded`) before React

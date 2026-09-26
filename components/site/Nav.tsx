@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-// next-intl's usePathname, not next/navigation's: the middleware rewrites
-// `/` to `/en` internally, and the plain hook returns the rewritten path —
-// so `=== "/"` failed and the homepage nav rendered solid ivory over the
-// hero. This one strips the locale and returns the path the visitor sees.
-import { usePathname } from "@/i18n/navigation";
 import { Masthead } from "./Masthead";
 import { openSearch } from "@/lib/search-bus";
 import { TextSize } from "./TextSize";
 import { MoreMenu } from "./MoreMenu";
+import { LanguageToggle } from "./LanguageToggle";
 import { OVER_HERO_SHADOW } from "./nav-shadow";
 import { MORE_MENU } from "@/content/official-links";
+// Both from next-intl, not next/link and next/navigation:
+//  - `usePathname` strips the locale. The middleware rewrites `/` to `/en`
+//    internally and the plain hook returns that, so `=== "/"` failed and the
+//    homepage nav rendered solid ivory over the hero.
+//  - `Link` adds the locale prefix. A plain href on a /kn page leads silently
+//    back to English, which looks fine and is wrong.
+import { Link, usePathname } from "@/i18n/navigation";
 
 /**
  * Real routes, in the order the site reads.
@@ -187,6 +189,8 @@ export function Nav() {
               {tNav("search")}
             </button>
 
+            <LanguageToggle solid={solid} />
+
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -300,6 +304,7 @@ export function Nav() {
               {tNav("search")}
             </button>
 
+            <LanguageToggle variant="menu" />
           </div>
         </div>
       </div>

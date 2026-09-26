@@ -4,6 +4,7 @@ import { Frame } from "@/components/media/Frame";
 import { Pattern } from "@/components/ornament/Pattern";
 import { ScriptNote } from "@/components/ornament/ScriptNote";
 import { PlanIcon } from "./PlanIcon";
+import { Link } from "@/i18n/navigation";
 
 /**
  * The practical band.
@@ -62,7 +63,7 @@ export async function PlanYourTrip() {
             <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-9 sm:gap-x-14">
               {PLAN_ENTRIES.map((entry) => (
                 <li key={entry.slug}>
-                  <a href={entry.href} className="group flex w-[7.5rem] flex-col items-start gap-3.5">
+                  <Link href={entry.href} className="group flex w-[7.5rem] flex-col items-start gap-3.5">
                     <span
                       className="flex h-14 w-14 items-center justify-center rounded-full border border-ivory/35 text-ivory
                                  transition-all duration-500 group-hover:border-turmeric group-hover:bg-ivory/10 group-hover:text-warm"
@@ -78,7 +79,7 @@ export async function PlanYourTrip() {
                         {t(`entries.${entry.slug}.hint`)}
                       </span>
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -86,7 +87,7 @@ export async function PlanYourTrip() {
 
           {/* Featured itinerary. Borderless like everything else — the image
               and the darker ground do the separating, not a box. */}
-          <a
+          <Link
             href={FEATURED_ITINERARY.href}
             className="group relative block w-full overflow-hidden lg:w-[26rem] xl:w-[30rem]"
           >
@@ -145,7 +146,7 @@ export async function PlanYourTrip() {
                 style={{ transitionTimingFunction: "var(--ease-cine)" }}
               />
             </div>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

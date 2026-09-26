@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -16,6 +16,7 @@ import { DestinationGrid } from "@/components/explore/DestinationGrid";
 import { ExploreFilters } from "@/components/explore/ExploreFilters";
 import { enterLocale, localeOf, type LocaleParams } from "@/i18n/params";
 import { alternates } from "@/lib/canonical";
+import { EnglishContentNotice } from "@/components/site/EnglishContentNotice";
 
 /**
  * One taluk.
@@ -103,6 +104,7 @@ export default async function TalukPage({
                   ? t("photoAll")
                   : t("photoSome", { count: pictured })}
             </p>
+            <EnglishContentNotice />
           </header>
 
           <div className="mt-14">

@@ -164,7 +164,25 @@
     font-family: var(--font-serif);
   }
 
-  /* Kannada script has no glyphs in Cormorant or Manrope. */
+  /* Kannada has no glyphs in Cormorant or Manrope — not a thin set, none.
+     Left alone, every Kannada heading falls through to whatever the OS
+     supplies: inconsistent across Android builds, tofu on some Windows
+     installs.
+
+     Scoped to `:lang(kn)`, which the layout puts on <html> from the route, so
+     an English document neither downloads these faces nor redefines a token.
+
+     The LATIN faces stay first in each stack, deliberately. Proper nouns —
+     place names, taluk names, dynasties — remain in Latin script inside
+     Kannada text (see scripts/translate.mjs), so Cormorant and Manrope must
+     win for those runs and Noto picks up the Kannada around them. Reversing
+     the order sets "Kittur Fort" in a Kannada face mid-sentence. */
+  :lang(kn) {
+    --font-serif: var(--font-cormorant), var(--font-kannada-serif),
+      "Noto Serif Kannada", Georgia, serif;
+    --font-sans: var(--font-manrope), var(--font-kannada-sans),
+      "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  }
 
   /* Temple-arch silhouette, taken from the district pattern artboards.
      Used as an image mask so a photograph reads as a considered object

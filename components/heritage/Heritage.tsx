@@ -4,6 +4,7 @@ import { Frame } from "@/components/media/Frame";
 import { Pattern } from "@/components/ornament/Pattern";
 import { ScriptNote } from "@/components/ornament/ScriptNote";
 import { messageList } from "@/lib/messages";
+import { Link } from "@/i18n/navigation";
 
 /**
  * Heritage.
@@ -73,7 +74,7 @@ export async function Heritage() {
             {t("teaser.note")}
           </p>
 
-          <a
+          <Link
             href={HERITAGE.href}
             className="group mt-9 inline-flex items-center gap-3 rounded-full bg-forest py-3.5 pl-7 pr-6
                        transition-all duration-500 hover:bg-ghats"
@@ -91,7 +92,7 @@ export async function Heritage() {
             >
               <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
             </svg>
-          </a>
+          </Link>
 
           <ScriptNote
             tone="moss"
