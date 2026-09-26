@@ -62,27 +62,26 @@ const CACHE = "messages/.translate-cache.json";
 const TARGET_NAME = "Kannada";
 
 /**
- * Strings per request.
+ * How much goes in one request.
  *
- * Small enough that one bad response costs little and the model keeps the whole
- * batch in view; large enough that the cached system block is amortised. Batches
- * are grouped by namespace, so a request tends to be one screen of the site —
- * all of `filters.*` together reads as a set rather than as 17 orphans.
+ * Capped by CHARACTERS, not by a count of strings, because the reply is what has
+ * a ceiling and its size tracks the input's length rather than how many strings
+ * it was split into. Measured on the first real run: Kannada costs roughly **5
+ * output tokens per English character** once the JSON keys, confidences and notes
+ * are counted — 40 strings averaged ~10,900 output tokens, and the largest batch
+ * (~3,000 characters) blew through a 16,384 ceiling and was lost.
+ *
+ * 1,800 characters is therefore about 9,000 tokens expected against a 32,000
+ * ceiling — comfortable headroom rather than a coin flip on the long batches.
+ * The string cap still applies so a namespace of one-word labels does not send
+ * hundreds at once, and batches are still filled in namespace order, so a
+ * request tends to be one screen of the site.
  */
-const BATCH = 40;
+const CHAR_BUDGET = 1800;
+const MAX_STRINGS = 40;
 
-/*
- * Output ceiling per request.
- *
- * Generous on purpose. The worst batch is ~3,000 characters of English, and
- * Kannada tokenises far more heavily than Latin script — an Indic codepoint can
- * cost a token on its own — so the reply plus its JSON scaffolding, confidences
- * and notes can run several times the input. At 8192 the longest batches
- * (`about`, `plan`, `planPages`) sat close enough to the ceiling that a
- * truncated reply was a real risk, and a truncated reply is invalid JSON: the
- * batch would fail for a reason that looked like a parse bug.
- */
-const MAX_TOKENS = 16384;
+/** See CHAR_BUDGET: ~5 output tokens per English character, so leave room. */
+const MAX_TOKENS = 32000;
 
 const REDO = process.argv.includes("--all");
 const DRY = process.argv.includes("--dry");
@@ -155,12 +154,49 @@ function tokensIntact(masked, translated) {
   return of(masked) === of(translated);
 }
 
-const ICU_OR_TAG = /\{[^{}]*\}|<\/?[a-zA-Z][^>]*>/g;
+const TAG = /<\/?[a-zA-Z][^>]*>/g;
+const BRACED = /\{[^{}]*\}/g;
+const ICU_ARG = /\{\s*([A-Za-z_]\w*)\s*,\s*(plural|select|selectordinal)\s*,/g;
+const ICU_KEYWORD = /(?:^|[\s{])(=\d+|zero|one|two|few|many|other)\s*\{/g;
 
-/** Placeholders and tags must survive untouched — a translated one is a crash. */
+/**
+ * Placeholders and tags must survive translation — a translated `{count}` is a
+ * crash, not a typo.
+ *
+ * ⚠️ **A plural string cannot be checked by comparing its braces.** This
+ * originally did exactly that, and so rejected the model for doing what the
+ * prompt asks: in `{count, plural, one{result} other{results}}` the innermost
+ * braces are the BRANCH CONTENTS, and those are meant to come back as Kannada.
+ * `search.resultCount` and `talukPage.standfirstCount` were both thrown away
+ * for being correctly translated.
+ *
+ * So the check splits by what the string actually contains:
+ *
+ *  - No plural/select: every braced placeholder and every tag must match
+ *    exactly. Strict, and correct here — nothing inside a brace is translatable.
+ *  - Plural/select present: the STRUCTURE must match — the same argument names
+ *    (`{count, plural,`), the same branch keywords (`one{`, `other{`, `=0{`),
+ *    the same tags, and the same number of braces — while branch contents are
+ *    free to change, which is the entire point.
+ */
 function markupIntact(source, translated) {
-  const of = (s) => (s.match(ICU_OR_TAG) ?? []).sort().join(",");
-  return of(source) === of(translated);
+  const multiset = (s, re) => (s.match(re) ?? []).sort().join("\u0001");
+  if (multiset(source, TAG) !== multiset(translated, TAG)) return false;
+
+  const hasPlural = ICU_ARG.test(source);
+  ICU_ARG.lastIndex = 0;
+
+  if (!hasPlural) {
+    return multiset(source, BRACED) === multiset(translated, BRACED);
+  }
+
+  const braces = (s, ch) => s.split(ch).length - 1;
+  return (
+    multiset(source, ICU_ARG) === multiset(translated, ICU_ARG) &&
+    multiset(source, ICU_KEYWORD) === multiset(translated, ICU_KEYWORD) &&
+    braces(source, "{") === braces(translated, "{") &&
+    braces(source, "}") === braces(translated, "}")
+  );
 }
 
 const SYSTEM = `You translate interface text for the official tourism website of Belagavi district, Karnataka, from English into ${TARGET_NAME}.
@@ -207,9 +243,22 @@ function parseResponse(text) {
   return parsed.translations;
 }
 
+/*
+ * Streamed, and not for progress reporting.
+ *
+ * The SDK REFUSES a non-streaming request whose `max_tokens` is high enough that
+ * the call might exceed ten minutes — it throws before sending. With the ceiling
+ * at 32,000 that is every request here, so the first non-streaming attempt lost
+ * all 44 strings instantly with "Streaming is required for operations that may
+ * take longer than 10 minutes".
+ *
+ * `.stream()` + `finalMessage()` sidesteps it and still hands back one assembled
+ * message, so `usage` and `stop_reason` are read exactly as before. It is also
+ * what `app/api/chat/route.ts` does, for the same underlying reason.
+ */
 async function translateBatch(client, chunk) {
   const payload = Object.fromEntries(chunk.map((c) => [c.key, c.masked]));
-  const message = await client.messages.create({
+  const message = await client.messages.stream({
     model: MODEL,
     max_tokens: MAX_TOKENS,
     system: [
@@ -223,13 +272,13 @@ async function translateBatch(client, chunk) {
         content: `Translate these ${chunk.length} strings into ${TARGET_NAME}.\n\n${JSON.stringify(payload, null, 2)}`,
       },
     ],
-  });
+  }).finalMessage();
 
   // Say so plainly. Truncation otherwise surfaces as "did not return JSON",
   // which sends you looking for a parsing bug instead of raising the ceiling.
   if (message.stop_reason === "max_tokens") {
     throw new Error(
-      `Reply hit max_tokens (${MAX_TOKENS}) and is truncated. Lower BATCH or raise MAX_TOKENS.`,
+      `Reply hit max_tokens (${MAX_TOKENS}) and is truncated. Lower CHAR_BUDGET or raise MAX_TOKENS.`,
     );
   }
 
@@ -309,10 +358,25 @@ async function main() {
   // Group by namespace so each request is a coherent part of the site.
   todo.sort((a, b) => namespaceOf(a.key).localeCompare(namespaceOf(b.key)) || a.key.localeCompare(b.key));
 
+  /*
+   * Pack into batches by character budget. A single string longer than the whole
+   * budget still goes out on its own rather than being skipped.
+   */
+  const batches = [];
+  for (const job of todo) {
+    const last = batches[batches.length - 1];
+    const fits =
+      last &&
+      last.length < MAX_STRINGS &&
+      last.reduce((n, j) => n + j.en.length, 0) + job.en.length <= CHAR_BUDGET;
+    if (fits) last.push(job);
+    else batches.push([job]);
+  }
+
   const chars = todo.reduce((s, t) => s + t.en.length, 0);
   console.log(`${all.length} strings in ${SOURCE} → ${OUT}`);
   console.log(`  ${done.length} kept (unchanged since last run, or human-written)`);
-  console.log(`  ${todo.length} to translate — ${chars} characters, ~${Math.ceil(todo.length / BATCH)} requests`);
+  console.log(`  ${todo.length} to translate — ${chars} characters, ${batches.length} requests`);
   console.log(`  model: ${MODEL}`);
 
   if (DRY) {
@@ -331,8 +395,9 @@ async function main() {
   let outTokens = 0;
   const suspect = [];
 
-  for (let i = 0; i < todo.length; i += BATCH) {
-    const chunk = todo.slice(i, i + BATCH);
+  let sent = 0;
+  for (const chunk of batches) {
+    sent += chunk.length;
 
     /*
      * One bad batch must not cost the other eleven.
@@ -349,7 +414,7 @@ async function main() {
       ({ translations, usage } = await translateBatch(client, chunk));
     } catch (err) {
       for (const c of chunk) suspect.push([c.key, `batch failed: ${err.message}`]);
-      process.stdout.write(`  ${Math.min(i + BATCH, todo.length)}/${todo.length} — batch failed\n`);
+      process.stdout.write(`  ${sent}/${todo.length} — batch failed\n`);
       continue;
     }
 
@@ -387,7 +452,7 @@ async function main() {
     // 442-string run should cost the current batch, not the whole run.
     await writeFile(OUT, `${JSON.stringify(nest(done, en), null, 2)}\n`);
     await writeFile(CACHE, `${JSON.stringify(cache, null, 2)}\n`);
-    process.stdout.write(`  ${Math.min(i + BATCH, todo.length)}/${todo.length} translated\r`);
+    process.stdout.write(`  ${sent}/${todo.length} translated\r`);
   }
   console.log();
 
@@ -397,7 +462,7 @@ async function main() {
 
   console.log(`\nWrote ${OUT} — ${done.length} of ${all.length} strings.`);
   console.log(`Tokens: ${outTokens} out, cache ${cacheWrite} written / ${cacheRead} read.`);
-  if (cacheRead === 0 && todo.length > BATCH) {
+  if (cacheRead === 0 && batches.length > 1) {
     console.log("⚠ cache_read stayed at 0 across batches — the system block is not caching.");
   }
 

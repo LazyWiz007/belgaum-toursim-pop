@@ -1,0 +1,3365 @@
+{
+  "strings": {
+    "about.bestTime.overview": {
+      "hash": "6a78f1603ecc",
+      "en": "November to February",
+      "kn": "ನವೆಂಬರ್‌ನಿಂದ ಫೆಬ್ರವರಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.bestTime.practical": {
+      "hash": "d77d89de0d8a",
+      "en": "October to March",
+      "kn": "ಅಕ್ಟೋಬರ್‌ನಿಂದ ಮಾರ್ಚ್",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.browseAll": {
+      "hash": "188e20d9b898",
+      "en": "Browse all {count} places",
+      "kn": "ಎಲ್ಲ {count} ಸ್ಥಳಗಳನ್ನು ನೋಡಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.contactH3": {
+      "hash": "b37456c4530b",
+      "en": "Contact",
+      "kn": "ಸಂಪರ್ಕ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.description": {
+      "hash": "677c00b33d2d",
+      "en": "Belagavi — once Venugrama, the bamboo village — where Karnataka meets Maharashtra and Goa. The district’s story, and where this site’s information comes from.",
+      "kn": "Belagavi — ಒಂದು ಕಾಲದ ವೇಣುಗ್ರಾಮ, ಬಿದಿರಿನ ಊರು — Karnataka Maharashtra ಮತ್ತು Goa ಅನ್ನು ಸಂಧಿಸುವ ಸ್ಥಳ. ಜಿಲ್ಲೆಯ ಕಥೆ, ಮತ್ತು ಈ ತಾಣದ ಮಾಹಿತಿ ಎಲ್ಲಿಂದ ಬಂದಿದೆ ಎಂಬುದು.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "⟦1⟧ appears to be the state and ⟦0⟧/⟦3⟧ neighbouring states; word order assumes that reading."
+    },
+    "about.districtOfficeH3": {
+      "hash": "eed6837c3b29",
+      "en": "District Administration and Tourism Department, Belagavi",
+      "kn": "ಜಿಲ್ಲಾಡಳಿತ ಮತ್ತು ಪ್ರವಾಸೋದ್ಯಮ ಇಲಾಖೆ, Belagavi",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.districtSiteNote": {
+      "hash": "0d151dc87d30",
+      "en": "From the district’s own site, <link>belagavitourism.com</link>, read on {date}.",
+      "kn": "ಜಿಲ್ಲೆಯ ಸ್ವಂತ ತಾಣ <link>belagavitourism.com</link> ನಿಂದ, {date} ರಂದು ಓದಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.eyebrow": {
+      "hash": "6b21fb791ac0",
+      "en": "About",
+      "kn": "ಕುರಿತು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.factAntiquity": {
+      "hash": "136decdd6321",
+      "en": "earliest recorded antiquity",
+      "kn": "ದಾಖಲಾದ ಅತ್ಯಂತ ಹಳೆಯ ಪ್ರಾಚೀನತೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"recorded antiquity\" has no settled Kannada label; chose a plain descriptive phrase."
+    },
+    "about.factAntiquityValue": {
+      "hash": "2f0239219b57",
+      "en": "2nd c. AD",
+      "kn": "ಕ್ರಿ.ಶ. 2ನೇ ಶತಮಾನ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.factList": {
+      "hash": "9910bbdc60c6",
+      "en": "places in the department’s 2024 list",
+      "kn": "ಇಲಾಖೆಯ 2024ರ ಪಟ್ಟಿಯಲ್ಲಿನ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.factTaluks": {
+      "hash": "c408ae0f5256",
+      "en": "taluks in the district",
+      "kn": "ಜಿಲ್ಲೆಯಲ್ಲಿನ ತಾಲ್ಲೂಕುಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.factVisits": {
+      "hash": "f122b521729a",
+      "en": "visits recorded across 2024",
+      "kn": "2024ರಲ್ಲಿ ದಾಖಲಾದ ಭೇಟಿಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.figChurch": {
+      "hash": "1e5f99814848",
+      "en": "St. Mary’s Church, Belagavi",
+      "kn": "ಸೇಂಟ್ ಮೇರಿ ಚರ್ಚ್, Belagavi",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.figCraft": {
+      "hash": "d20362580072",
+      "en": "Hand-woven craft from Belagavi",
+      "kn": "Belagaviದ ಕೈಮಗ್ಗದ ಕರಕುಶಲ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Case suffix attached directly to the Latin-script placeholder."
+    },
+    "about.figFolk": {
+      "hash": "f4fabcee48e5",
+      "en": "Folk performers in the district",
+      "kn": "ಜಿಲ್ಲೆಯ ಜಾನಪದ ಕಲಾವಿದರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.forDistrictLabel": {
+      "hash": "f3903207cc4d",
+      "en": "For the district itself",
+      "kn": "ಜಿಲ್ಲೆಗೆ ಸಂಬಂಧಿಸಿದಂತೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Label is ambiguous out of context; read as a contrast with the head office contact."
+    },
+    "about.gapsPara1": {
+      "hash": "da9bf1cfbcc7",
+      "en": "The list records <strong>no opening hours and no entry fees</strong>, for any of the {official} places. Neither this site nor Ask Belagavi will state any, because getting that wrong sends someone on a long drive for nothing.",
+      "kn": "ಪಟ್ಟಿಯು {official} ಸ್ಥಳಗಳಲ್ಲಿ ಯಾವುದಕ್ಕೂ <strong>ತೆರೆಯುವ ಸಮಯ ಅಥವಾ ಪ್ರವೇಶ ಶುಲ್ಕವನ್ನು ದಾಖಲಿಸಿಲ್ಲ</strong>. ಈ ತಾಣವಾಗಲಿ Ask Belagavi ಆಗಲಿ ಅವುಗಳನ್ನು ತಿಳಿಸುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ಅದು ತಪ್ಪಾದರೆ ಯಾರಾದರೂ ದೂರದ ಪ್ರಯಾಣ ಮಾಡಿ ವ್ಯರ್ಥವಾಗಿ ಹಿಂದಿರುಗಬೇಕಾಗುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada carries the negation on the verb, so <strong> wraps the full negated phrase."
+    },
+    "about.gapsPara2": {
+      "hash": "4d092aafcdc9",
+      "en": "Coordinates are the second gap. We hold a reliable point for {rankable} of {total} places; for the rest the geocoder could only resolve the taluk town, which is not the place. Those pages offer a Maps <em>search</em> rather than directions, and are excluded from distance rankings entirely.",
+      "kn": "ಎರಡನೆಯ ಕೊರತೆ ನಿರ್ದೇಶಾಂಕಗಳು. {total} ಸ್ಥಳಗಳಲ್ಲಿ {rankable} ಸ್ಥಳಗಳಿಗೆ ನಮ್ಮ ಬಳಿ ವಿಶ್ವಾಸಾರ್ಹ ಬಿಂದು ಇದೆ; ಉಳಿದವುಗಳಿಗೆ ಜಿಯೋಕೋಡರ್ ತಾಲ್ಲೂಕು ಪಟ್ಟಣವನ್ನಷ್ಟೇ ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಯಿತು, ಅದು ಆ ಸ್ಥಳವಲ್ಲ. ಆ ಪುಟಗಳು ಮಾರ್ಗಸೂಚಿಗಳ ಬದಲು Maps <em>ಹುಡುಕಾಟ</em>ವನ್ನು ನೀಡುತ್ತವೆ ಮತ್ತು ದೂರದ ಶ್ರೇಣೀಕರಣದಿಂದ ಸಂಪೂರ್ಣವಾಗಿ ಹೊರಗಿಡಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"geocoder\" transliterated; no settled Kannada term."
+    },
+    "about.gapsPara3": {
+      "hash": "6f591bb0ca45",
+      "en": "{pictured} of {total} places carry a photograph. Most come from the department’s own list, which prints a picture beside each entry; those are small, so they appear on cards but not as full-width banners. {highRes} have high-resolution photography of their own. The remaining {remaining} are published as typeset entries rather than left out.",
+      "kn": "{total} ಸ್ಥಳಗಳಲ್ಲಿ {pictured} ಸ್ಥಳಗಳಿಗೆ ಛಾಯಾಚಿತ್ರವಿದೆ. ಹೆಚ್ಚಿನವು ಇಲಾಖೆಯ ಸ್ವಂತ ಪಟ್ಟಿಯಿಂದ ಬಂದವು; ಆ ಪಟ್ಟಿ ಪ್ರತಿ ನಮೂದಿನ ಪಕ್ಕದಲ್ಲಿ ಒಂದು ಚಿತ್ರವನ್ನು ಮುದ್ರಿಸುತ್ತದೆ; ಅವು ಚಿಕ್ಕವಾದ್ದರಿಂದ ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ, ಪೂರ್ಣ-ಅಗಲದ ಬ್ಯಾನರ್‌ಗಳಾಗಿ ಅಲ್ಲ. {highRes} ಸ್ಥಳಗಳಿಗೆ ತಮ್ಮದೇ ಉನ್ನತ-ರೆಸಲ್ಯೂಶನ್ ಛಾಯಾಚಿತ್ರಗಳಿವೆ. ಉಳಿದ {remaining} ಸ್ಥಳಗಳನ್ನು ಕೈಬಿಡದೆ ಪಠ್ಯ ನಮೂದುಗಳಾಗಿ ಪ್ರಕಟಿಸಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"typeset entries\" rendered as \"text entries\"; no compact Kannada equivalent."
+    },
+    "about.gettingAround.0": {
+      "hash": "a48263fe9126",
+      "en": "Auto-rickshaws",
+      "kn": "ಆಟೋ ರಿಕ್ಷಾಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.gettingAround.1": {
+      "hash": "e95acc726f2b",
+      "en": "Rural taxis",
+      "kn": "ಗ್ರಾಮೀಣ ಟ್ಯಾಕ್ಸಿಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.gettingHere.air.body": {
+      "hash": "11df8174168e",
+      "en": "Belagavi Airport (IXG) at Sambra is about 10–12 km from the city centre, with direct domestic flights on selected routes. Taxis, app cabs and autos wait at the terminal.",
+      "kn": "ಸಾಂಬ್ರಾದಲ್ಲಿರುವ Belagavi ವಿಮಾನ ನಿಲ್ದಾಣ (IXG) ನಗರ ಕೇಂದ್ರದಿಂದ ಸುಮಾರು 10–12 ಕಿ.ಮೀ. ದೂರದಲ್ಲಿದ್ದು, ಆಯ್ದ ಮಾರ್ಗಗಳಲ್ಲಿ ನೇರ ದೇಶೀಯ ವಿಮಾನಗಳಿವೆ. ಟರ್ಮಿನಲ್‌ನಲ್ಲಿ ಟ್ಯಾಕ್ಸಿಗಳು, ಆ್ಯಪ್ ಕ್ಯಾಬ್‌ಗಳು ಮತ್ತು ಆಟೋಗಳು ಲಭ್ಯವಿರುತ್ತವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.gettingHere.air.mode": {
+      "hash": "9e198205b133",
+      "en": "By air",
+      "kn": "ವಿಮಾನದ ಮೂಲಕ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.gettingHere.rail.body": {
+      "hash": "0446aa145e26",
+      "en": "Belagavi (BGM) is a major station on the South Western Railway, with trains to Bengaluru, Mumbai, Pune, Delhi, Ahmedabad and Hyderabad among others. It sits close to the city centre.",
+      "kn": "Belagavi (BGM) ನೈರುತ್ಯ ರೈಲ್ವೆಯ ಪ್ರಮುಖ ನಿಲ್ದಾಣವಾಗಿದ್ದು, Bengaluru, ಮುಂಬೈ, ಪುಣೆ, ದೆಹಲಿ, ಅಹಮದಾಬಾದ್ ಮತ್ತು ಹೈದರಾಬಾದ್ ಸೇರಿದಂತೆ ಹಲವೆಡೆಗೆ ರೈಲುಗಳಿವೆ. ಇದು ನಗರ ಕೇಂದ್ರದ ಸಮೀಪದಲ್ಲಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.gettingHere.rail.mode": {
+      "hash": "637ad28d4b46",
+      "en": "By rail",
+      "kn": "ರೈಲಿನ ಮೂಲಕ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.gettingHere.road.body": {
+      "hash": "f7c7b7cc7a9b",
+      "en": "National and state highways connect the district to Bengaluru, Pune, Goa and Hubballi. KSRTC and private buses run regularly, and taxis and self-drive hire are available.",
+      "kn": "ರಾಷ್ಟ್ರೀಯ ಮತ್ತು ರಾಜ್ಯ ಹೆದ್ದಾರಿಗಳು ಜಿಲ್ಲೆಯನ್ನು Bengaluru, ಪುಣೆ, Goa ಮತ್ತು ಹುಬ್ಬಳ್ಳಿಗೆ ಸಂಪರ್ಕಿಸುತ್ತವೆ. ಕೆಎಸ್‌ಆರ್‌ಟಿಸಿ ಮತ್ತು ಖಾಸಗಿ ಬಸ್‌ಗಳು ನಿಯಮಿತವಾಗಿ ಸಂಚರಿಸುತ್ತವೆ, ಹಾಗೂ ಟ್ಯಾಕ್ಸಿ ಮತ್ತು ಸ್ವಯಂ-ಚಾಲನೆ ಬಾಡಿಗೆ ವಾಹನಗಳು ಲಭ್ಯವಿವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.gettingHere.road.mode": {
+      "hash": "8fe117c97440",
+      "en": "By road",
+      "kn": "ರಸ್ತೆಯ ಮೂಲಕ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.govtH3": {
+      "hash": "91214c751b90",
+      "en": "Government of Karnataka",
+      "kn": "Government of Karnataka",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.h1a": {
+      "hash": "cf28633ab0b6",
+      "en": "Venugrama,",
+      "kn": "ವೇಣುಗ್ರಾಮ,",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.h1b": {
+      "hash": "dbba615a9983",
+      "en": "the bamboo village",
+      "kn": "ಬಿದಿರಿನ ಊರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.headOfficeNote": {
+      "hash": "ba9be38cf6ce",
+      "en": "Head office details as published at karnatakatourism.org.",
+      "kn": "karnatakatourism.org ನಲ್ಲಿ ಪ್ರಕಟಿಸಿದಂತೆ ಮುಖ್ಯ ಕಚೇರಿಯ ವಿವರಗಳು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.notContainedH3": {
+      "hash": "9779a627239a",
+      "en": "What it does not contain",
+      "kn": "ಅದರಲ್ಲಿ ಏನಿಲ್ಲ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.officeH2": {
+      "hash": "cbee8a8bd425",
+      "en": "Under whose<em> office</em>",
+      "kn": "ಯಾರ<em> ಕಚೇರಿಯ</em> ಅಡಿಯಲ್ಲಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada word order puts the postposition last, so <em> sits mid-phrase rather than at the end."
+    },
+    "about.provenanceNote": {
+      "hash": "9d3daa61d61b",
+      "en": "The district’s story above is drawn from the Department of Tourism’s own pages at <link>karnatakatourism.org</link>, read on {date}.",
+      "kn": "ಮೇಲಿನ ಜಿಲ್ಲೆಯ ವಿವರಣೆಯನ್ನು <link>karnatakatourism.org</link> ನಲ್ಲಿರುವ Department of Tourismನ ಸ್ವಂತ ಪುಟಗಳಿಂದ ಪಡೆಯಲಾಗಿದೆ, {date} ರಂದು ಓದಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Genitive suffix attached directly to the Latin-script placeholder; reviewer may prefer a space."
+    },
+    "about.publishedFor": {
+      "hash": "081a372dd98a",
+      "en": "This site is published for the {department}.",
+      "kn": "ಈ ತಾಣವನ್ನು {department} ಗಾಗಿ ಪ್ರಕಟಿಸಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.sourceH2": {
+      "hash": "8bd0e69ee5a3",
+      "en": "Where this<em> comes from</em>",
+      "kn": "ಇದು ಎಲ್ಲಿಂದ<em> ಬಂದಿದೆ</em>",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Verb must come last in Kannada, so <em> wraps the verb rather than the English phrase order."
+    },
+    "about.sourcePara1": {
+      "hash": "537b6ba5e2a3",
+      "en": "Every destination on this site comes from one document: the Department of Tourism’s <em>List of Tourist Places, Belagavi District</em>, January to December 2024. Each description is reproduced as the department wrote it, and the visitor figures are theirs.",
+      "kn": "ಈ ತಾಣದಲ್ಲಿನ ಪ್ರತಿಯೊಂದು ಪ್ರವಾಸಿ ಸ್ಥಳವೂ ಒಂದೇ ದಾಖಲೆಯಿಂದ ಬಂದಿದೆ: Department of Tourismನ <em>ಪ್ರವಾಸಿ ಸ್ಥಳಗಳ ಪಟ್ಟಿ, Belagavi ಜಿಲ್ಲೆ</em>, ಜನವರಿಯಿಂದ ಡಿಸೆಂಬರ್ 2024. ಪ್ರತಿ ವಿವರಣೆಯನ್ನು ಇಲಾಖೆ ಬರೆದಂತೆಯೇ ಪ್ರಕಟಿಸಲಾಗಿದೆ, ಮತ್ತು ಭೇಟಿಗಳ ಅಂಕಿಅಂಶಗಳೂ ಅವರದೇ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Document title translated; reviewer may prefer to keep the English title as published."
+    },
+    "about.sourcePara2": {
+      "hash": "4e99cfe765b8",
+      "en": "Where we hold a photograph of somewhere that list does not cover, it is published with a notice saying so, and the assistant is instructed not to state history, dates or timings for it.",
+      "kn": "ಆ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದ ಸ್ಥಳದ ಛಾಯಾಚಿತ್ರ ನಮ್ಮ ಬಳಿ ಇದ್ದಲ್ಲಿ, ಅದನ್ನು ಆ ಬಗ್ಗೆ ಸೂಚನೆಯೊಂದಿಗೆ ಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಅದರ ಇತಿಹಾಸ, ದಿನಾಂಕ ಅಥವಾ ಸಮಯವನ್ನು ತಿಳಿಸದಂತೆ ಸಹಾಯಕಕ್ಕೆ ಸೂಚಿಸಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"the assistant\" rendered as ಸಹಾಯಕ, assuming the site's chat assistant."
+    },
+    "about.standfirst": {
+      "hash": "8d96f0fcf383",
+      "en": "Belagavi is among the oldest cities in Karnataka and the largest in area — a district where the state meets Maharashtra and Goa, and has taken something from both.",
+      "kn": "Belagavi Karnatakaದ ಅತ್ಯಂತ ಹಳೆಯ ನಗರಗಳಲ್ಲಿ ಒಂದು ಮತ್ತು ವಿಸ್ತೀರ್ಣದಲ್ಲಿ ಅತಿ ದೊಡ್ಡದು — ರಾಜ್ಯವು Maharashtra ಮತ್ತು Goa ಅನ್ನು ಸಂಧಿಸುವ ಜಿಲ್ಲೆ, ಎರಡರಿಂದಲೂ ಏನನ್ನೋ ಪಡೆದುಕೊಂಡಿದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"the largest in area\" is ambiguous in the English (city or district); kept equally unspecified."
+    },
+    "about.story.bambooVillage.body": {
+      "hash": "199f0ef85204",
+      "en": "Belagavi was Venugrama — or Velugrama — long before it was Belagavi: literally the bamboo village, for the venu that grew thickly here. It is among the oldest cities in Karnataka and the largest in area, and its recorded antiquity runs back to the 2nd century AD.",
+      "kn": "Belagavi Belagavi ಆಗುವುದಕ್ಕೂ ಬಹಳ ಹಿಂದೆ ವೇಣುಗ್ರಾಮ — ಅಥವಾ ವೇಲುಗ್ರಾಮ — ಆಗಿತ್ತು: ಇಲ್ಲಿ ದಟ್ಟವಾಗಿ ಬೆಳೆಯುತ್ತಿದ್ದ ವೇಣುವಿನ ಕಾರಣ, ಅಕ್ಷರಶಃ ಬಿದಿರಿನ ಗ್ರಾಮ. ಇದು Karnatakaದ ಅತ್ಯಂತ ಪ್ರಾಚೀನ ನಗರಗಳಲ್ಲಿ ಒಂದು ಮತ್ತು ವಿಸ್ತೀರ್ಣದಲ್ಲಿ ದೊಡ್ಡದು; ಇದರ ದಾಖಲಿತ ಪ್ರಾಚೀನತೆ ಕ್ರಿ.ಶ. 2ನೇ ಶತಮಾನದವರೆಗೆ ಹಿಂದಕ್ಕೆ ಸಾಗುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Case suffix attached directly to Latin-script placeholder (⟦0⟧ದ); reviewer may prefer a separate postposition."
+    },
+    "about.story.bambooVillage.heading": {
+      "hash": "19bb418aa5f1",
+      "en": "The bamboo village",
+      "kn": "ಬಿದಿರಿನ ಗ್ರಾಮ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.story.freedomStruggle.body": {
+      "hash": "3606cf4d4214",
+      "en": "Belagavi is bound up with the fight for independence. Kittur Rani Chennamma raised her revolt against the East India Company here in 1824, three decades before 1857. A century later, in December 1924, the district hosted the 39th session of the Indian National Congress — the only session Mahatma Gandhi ever presided over. The Congress Well, dug to water the delegates, still stands.",
+      "kn": "Belagavi ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟದೊಂದಿಗೆ ಬೆಸೆದುಕೊಂಡಿದೆ. Kittur Rani Chennamma ಅವರು 1857ಕ್ಕಿಂತ ಮೂರು ದಶಕಗಳ ಮೊದಲು, 1824ರಲ್ಲಿ ಇಲ್ಲಿ ಈಸ್ಟ್ ಇಂಡಿಯಾ ಕಂಪನಿಯ ವಿರುದ್ಧ ದಂಗೆ ಎದ್ದರು. ಒಂದು ಶತಮಾನದ ನಂತರ, 1924ರ ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ, ಜಿಲ್ಲೆಯು Indian National Congressದ 39ನೇ ಅಧಿವೇಶನವನ್ನು ಆಯೋಜಿಸಿತು — Mahatma Gandhi ಅವರು ಅಧ್ಯಕ್ಷತೆ ವಹಿಸಿದ ಏಕೈಕ ಅಧಿವೇಶನ ಅದು. ಪ್ರತಿನಿಧಿಗಳಿಗೆ ನೀರು ಒದಗಿಸಲು ತೋಡಿದ Congress Well ಇಂದಿಗೂ ಇದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "⟦5⟧ appears to be a title preceding a personal name; honorific ಅವರು added as Kannada requires. Case suffix attached to ⟦0⟧."
+    },
+    "about.story.freedomStruggle.heading": {
+      "hash": "8128c9998651",
+      "en": "The freedom struggle",
+      "kn": "ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.story.today.body": {
+      "hash": "42208d064ad3",
+      "en": "It is a district of art, literature, spirituality, education, industry and sport. Visvesvaraya Technological University is based here, and every technical and engineering college in Karnataka comes under it.",
+      "kn": "ಇದು ಕಲೆ, ಸಾಹಿತ್ಯ, ಆಧ್ಯಾತ್ಮ, ಶಿಕ್ಷಣ, ಕೈಗಾರಿಕೆ ಮತ್ತು ಕ್ರೀಡೆಯ ಜಿಲ್ಲೆ. Visvesvaraya Technological University ಇಲ್ಲಿಯೇ ನೆಲೆಗೊಂಡಿದ್ದು, Karnatakaದ ಎಲ್ಲ ತಾಂತ್ರಿಕ ಮತ್ತು ಎಂಜಿನಿಯರಿಂಗ್ ಕಾಲೇಜುಗಳು ಅದರ ವ್ಯಾಪ್ತಿಗೆ ಬರುತ್ತವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.story.today.heading": {
+      "hash": "97c3de57a001",
+      "en": "The district today",
+      "kn": "ಇಂದಿನ ಜಿಲ್ಲೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.story.transition.body": {
+      "hash": "c4f810dbe96d",
+      "en": "The district sits where Karnataka meets Maharashtra and Goa, and it has taken something from each. What the department calls a zone of cultural transition shows up in the food, the language on the street and the festivals — Marathi and Konkani inflections folded into a Kannada culture rather than sitting beside it.",
+      "kn": "Karnataka Maharashtra ಮತ್ತು Goaಗಳನ್ನು ಸಂಧಿಸುವ ಸ್ಥಳದಲ್ಲಿ ಈ ಜಿಲ್ಲೆ ಇದೆ; ಪ್ರತಿಯೊಂದರಿಂದಲೂ ಅದು ಏನನ್ನಾದರೂ ಪಡೆದುಕೊಂಡಿದೆ. ಇಲಾಖೆಯು ಸಾಂಸ್ಕೃತಿಕ ಸಂಕ್ರಮಣ ವಲಯ ಎಂದು ಕರೆಯುವುದು ಇಲ್ಲಿನ ಆಹಾರ, ಬೀದಿಯ ಭಾಷೆ ಮತ್ತು ಹಬ್ಬಗಳಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ — Marathi ಮತ್ತು Konkani ಛಾಯೆಗಳು Kannada ಸಂಸ್ಕೃತಿಯ ಪಕ್ಕದಲ್ಲಿ ನಿಲ್ಲದೆ ಅದರೊಳಗೇ ಬೆರೆತಿವೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"inflections\" rendered as ಛಾಯೆಗಳು (shades/traces); no settled Kannada term for this cultural sense."
+    },
+    "about.story.transition.heading": {
+      "hash": "cbdb768bfe55",
+      "en": "A zone of transition",
+      "kn": "ಸಂಕ್ರಮಣ ವಲಯ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.tbcCredits": {
+      "hash": "d5da9b872552",
+      "en": "Photography credits and licensing for the images used on this site.",
+      "kn": "ಈ ತಾಣದಲ್ಲಿ ಬಳಸಿದ ಚಿತ್ರಗಳ ಛಾಯಾಗ್ರಹಣ ಶ್ರೇಯ ಮತ್ತು ಪರವಾನಗಿ ವಿವರ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"credits\" rendered as ಶ್ರೇಯ; no settled Kannada equivalent for photo credits."
+    },
+    "about.tbcHours": {
+      "hash": "68d121181a19",
+      "en": "Opening hours and entry fees for the listed places.",
+      "kn": "ಪಟ್ಟಿ ಮಾಡಿದ ಸ್ಥಳಗಳ ತೆರೆದಿರುವ ಸಮಯ ಮತ್ತು ಪ್ರವೇಶ ಶುಲ್ಕ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.tbcKannadaReview": {
+      "hash": "b75d974352a7",
+      "en": "A native Kannada reader to check the interface translations, which were written without one.",
+      "kn": "ಇಂಟರ್‌ಫೇಸ್ ಅನುವಾದಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಮಾತೃಭಾಷಿಕ Kannada ಓದುಗರೊಬ್ಬರು — ಈ ಅನುವಾದಗಳನ್ನು ಅಂಥವರಿಲ್ಲದೆ ಬರೆಯಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.tbcKannadaSource": {
+      "hash": "f910302f5e4c",
+      "en": "The SOURCE document behind the Kannada PDF — Word, InDesign or whatever it was made from. The published PDF’s text extracts corrupted (character mapping, not spacing: ಕಪಿಲೇಶ್ವರ comes out as ಕಪಿಲೆೀಶವ ರ), so the department’s own Kannada cannot be reused from it.",
+      "kn": "Kannada PDFನ ಹಿಂದಿನ ಮೂಲ ದಾಖಲೆ — Word, InDesign ಅಥವಾ ಅದನ್ನು ಯಾವುದರಿಂದ ಸಿದ್ಧಪಡಿಸಲಾಗಿತ್ತೋ ಅದು. ಪ್ರಕಟಿತ PDFನಿಂದ ಹೊರತೆಗೆದ ಪಠ್ಯ ಹಾಳಾಗುತ್ತದೆ (ಅಂತರದ ಸಮಸ್ಯೆಯಲ್ಲ, ಅಕ್ಷರ ಮ್ಯಾಪಿಂಗ್‌ನ ಸಮಸ್ಯೆ: ಕಪಿಲೇಶ್ವರ ಎಂಬುದು ಕಪಿಲೆೀಶವ ರ ಎಂದು ಬರುತ್ತದೆ), ಆದ್ದರಿಂದ ಇಲಾಖೆಯ ಸ್ವಂತ Kannada ಅನ್ನು ಅದರಿಂದ ಮರುಬಳಕೆ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "English capitalised SOURCE for emphasis; Kannada has no case distinction, so emphasis is lost. Corrupted sample string reproduced verbatim."
+    },
+    "about.tbcSeason": {
+      "hash": "ee2f4213da64",
+      "en": "Which season is correct: the department’s Belagavi page says November to February, its practical-advice panel says October to March.",
+      "kn": "ಯಾವ ಋತು ಸರಿ ಎಂಬುದು: ಇಲಾಖೆಯ Belagavi ಪುಟವು ನವೆಂಬರ್‌ನಿಂದ ಫೆಬ್ರವರಿ ಎನ್ನುತ್ತದೆ, ಅದರ ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ ಫಲಕವು ಅಕ್ಟೋಬರ್‌ನಿಂದ ಮಾರ್ಚ್ ಎನ್ನುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.tbcTagline": {
+      "hash": "08646c31651b",
+      "en": "Confirmation of the tagline “Land of Living Stories”, which came from a reference layout rather than from the department.",
+      "kn": "“Land of Living Stories” ಎಂಬ ಘೋಷವಾಕ್ಯದ ದೃಢೀಕರಣ; ಇದು ಇಲಾಖೆಯಿಂದ ಅಲ್ಲ, ಒಂದು ಮಾದರಿ ವಿನ್ಯಾಸದಿಂದ ಬಂದಿದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Tagline left in English as it is an unconfirmed quoted string; reviewer to decide if it should be rendered in Kannada."
+    },
+    "about.theSourceH3": {
+      "hash": "5f0eb343b2ac",
+      "en": "The source",
+      "kn": "ಮೂಲ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "about.title": {
+      "hash": "6b21fb791ac0",
+      "en": "About",
+      "kn": "ನಮ್ಮ ಬಗ್ಗೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Standard Kannada gov-site label for an About page; if the page is about the site rather than the department, ಈ ತಾಣದ ಕುರಿತು may fit better."
+    },
+    "ask.closeAria": {
+      "hash": "776b71e31196",
+      "en": "Close Ask Belagavi",
+      "kn": "Ask Belagavi ಮುಚ್ಚಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.emptyState": {
+      "hash": "446ef4fee4e9",
+      "en": "Ask about anywhere in the district — when to go, what’s there, how to reach it.",
+      "kn": "ಜಿಲ್ಲೆಯ ಯಾವುದೇ ಸ್ಥಳದ ಬಗ್ಗೆ ಕೇಳಿ — ಯಾವಾಗ ಹೋಗಬೇಕು, ಅಲ್ಲಿ ಏನಿದೆ, ಅಲ್ಲಿಗೆ ಹೇಗೆ ತಲುಪಬೇಕು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.genericError": {
+      "hash": "dd2b5dec4b7e",
+      "en": "Something went wrong. Try that again?",
+      "kn": "ಏನೋ ತಪ್ಪಾಯಿತು. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸುವಿರಾ?",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.inputAria": {
+      "hash": "059e3f71cee0",
+      "en": "Ask a question about Belagavi",
+      "kn": "Belagavi ಕುರಿತು ಪ್ರಶ್ನೆ ಕೇಳಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.locationClear": {
+      "hash": "719ea396ad92",
+      "en": "Clear",
+      "kn": "ತೆರವುಗೊಳಿಸಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"Clear\" ambiguous out of context; taken as clearing the entered location."
+    },
+    "ask.locationDenied": {
+      "hash": "df637a8ba465",
+      "en": "Location is blocked in your browser — just tell me which town you’re in.",
+      "kn": "ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸ್ಥಳ ಮಾಹಿತಿ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ — ನೀವು ಯಾವ ಊರಿನಲ್ಲಿದ್ದೀರಿ ಎಂದು ತಿಳಿಸಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.locationUnsupported": {
+      "hash": "529071d8da0b",
+      "en": "Your browser can’t share location — just tell me which town you’re in.",
+      "kn": "ನಿಮ್ಮ ಬ್ರೌಸರ್ ಸ್ಥಳ ಮಾಹಿತಿ ಹಂಚಲು ಸಾಧ್ಯವಿಲ್ಲ — ನೀವು ಯಾವ ಊರಿನಲ್ಲಿದ್ದೀರಿ ಎಂದು ತಿಳಿಸಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.locationUse": {
+      "hash": "0132375d9a57",
+      "en": "Use my location",
+      "kn": "ನನ್ನ ಸ್ಥಳವನ್ನು ಬಳಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.locationUsing": {
+      "hash": "179b203fc61b",
+      "en": "Using your location",
+      "kn": "ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.locationWaiting": {
+      "hash": "bc96e3b059fb",
+      "en": "Waiting for permission…",
+      "kn": "ಅನುಮತಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ…",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.openAria": {
+      "hash": "06a1d0c97112",
+      "en": "Open Ask Belagavi",
+      "kn": "Ask Belagavi ತೆರೆಯಿರಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.panelHeading": {
+      "hash": "def4d05dc88d",
+      "en": "Ask Belagavi",
+      "kn": "Ask Belagavi",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.pill": {
+      "hash": "def4d05dc88d",
+      "en": "Ask Belagavi",
+      "kn": "Ask Belagavi",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.placeholder": {
+      "hash": "b2b11cf46b8d",
+      "en": "Ask about a place…",
+      "kn": "ಒಂದು ಸ್ಥಳದ ಕುರಿತು ಕೇಳಿ…",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.retryAfterError": {
+      "hash": "8c80f609bce0",
+      "en": "That’s a lot of questions at once. Try again in {seconds} seconds.",
+      "kn": "ಒಮ್ಮೆಗೇ ತುಂಬಾ ಪ್ರಶ್ನೆಗಳಾದವು. {seconds} ಸೆಕೆಂಡುಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.sendAria": {
+      "hash": "9bc2575c3930",
+      "en": "Send",
+      "kn": "ಕಳುಹಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.statusLive": {
+      "hash": "61767e35d64e",
+      "en": "Every tourist place in the district",
+      "kn": "ಜಿಲ್ಲೆಯ ಎಲ್ಲ ಪ್ರವಾಸಿ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.statusOffline": {
+      "hash": "d70899c9a350",
+      "en": "Preview — not yet connected",
+      "kn": "ಪೂರ್ವನೋಟ — ಇನ್ನೂ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.statusUnknown": {
+      "hash": "c22d342bcf3f",
+      "en": "Your guide to the district",
+      "kn": "ಜಿಲ್ಲೆಗೆ ನಿಮ್ಮ ಮಾರ್ಗದರ್ಶಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.suggestionBest": {
+      "hash": "6bd3472f3971",
+      "en": "Best time to visit Savadatti?",
+      "kn": "Savadatti ಭೇಟಿಗೆ ಉತ್ತಮ ಸಮಯ ಯಾವುದು?",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Place name was not placeholdered in the source; left in Latin script to match the site's convention."
+    },
+    "ask.suggestionEat": {
+      "hash": "f8e79ae14983",
+      "en": "Where do I eat Belagavi kunda?",
+      "kn": "Belagavi ಕುಂದಾ ಎಲ್ಲಿ ತಿನ್ನಬಹುದು?",
+      "machine": true,
+      "confidence": "high"
+    },
+    "ask.suggestionPlan": {
+      "hash": "6232a65290ea",
+      "en": "Plan a 2-day trip",
+      "kn": "2 ದಿನಗಳ ಪ್ರವಾಸ ಯೋಜಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "askAbout.prompt": {
+      "hash": "a6be02be330a",
+      "en": "Tell me about {name} and how to fit it into a day.",
+      "kn": "{name} ಕುರಿತು ಮತ್ತು ಅದನ್ನು ಒಂದು ದಿನದ ಪ್ರವಾಸದಲ್ಲಿ ಹೇಗೆ ಸೇರಿಸಿಕೊಳ್ಳುವುದು ಎಂದು ತಿಳಿಸಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "askAbout.promptTaluk": {
+      "hash": "1b6cb9f8aefb",
+      "en": "Tell me about {name} in {taluk} taluk, and how to fit it into a day.",
+      "kn": "{taluk} ತಾಲ್ಲೂಕಿನ {name} ಕುರಿತು ಮತ್ತು ಅದನ್ನು ಒಂದು ದಿನದ ಪ್ರವಾಸದಲ್ಲಿ ಹೇಗೆ ಸೇರಿಸಿಕೊಳ್ಳುವುದು ಎಂದು ತಿಳಿಸಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "categories.food": {
+      "hash": "9dcfe4cd449e",
+      "en": "Food & Flavours",
+      "kn": "ಆಹಾರ ಮತ್ತು ರುಚಿಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "categories.historic": {
+      "hash": "1ae10565dcdc",
+      "en": "Historic Places",
+      "kn": "ಐತಿಹಾಸಿಕ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "categories.nature": {
+      "hash": "bddc7adb1204",
+      "en": "Nature",
+      "kn": "ಪ್ರಕೃತಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "categories.temples": {
+      "hash": "4ec77ede7887",
+      "en": "Temples",
+      "kn": "ದೇವಾಲಯಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.askAboutThisPlace": {
+      "hash": "b42856658ad5",
+      "en": "Ask about this place",
+      "kn": "ಈ ಸ್ಥಳದ ಬಗ್ಗೆ ಕೇಳಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.browseEveryPlace": {
+      "hash": "a824e38a0352",
+      "en": "Browse every place",
+      "kn": "ಎಲ್ಲ ಸ್ಥಳಗಳನ್ನು ನೋಡಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.close": {
+      "hash": "bbfa773e5a63",
+      "en": "Close",
+      "kn": "ಮುಚ್ಚಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.datesToBeConfirmed": {
+      "hash": "4e00daa8911f",
+      "en": "Dates to be confirmed",
+      "kn": "ದಿನಾಂಕಗಳನ್ನು ಖಚಿತಪಡಿಸಬೇಕಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.district": {
+      "hash": "445e18328d77",
+      "en": "Belagavi District",
+      "kn": "Belagavi ಜಿಲ್ಲೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.emblemAlt": {
+      "hash": "91214c751b90",
+      "en": "Government of Karnataka",
+      "kn": "Government of Karnataka",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.englishContentNotice": {
+      "hash": "64d92846786f",
+      "en": "Place descriptions on this site are the Department of Tourism’s own English text. We are waiting on the department’s Kannada.",
+      "kn": "ಈ ತಾಣದಲ್ಲಿನ ಸ್ಥಳಗಳ ವಿವರಣೆಗಳು Department of Tourismದ ಸ್ವಂತ ಇಂಗ್ಲಿಷ್ ಪಠ್ಯವಾಗಿವೆ. ನಾವು ಇಲಾಖೆಯ Kannada ಪಠ್ಯಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದೇವೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "⟦1⟧ appears to name a language/version; a Kannada sentence needs a head noun after it, so 'ಪಠ್ಯ' (text) is carried over from the first sentence. Genitive suffix attached directly to ⟦0⟧; reviewer may prefer a spaced form."
+    },
+    "common.explore": {
+      "hash": "b965ae66fcc4",
+      "en": "Explore",
+      "kn": "ಅನ್ವೇಷಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.opensNewTab": {
+      "hash": "bf5b990386c7",
+      "en": "(opens in a new tab)",
+      "kn": "(ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.opensNewTabWithNote": {
+      "hash": "12d734522b4f",
+      "en": "({note}, opens in a new tab)",
+      "kn": "({note}, ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.skipToContent": {
+      "hash": "0a4470d64e9d",
+      "en": "Skip to content",
+      "kn": "ವಿಷಯಕ್ಕೆ ಹೋಗಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "common.visitors": {
+      "hash": "68e207217437",
+      "en": "{count} visitors",
+      "kn": "{count} ಸಂದರ್ಶಕರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.allPlacesIn": {
+      "hash": "0c8671fbea91",
+      "en": "All {count} places in {taluk}",
+      "kn": "{taluk}ನಲ್ಲಿನ ಎಲ್ಲ {count} ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Locative suffix attached directly to the Latin-script taluk name; reviewer may prefer '{taluk} ತಾಲ್ಲೂಕಿನ', which would add a word not in the English."
+    },
+    "destination.alsoIn": {
+      "hash": "7a0cb39f82f5",
+      "en": "Also in {taluk}<em> taluk</em>",
+      "kn": "{taluk}<em> ತಾಲ್ಲೂಕಿನಲ್ಲಿ</em> ಸಹ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada needs the case ending inside the <em> span, so the tag covers 'taluk' plus the locative; 'ಸಹ' (also) falls at the end per Kannada order."
+    },
+    "destination.directions": {
+      "hash": "f814a9fb4687",
+      "en": "Directions",
+      "kn": "ಮಾರ್ಗ ನಿರ್ದೇಶನ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.distance": {
+      "hash": "a7318c75eae9",
+      "en": "≈{km} km · {minutes} min",
+      "kn": "≈{km} ಕಿ.ಮೀ · {minutes} ನಿಮಿಷ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.metaTitle": {
+      "hash": "7ef8bbeee8d6",
+      "en": "{name}, {taluk} Taluk",
+      "kn": "{name}, {taluk} ತಾಲ್ಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.metaTitleNoTaluk": {
+      "hash": "cacc4bed17ec",
+      "en": "{name}, Belagavi District",
+      "kn": "{name}, Belagavi ಜಿಲ್ಲೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.nearby": {
+      "hash": "f1536c351720",
+      "en": "Nearby",
+      "kn": "ಸಮೀಪದಲ್ಲಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.nearbyNote": {
+      "hash": "6e98ea6c1c13",
+      "en": "Straight-line distances multiplied by {roadFactor} for road, at {speed} km/h door to door. Estimates, not measurements. Only places we hold a confirmed point for are listed, so this is not every neighbour.",
+      "kn": "ನೇರ ರೇಖೆಯ ಅಂತರಗಳನ್ನು ರಸ್ತೆ ಮಾರ್ಗಕ್ಕಾಗಿ {roadFactor} ರಿಂದ ಗುಣಿಸಲಾಗಿದೆ, ಬಾಗಿಲಿಂದ ಬಾಗಿಲಿಗೆ ಗಂಟೆಗೆ {speed} ಕಿ.ಮೀ ವೇಗದಲ್ಲಿ. ಇವು ಅಂದಾಜುಗಳು, ಅಳತೆಗಳಲ್ಲ. ನಮ್ಮಲ್ಲಿ ಖಚಿತ ಸ್ಥಾನ ದಾಖಲಾಗಿರುವ ಸ್ಥಳಗಳನ್ನು ಮಾತ್ರ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಇದು ಎಲ್ಲ ನೆರೆಯ ಸ್ಥಳಗಳ ಪಟ್ಟಿಯಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.noCoordsNote": {
+      "hash": "94128d2b7ffa",
+      "en": "No coordinates are recorded for this place yet, so this link searches Maps by name.",
+      "kn": "ಈ ಸ್ಥಳಕ್ಕೆ ಇನ್ನೂ ಯಾವುದೇ ನಿರ್ದೇಶಾಂಕಗಳು ದಾಖಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಕೊಂಡಿ Maps ನಲ್ಲಿ ಹೆಸರಿನಿಂದ ಹುಡುಕುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Maps' kept in Latin script as a product name, matching the other Maps strings."
+    },
+    "destination.notInList": {
+      "hash": "a3198d5a349e",
+      "en": "Not in the department’s list",
+      "kn": "ಇಲಾಖೆಯ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.notInListBody": {
+      "hash": "93e3652adff5",
+      "en": "This place is not in the Department of Tourism’s 2024 list. What is written below describes the photograph we hold, and nothing more is confirmed — no history, no dates, no timings.",
+      "kn": "ಈ ಸ್ಥಳವು Department of Tourismದ 2024ರ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ. ಕೆಳಗೆ ಬರೆದಿರುವುದು ನಮ್ಮಲ್ಲಿರುವ ಛಾಯಾಚಿತ್ರವನ್ನು ವಿವರಿಸುತ್ತದೆ, ಅದಕ್ಕಿಂತ ಹೆಚ್ಚೇನೂ ಖಚಿತವಾಗಿಲ್ಲ — ಇತಿಹಾಸವಿಲ್ಲ, ದಿನಾಂಕಗಳಿಲ್ಲ, ಸಮಯಗಳಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.openInMaps": {
+      "hash": "1371cbe4a79d",
+      "en": "Open in Maps",
+      "kn": "Maps ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.searchMaps": {
+      "hash": "e1955ffc31b8",
+      "en": "Search Maps for this place",
+      "kn": "ಈ ಸ್ಥಳಕ್ಕಾಗಿ Maps ನಲ್ಲಿ ಹುಡುಕಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.sourceNote": {
+      "hash": "28368dbc2620",
+      "en": "Department of Tourism, Belagavi District — List of Tourist Places, January to December 2024. The list records no opening hours and no entry fees.",
+      "kn": "Department of Tourism, Belagavi ಜಿಲ್ಲೆ — ಪ್ರವಾಸಿ ಸ್ಥಳಗಳ ಪಟ್ಟಿ, ಜನವರಿಯಿಂದ ಡಿಸೆಂಬರ್ 2024. ಪಟ್ಟಿಯಲ್ಲಿ ಯಾವುದೇ ತೆರೆಯುವ ಸಮಯ ಅಥವಾ ಪ್ರವೇಶ ಶುಲ್ಕ ದಾಖಲಾಗಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.talukOnlyNote": {
+      "hash": "60bc712ede04",
+      "en": "We hold a point for {taluk} town, not for this place itself — so this link searches by name rather than navigating to a pin.",
+      "kn": "ನಮ್ಮಲ್ಲಿ {taluk} ಪಟ್ಟಣದ ಸ್ಥಾನವಿದೆ, ಈ ಸ್ಥಳದ್ದಲ್ಲ — ಆದ್ದರಿಂದ ಈ ಕೊಂಡಿ ಪಿನ್‌ಗೆ ಕರೆದೊಯ್ಯುವ ಬದಲು ಹೆಸರಿನಿಂದ ಹುಡುಕುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.todoTemplate": {
+      "hash": "9d3566d49788",
+      "en": "To be confirmed with the Department: {todo}",
+      "kn": "ಇಲಾಖೆಯೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಬೇಕಿದೆ: {todo}",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.whereThisIs": {
+      "hash": "9ecf0bafd579",
+      "en": "Where this is",
+      "kn": "ಇದು ಎಲ್ಲಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.badgeDates": {
+      "hash": "842b7b5d7189",
+      "en": "Dates",
+      "kn": "ದಿನಾಂಕಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.badgeTbc": {
+      "hash": "ea6e3f8131f5",
+      "en": "TBC",
+      "kn": "ಖಚಿತಪಡಿಸಬೇಕಿದೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada has no settled short abbreviation for TBC; full phrase used, which is longer than the English badge."
+    },
+    "events.cards.kannada-rajyotsava.dateNote": {
+      "hash": "633ab3ff72f4",
+      "en": "Statewide date — district programme to be confirmed",
+      "kn": "ರಾಜ್ಯಾದ್ಯಂತ ದಿನಾಂಕ — ಜಿಲ್ಲಾ ಕಾರ್ಯಕ್ರಮ ಖಚಿತಪಡಿಸಬೇಕಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.cards.kannada-rajyotsava.summary": {
+      "hash": "a51c6120f7b1",
+      "en": "Karnataka’s formation day, marked across the district — and at Rani Chennamma’s samadhi.",
+      "kn": "Karnataka ರಚನೆಯ ದಿನ, ಜಿಲ್ಲೆಯಾದ್ಯಂತ ಆಚರಿಸಲಾಗುತ್ತದೆ — Rani Chennammaರ ಸಮಾಧಿಯಲ್ಲಿಯೂ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.cards.kittur-utsava.dateNote": {
+      "hash": "ab1de4d574d1",
+      "en": "Listed by the department for 22–24 October 2026; their event page says “around 23 to 25 October”",
+      "kn": "ಇಲಾಖೆಯು 22–24 ಅಕ್ಟೋಬರ್ 2026 ಎಂದು ಪಟ್ಟಿ ಮಾಡಿದೆ; ಅವರ ಕಾರ್ಯಕ್ರಮ ಪುಟದಲ್ಲಿ “ಅಕ್ಟೋಬರ್ 23 ರಿಂದ 25 ರ ಸುಮಾರಿಗೆ” ಎಂದಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.cards.kittur-utsava.summary": {
+      "hash": "3834fd262fcc",
+      "en": "The district’s commemoration of Rani Chennamma, centred on Kittur and Bailhongal.",
+      "kn": "Kittur ಮತ್ತು Bailhongal ಕೇಂದ್ರಿತವಾದ, Rani Chennammaರ ಸ್ಮರಣಾರ್ಥ ಜಿಲ್ಲೆಯ ಆಚರಣೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.cards.kittur-utsava.todo": {
+      "hash": "e41218424bd9",
+      "en": "The department’s calendar and its Kittur Utsava page give different dates. Confirm which is right for 2026, and the daily programme.",
+      "kn": "ಇಲಾಖೆಯ ಕ್ಯಾಲೆಂಡರ್ ಮತ್ತು ಅದರ Kittur ಉತ್ಸವ ಪುಟ ಬೇರೆ ಬೇರೆ ದಿನಾಂಕಗಳನ್ನು ನೀಡುತ್ತವೆ. 2026ಕ್ಕೆ ಯಾವುದು ಸರಿ ಎಂಬುದನ್ನು ಮತ್ತು ದೈನಂದಿನ ಕಾರ್ಯಕ್ರಮವನ್ನು ಖಚಿತಪಡಿಸಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.cards.travel-stories.summary": {
+      "hash": "03330077e3c1",
+      "en": "Real people, real journeys through the district.",
+      "kn": "ನಿಜವಾದ ಜನರು, ಜಿಲ್ಲೆಯಾದ್ಯಂತ ನಿಜವಾದ ಪ್ರಯಾಣಗಳು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.cards.travel-stories.title": {
+      "hash": "e3d0334ad096",
+      "en": "Travel Stories",
+      "kn": "ಪ್ರವಾಸ ಕಥನಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.cards.travel-stories.todo": {
+      "hash": "5965f0351edf",
+      "en": "Editorial slot — no stories written yet.",
+      "kn": "ಸಂಪಾದಕೀಯ ಸ್ಥಾನ — ಇನ್ನೂ ಯಾವುದೇ ಕಥನ ಬರೆದಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"Editorial slot\" is an internal CMS term with no settled Kannada equivalent; rendered literally."
+    },
+    "events.dateNoteNoDate": {
+      "hash": "9403ba81019e",
+      "en": "We have not guessed a date. A wrong festival date sends someone on a long drive for nothing.",
+      "kn": "ನಾವು ದಿನಾಂಕವನ್ನು ಊಹಿಸಿಲ್ಲ. ತಪ್ಪು ಹಬ್ಬದ ದಿನಾಂಕವು ಯಾರನ್ನಾದರೂ ವ್ಯರ್ಥವಾಗಿ ದೂರದ ಪ್ರಯಾಣಕ್ಕೆ ಕಳುಹಿಸುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.dateNotePublished": {
+      "hash": "b3c84c64b2ae",
+      "en": "We have not published a district programme because the list does not contain one.",
+      "kn": "ಪಟ್ಟಿಯಲ್ಲಿ ಜಿಲ್ಲಾ ಕಾರ್ಯಕ್ರಮ ಇಲ್ಲದ ಕಾರಣ ನಾವು ಅದನ್ನು ಪ್ರಕಟಿಸಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.description": {
+      "hash": "eecf1fe0673a",
+      "en": "Kittur Utsava and Kannada Rajyotsava in Belagavi district — what the Department of Tourism’s list records, and what it does not.",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯಲ್ಲಿ Kittur ಉತ್ಸವ ಮತ್ತು Kannada ರಾಜ್ಯೋತ್ಸವ — Department of Tourism ಪಟ್ಟಿಯಲ್ಲಿ ದಾಖಲಾಗಿರುವುದು ಮತ್ತು ದಾಖಲಾಗದಿರುವುದು.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Possessive of ⟦0⟧ left as a bare noun-modifier to avoid attaching a Kannada case suffix to a Latin-script name."
+    },
+    "events.intro.body": {
+      "hash": "605a103d9b3e",
+      "en": "Festivals, commemorations and the district’s own writing — from the heart of Belagavi.",
+      "kn": "ಹಬ್ಬಗಳು, ಸ್ಮರಣೋತ್ಸವಗಳು ಮತ್ತು ಜಿಲ್ಲೆಯ ಸ್ವಂತ ಬರಹಗಳು — Belagavi ಹೃದಯಭಾಗದಿಂದ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.intro.cta": {
+      "hash": "dca561c70540",
+      "en": "View all events",
+      "kn": "ಎಲ್ಲ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ನೋಡಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.intro.eyebrow": {
+      "hash": "c770a6e52ba5",
+      "en": "Events & Stories",
+      "kn": "ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಕಥನಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.intro.title": {
+      "hash": "83498fe8297c",
+      "en": "What’s happening",
+      "kn": "ಏನು ನಡೆಯುತ್ತಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.intro.titleItalic": {
+      "hash": "2eb432d2f4fc",
+      "en": "in Belagavi",
+      "kn": "Belagaviನಲ್ಲಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Locative suffix attached directly to the Latin-script placeholder; reviewer may prefer a space or a different form once the name is restored."
+    },
+    "events.sourceLine": {
+      "hash": "828ccc7fbcc6",
+      "en": "Source: Department of Tourism, Belagavi District — List of Tourist Places, January to December 2024.",
+      "kn": "ಮೂಲ: Department of Tourism, Belagavi ಜಿಲ್ಲೆ — ಪ್ರವಾಸಿ ಸ್ಥಳಗಳ ಪಟ್ಟಿ, ಜನವರಿಯಿಂದ ಡಿಸೆಂಬರ್ 2024.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.standfirst": {
+      "hash": "179be95bdb39",
+      "en": "The department’s list names two district events. It gives dates for neither, so neither is stated here as fact.",
+      "kn": "ಇಲಾಖೆಯ ಪಟ್ಟಿ ಎರಡು ಜಿಲ್ಲಾ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಹೆಸರಿಸುತ್ತದೆ. ಎರಡಕ್ಕೂ ದಿನಾಂಕಗಳನ್ನು ಅದು ನೀಡಿಲ್ಲ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಯಾವುದನ್ನೂ ಸತ್ಯವೆಂದು ಹೇಳಲಾಗಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.tbcAdvice": {
+      "hash": "1e9095204f48",
+      "en": "Any travel or accommodation advice the department issues around them.",
+      "kn": "ಅವುಗಳ ಕುರಿತು ಇಲಾಖೆ ನೀಡುವ ಯಾವುದೇ ಪ್ರಯಾಣ ಅಥವಾ ವಸತಿ ಸಲಹೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.tbcFallback": {
+      "hash": "7d8ce82fb20d",
+      "en": "Dates and programme for the coming year.",
+      "kn": "ಮುಂಬರುವ ವರ್ಷದ ದಿನಾಂಕಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.tbcJatra": {
+      "hash": "039409e8abbe",
+      "en": "Jatra and temple festival dates at the major pilgrimage sites, which draw far larger crowds than either of the above.",
+      "kn": "ಪ್ರಮುಖ ಯಾತ್ರಾಸ್ಥಳಗಳಲ್ಲಿನ ಜಾತ್ರೆ ಮತ್ತು ದೇವಾಲಯ ಉತ್ಸವಗಳ ದಿನಾಂಕಗಳು; ಇವು ಮೇಲಿನ ಎರಡಕ್ಕಿಂತಲೂ ಹೆಚ್ಚು ಜನಸಂದಣಿಯನ್ನು ಸೆಳೆಯುತ್ತವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.tbcOtherEvents": {
+      "hash": "933f7c557c91",
+      "en": "Whether the department runs any other district events we should list.",
+      "kn": "ನಾವು ಪಟ್ಟಿ ಮಾಡಬೇಕಾದ ಇತರ ಜಿಲ್ಲಾ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಇಲಾಖೆ ನಡೆಸುತ್ತದೆಯೇ ಎಂಬುದು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.tbcProgramme": {
+      "hash": "a2fb10d9489e",
+      "en": "Kittur Utsava 2026 dates and the full programme.",
+      "kn": "Kittur ಉತ್ಸವ 2026ರ ದಿನಾಂಕಗಳು ಮತ್ತು ಪೂರ್ಣ ಕಾರ್ಯಕ್ರಮ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.tbcRajyotsava": {
+      "hash": "d4f4d92e7b20",
+      "en": "The district’s own Kannada Rajyotsava programme — 1 November is the statewide date, not a Belagavi schedule.",
+      "kn": "ಜಿಲ್ಲೆಯ ಸ್ವಂತ Kannada ರಾಜ್ಯೋತ್ಸವ ಕಾರ್ಯಕ್ರಮ — ನವೆಂಬರ್ 1 ರಾಜ್ಯಾದ್ಯಂತದ ದಿನಾಂಕ, Belagavi ವೇಳಾಪಟ್ಟಿಯಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.tbcWhere": {
+      "hash": "2c342be66c79",
+      "en": "Where the events are centred, and whether there is a published schedule.",
+      "kn": "ಕಾರ್ಯಕ್ರಮಗಳು ಎಲ್ಲಿ ಕೇಂದ್ರೀಕೃತವಾಗಿವೆ ಮತ್ತು ಪ್ರಕಟಿತ ವೇಳಾಪಟ್ಟಿ ಇದೆಯೇ ಎಂಬುದು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "events.title": {
+      "hash": "c5497bca5846",
+      "en": "Events",
+      "kn": "ಕಾರ್ಯಕ್ರಮಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "experiences.categoriesNav": {
+      "hash": "97fd8cd7825c",
+      "en": "Experience categories",
+      "kn": "ಅನುಭವ ವರ್ಗಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "experiences.heading": {
+      "hash": "559688b0b17e",
+      "en": "Top Experiences",
+      "kn": "ಪ್ರಮುಖ ಅನುಭವಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "experiences.headingSub": {
+      "hash": "2eb432d2f4fc",
+      "en": "in Belagavi",
+      "kn": "Belagaviನಲ್ಲಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Locative suffix attached directly to the Latin-script placeholder."
+    },
+    "experiences.next": {
+      "hash": "ced72dc0c889",
+      "en": "Next experiences",
+      "kn": "ಮುಂದಿನ ಅನುಭವಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "experiences.openDetailsAria": {
+      "hash": "567f3891f160",
+      "en": "{name} — open details",
+      "kn": "{name} — ವಿವರಗಳನ್ನು ತೆರೆಯಿರಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "experiences.previous": {
+      "hash": "c431625c21ba",
+      "en": "Previous experiences",
+      "kn": "ಹಿಂದಿನ ಅನುಭವಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "experiences.regionAria": {
+      "hash": "97e1442d2457",
+      "en": "{count} experiences",
+      "kn": "{count} ಅನುಭವಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "experiences.standfirst": {
+      "hash": "6aa588550d89",
+      "en": "Eight hundred years of stonework, a plateau of forts, and the country between them — the district rewards the unhurried.",
+      "kn": "ಎಂಟು ನೂರು ವರ್ಷಗಳ ಶಿಲ್ಪಕಲೆ, ಕೋಟೆಗಳ ಪ್ರಸ್ಥಭೂಮಿ ಮತ್ತು ಅವುಗಳ ನಡುವಿನ ನಾಡು — ಆತುರವಿಲ್ಲದವರಿಗೆ ಜಿಲ್ಲೆ ಪ್ರತಿಫಲ ನೀಡುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"the district rewards the unhurried\" rendered plainly; the English is more literary than the surrounding register."
+    },
+    "experiences.view": {
+      "hash": "69bd4ef9fbd0",
+      "en": "View",
+      "kn": "ನೋಡಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.browseByTaluk": {
+      "hash": "a96db8a1f2ea",
+      "en": "Browse by taluk",
+      "kn": "ತಾಲ್ಲೂಕಿನ ಪ್ರಕಾರ ವೀಕ್ಷಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.cardAria": {
+      "hash": "18f628e84dd2",
+      "en": "{name}",
+      "kn": "{name}",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.cardAriaWithTaluk": {
+      "hash": "88db802304ac",
+      "en": "{name}, {taluk} taluk",
+      "kn": "{name}, {taluk} ತಾಲ್ಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.description": {
+      "hash": "9898eb3a0bab",
+      "en": "Every place the Department of Tourism records in Belagavi district — forts, basadis, temples and the Western Ghats, across all thirteen taluks.",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯಲ್ಲಿ Department of Tourism ದಾಖಲಿಸಿರುವ ಪ್ರತಿ ಸ್ಥಳ — ಕೋಟೆಗಳು, ಬಸದಿಗಳು, ದೇವಾಲಯಗಳು ಮತ್ತು ಪಶ್ಚಿಮ ಘಟ್ಟಗಳು, ಎಲ್ಲ ಹದಿಮೂರು ತಾಲ್ಲೂಕುಗಳಲ್ಲಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.h1": {
+      "hash": "e8ec4197c0d6",
+      "en": "Every place<em>in the district</em>",
+      "kn": "<em>ಜಿಲ್ಲೆಯಲ್ಲಿನ</em> ಪ್ರತಿ ಸ್ಥಳ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada word order puts the <em> phrase first; a space was added between the tag and the following word."
+    },
+    "explore.heroVisitors": {
+      "hash": "991611ce22c6",
+      "en": "Visitors recorded in 2024",
+      "kn": "2024ರಲ್ಲಿ ದಾಖಲಾದ ಪ್ರವಾಸಿಗರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.plaqueVisitors": {
+      "hash": "c47ce324b000",
+      "en": "Visitors in 2024",
+      "kn": "2024ರಲ್ಲಿ ಪ್ರವಾಸಿಗರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.sourceNote": {
+      "hash": "ae9938da3907",
+      "en": "Source: Department of Tourism, Belagavi District — List of Tourist Places, January to December 2024. The list records no opening hours and no entry fees, so neither this site nor the assistant states any.",
+      "kn": "ಮೂಲ: Department of Tourism, Belagavi ಜಿಲ್ಲೆ — ಪ್ರವಾಸಿ ಸ್ಥಳಗಳ ಪಟ್ಟಿ, ಜನವರಿಯಿಂದ ಡಿಸೆಂಬರ್ 2024. ಪಟ್ಟಿಯಲ್ಲಿ ತೆರೆಯುವ ಸಮಯ ಅಥವಾ ಪ್ರವೇಶ ಶುಲ್ಕ ದಾಖಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ತಾಣವಾಗಲಿ ಸಹಾಯಕವಾಗಲಿ ಅವುಗಳನ್ನು ತಿಳಿಸುವುದಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "\"assistant\" rendered as ಸಹಾಯಕ (chat assistant); confirm the site's standard term."
+    },
+    "explore.standfirst": {
+      "hash": "dc989f91e6a3",
+      "en": "Every place the Department of Tourism records, across all {count} taluks of the district. Most carry a photograph from the department’s own list. The handful that do not are here too: a place does not stop existing because nobody has photographed it yet.",
+      "kn": "ಜಿಲ್ಲೆಯ ಎಲ್ಲ {count} ತಾಲ್ಲೂಕುಗಳಲ್ಲಿ Department of Tourism ದಾಖಲಿಸಿರುವ ಪ್ರತಿ ಸ್ಥಳ. ಬಹುತೇಕ ಸ್ಥಳಗಳಿಗೆ ಇಲಾಖೆಯ ಸ್ವಂತ ಪಟ್ಟಿಯಿಂದಲೇ ಛಾಯಾಚಿತ್ರವಿದೆ. ಛಾಯಾಚಿತ್ರವಿಲ್ಲದ ಕೆಲವೇ ಸ್ಥಳಗಳೂ ಇಲ್ಲಿವೆ: ಯಾರೂ ಇನ್ನೂ ಛಾಯಾಚಿತ್ರ ತೆಗೆದಿಲ್ಲ ಎಂಬ ಕಾರಣಕ್ಕೆ ಒಂದು ಸ್ಥಳ ಅಸ್ತಿತ್ವದಲ್ಲಿ ಇಲ್ಲವಾಗುವುದಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.talukKicker": {
+      "hash": "82a3b65e87d8",
+      "en": "{taluk} Taluk",
+      "kn": "{taluk} ತಾಲ್ಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.taluksNav": {
+      "hash": "4559eced5658",
+      "en": "Taluks",
+      "kn": "ತಾಲ್ಲೂಕುಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "explore.title": {
+      "hash": "b965ae66fcc4",
+      "en": "Explore",
+      "kn": "ಅನ್ವೇಷಿಸಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Chose imperative verb form (common for nav items); noun form 'ಅನ್ವೇಷಣೆ' also possible depending on layout."
+    },
+    "filters.all": {
+      "hash": "6a72085653e4",
+      "en": "All",
+      "kn": "ಎಲ್ಲಾ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.allPlaces": {
+      "hash": "600c20dbb58a",
+      "en": "All tourist places",
+      "kn": "ಎಲ್ಲಾ ಪ್ರವಾಸಿ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.az": {
+      "hash": "20ec7e3ddab7",
+      "en": "A–Z",
+      "kn": "A–Z",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kept Latin A–Z; Kannada alphabetical range notation is not standard on government sites."
+    },
+    "filters.categoryLegend": {
+      "hash": "459a08e4a2e7",
+      "en": "Filter by category",
+      "kn": "ವರ್ಗದ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Filter' has no settled Kannada equivalent; used the common borrowed term."
+    },
+    "filters.clearFilters": {
+      "hash": "412226715c56",
+      "en": "Clear filters",
+      "kn": "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Borrowed 'ಫಿಲ್ಟರ್' for consistency with the category legend."
+    },
+    "filters.mostVisited": {
+      "hash": "3da5594b418e",
+      "en": "Most visited",
+      "kn": "ಹೆಚ್ಚು ಭೇಟಿ ನೀಡಿದವು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Sort-option phrasing; ambiguous out of context whether it labels places or visits."
+    },
+    "filters.noPhotographsBody": {
+      "hash": "f96275b0c2eb",
+      "en": "The department lists these places, but we hold no photography of them yet. Every one of them still has a page.",
+      "kn": "ಇಲಾಖೆ ಈ ಸ್ಥಳಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿದೆ, ಆದರೆ ಅವುಗಳ ಛಾಯಾಚಿತ್ರಗಳು ನಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಇಲ್ಲ. ಅವುಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದಕ್ಕೂ ಪುಟ ಇದ್ದೇ ಇದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.noPhotographsHeading": {
+      "hash": "495220ac21fc",
+      "en": "No photographs yet for this selection.",
+      "kn": "ಈ ಆಯ್ಕೆಗೆ ಇನ್ನೂ ಛಾಯಾಚಿತ್ರಗಳಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.nothingMatchesBody": {
+      "hash": "8035772bfc45",
+      "en": "Try a different spelling, or browse by taluk.",
+      "kn": "ಬೇರೆ ಕಾಗುಣಿತವನ್ನು ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ತಾಲ್ಲೂಕುವಾರು ವೀಕ್ಷಿಸಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.nothingMatchesHeading": {
+      "hash": "926409cb3489",
+      "en": "Nothing matches that.",
+      "kn": "ಅದಕ್ಕೆ ಯಾವುದೂ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.photographsOnly": {
+      "hash": "3ea68db762a0",
+      "en": "Photographs only",
+      "kn": "ಛಾಯಾಚಿತ್ರಗಳಿರುವವು ಮಾತ್ರ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Expanded slightly to mean 'only those with photographs', which the toggle implies."
+    },
+    "filters.placeholder": {
+      "hash": "0decbbf3dac3",
+      "en": "Find a place, a temple, a fort…",
+      "kn": "ಸ್ಥಳ, ದೇವಾಲಯ, ಕೋಟೆಯನ್ನು ಹುಡುಕಿ…",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.searchAria": {
+      "hash": "7d7388a1d599",
+      "en": "Find a place",
+      "kn": "ಸ್ಥಳವನ್ನು ಹುಡುಕಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.showAllPlaces": {
+      "hash": "f5a0156797ae",
+      "en": "Show all places",
+      "kn": "ಎಲ್ಲಾ ಸ್ಥಳಗಳನ್ನು ತೋರಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.sortLabel": {
+      "hash": "adc4e96a478b",
+      "en": "Sort",
+      "kn": "ವಿಂಗಡಣೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "filters.sortLegend": {
+      "hash": "adc4e96a478b",
+      "en": "Sort",
+      "kn": "ವಿಂಗಡಣೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.aboutNav": {
+      "hash": "5e461a2404d8",
+      "en": "About this site",
+      "kn": "ಈ ತಾಣದ ಕುರಿತು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.aboutSite": {
+      "hash": "5e461a2404d8",
+      "en": "About this site",
+      "kn": "ಈ ತಾಣದ ಕುರಿತು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.copyright": {
+      "hash": "eed522599d12",
+      "en": "Karnataka Tourism",
+      "kn": "Karnataka ಪ್ರವಾಸೋದ್ಯಮ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.department": {
+      "hash": "c87803a9cb70",
+      "en": "Department of Tourism",
+      "kn": "Department of Tourism",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.districtAdmin": {
+      "hash": "3c113dae80d0",
+      "en": "District Administration",
+      "kn": "ಜಿಲ್ಲಾಡಳಿತ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.districtAdminNav": {
+      "hash": "86be72c05e9a",
+      "en": "District administration",
+      "kn": "ಜಿಲ್ಲಾಡಳಿತ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.events": {
+      "hash": "c5497bca5846",
+      "en": "Events",
+      "kn": "ಕಾರ್ಯಕ್ರಮಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.footnote": {
+      "hash": "8bbda5ee1e9b",
+      "en": "Destination information: Department of Tourism, Belagavi District — List of Tourist Places, January to December 2024. The list records no opening hours and no entry fees, so none are stated here.",
+      "kn": "ಸ್ಥಳ ಮಾಹಿತಿ: Department of Tourism, Belagavi ಜಿಲ್ಲೆ — ಪ್ರವಾಸಿ ಸ್ಥಳಗಳ ಪಟ್ಟಿ, ಜನವರಿಯಿಂದ ಡಿಸೆಂಬರ್ 2024. ಈ ಪಟ್ಟಿಯಲ್ಲಿ ತೆರೆಯುವ ಸಮಯ ಮತ್ತು ಪ್ರವೇಶ ಶುಲ್ಕ ದಾಖಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವುಗಳನ್ನು ಇಲ್ಲಿ ನಮೂದಿಸಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.government": {
+      "hash": "91214c751b90",
+      "en": "Government of Karnataka",
+      "kn": "Government of Karnataka",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.heritage": {
+      "hash": "70734c104e83",
+      "en": "Heritage",
+      "kn": "ಪರಂಪರೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.ktb": {
+      "hash": "2b1b09411ab8",
+      "en": "Karnataka Tourism Board",
+      "kn": "Karnataka ಪ್ರವಾಸೋದ್ಯಮ ಮಂಡಳಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.pdfDriveNote": {
+      "hash": "cde1abcc5c42",
+      "en": "(PDF, opens on Google Drive in a new tab)",
+      "kn": "(PDF, ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ Google Drive ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.planHeading": {
+      "hash": "ae2f98a099fe",
+      "en": "Plan",
+      "kn": "ಯೋಜನೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Noun form used as a section heading; English 'Plan' could also be a verb."
+    },
+    "footer.planNav": {
+      "hash": "1c66ebb36703",
+      "en": "Plan your trip",
+      "kn": "ನಿಮ್ಮ ಪ್ರವಾಸ ಯೋಜಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.stories": {
+      "hash": "67b5fefd39cf",
+      "en": "Stories",
+      "kn": "ಕಥೆಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.taluksHeading": {
+      "hash": "a96db8a1f2ea",
+      "en": "Browse by taluk",
+      "kn": "ತಾಲ್ಲೂಕುವಾರು ವೀಕ್ಷಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.taluksNav": {
+      "hash": "4559eced5658",
+      "en": "Taluks",
+      "kn": "ತಾಲ್ಲೂಕುಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.termsNav": {
+      "hash": "76fdc5f57ae0",
+      "en": "Terms, privacy and feedback",
+      "kn": "ನಿಯಮಗಳು, ಗೌಪ್ಯತೆ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.theDistrict": {
+      "hash": "d53d19011ff4",
+      "en": "The district",
+      "kn": "ಜಿಲ್ಲೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "footer.wordmark": {
+      "hash": "445e18328d77",
+      "en": "Belagavi District",
+      "kn": "Belagavi ಜಿಲ್ಲೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.allHistoric": {
+      "hash": "4370b39cd4f8",
+      "en": "All {count} historic places",
+      "kn": "ಎಲ್ಲ {count} ಐತಿಹಾಸಿಕ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.description": {
+      "hash": "1b8a4a7b8ef9",
+      "en": "Rattas, Kadambas, Yadavas, Hoysalas, Adil Shahis, Marathas and the British — the empires that built and held Belagavi district.",
+      "kn": "Rattas, Kadambas, Yadavas, Hoysalas, Adil Shahis, Marathas ಮತ್ತು ಬ್ರಿಟಿಷರು — Belagavi ಜಿಲ್ಲೆಯನ್ನು ಕಟ್ಟಿ ಆಳಿದ ಸಾಮ್ರಾಜ್ಯಗಳು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.dynasties.british.name": {
+      "hash": "333a6a568238",
+      "en": "The British",
+      "kn": "ಬ್ರಿಟಿಷರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.dynasties.british.note": {
+      "hash": "92d56058fb47",
+      "en": "Met Rani Chennamma’s revolt at Kittur in 1824. A century later, in December 1924, Gandhi presided over the Congress session at Belagavi — the only one he ever chaired.",
+      "kn": "1824ರಲ್ಲಿ Kitturನಲ್ಲಿ Rani Chennamma ಅವರ ದಂಗೆಯನ್ನು ಎದುರಿಸಿದರು. ಒಂದು ಶತಮಾನದ ನಂತರ, 1924ರ ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ, Belagaviನಲ್ಲಿ ನಡೆದ ಕಾಂಗ್ರೆಸ್ ಅಧಿವೇಶನದ ಅಧ್ಯಕ್ಷತೆಯನ್ನು Gandhi ವಹಿಸಿದರು — ಅವರು ಅಧ್ಯಕ್ಷತೆ ವಹಿಸಿದ ಏಕೈಕ ಅಧಿವೇಶನ ಅದು.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Case suffixes attached directly to placeholders (⟦3⟧ನಲ್ಲಿ); reviewer should check the joins once Latin-script names are restored."
+    },
+    "heritage.dynasties.kadambas.name": {
+      "hash": "1160f8cabe12",
+      "en": "Kadambas",
+      "kn": "Kadambas",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.dynasties.kadambas.note": {
+      "hash": "58fc52db4cd0",
+      "en": "The Kamala Narayana Temple at Degaon, 1174, under the Goa Kadamba king Shivachitta Permadi.",
+      "kn": "ದೇಗಾಂವ್‌ನಲ್ಲಿರುವ ಕಮಲ ನಾರಾಯಣ ದೇವಾಲಯ, 1174, Goa Kadamba ಅರಸ ಶಿವಚಿತ್ತ ಪೆರ್ಮಾಡಿಯ ಆಳ್ವಿಕೆಯಲ್ಲಿ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Degaon, Kamala Narayana and Shivachitta Permadi were not placeholders, so they were transliterated into Kannada script; confirm preferred spellings."
+    },
+    "heritage.dynasties.others.name": {
+      "hash": "4306f2f2c3e6",
+      "en": "Yadavas, Hoysalas, Bahmani Sultans, Adil Shahis and Marathas",
+      "kn": "Yadavas, Hoysalas, Bahmani ಸುಲ್ತಾನರು, Adil Shahis ಮತ್ತು Marathas",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.dynasties.others.note": {
+      "hash": "26e850895e35",
+      "en": "Each held Rajahamsagad fort in turn.",
+      "kn": "ಪ್ರತಿಯೊಬ್ಬರೂ ಸರದಿಯಂತೆ ರಾಜಹಂಸಗಡ ಕೋಟೆಯನ್ನು ತಮ್ಮ ವಶದಲ್ಲಿ ಇರಿಸಿಕೊಂಡರು.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Rajahamsagad was not a placeholder; transliterated into Kannada script."
+    },
+    "heritage.dynasties.rattas.name": {
+      "hash": "ce6d1849f258",
+      "en": "Rattas",
+      "kn": "Rattas",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.dynasties.rattas.note": {
+      "hash": "6542eae5e852",
+      "en": "Kamal Basadi at Belagavi Fort, raised 1204 under Ratta King Kartavirya IV. Parasgad fort, 10th century. The Chachadi agrahara, 1124.",
+      "kn": "Belagavi ಕೋಟೆಯಲ್ಲಿರುವ Kamal Basadi, Ratta ಅರಸ ನಾಲ್ಕನೇ ಕಾರ್ತವೀರ್ಯನ ಕಾಲದಲ್ಲಿ 1204ರಲ್ಲಿ ನಿರ್ಮಾಣ. Parasgad ಕೋಟೆ, 10ನೇ ಶತಮಾನ. Chachadi ಅಗ್ರಹಾರ, 1124.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kartavirya IV was not a placeholder; rendered as ನಾಲ್ಕನೇ ಕಾರ್ತವೀರ್ಯ."
+    },
+    "heritage.h2": {
+      "hash": "0995a40b093f",
+      "en": "Historic places<em> to visit</em>",
+      "kn": "<em>ಭೇಟಿ ನೀಡಬೇಕಾದ</em> ಐತಿಹಾಸಿಕ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada word order forces the <em> segment ('to visit') to the front; it still wraps the same words."
+    },
+    "heritage.noteSuffix": {
+      "hash": "a597abf7b0cd",
+      "en": "Every date above is drawn from the Department of Tourism’s 2024 list.",
+      "kn": "ಮೇಲಿನ ಎಲ್ಲ ದಿನಾಂಕಗಳನ್ನು Department of Tourismದ 2024ರ ಪಟ್ಟಿಯಿಂದ ಪಡೆಯಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Genitive suffix ದ assumes ⟦0⟧ is an organisation, not a person."
+    },
+    "heritage.scriptNoteA": {
+      "hash": "b766664f8db3",
+      "en": "Centuries,",
+      "kn": "ಶತಮಾನಗಳು,",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.scriptNoteB": {
+      "hash": "a8a02565fd01",
+      "en": "still here",
+      "kn": "ಇಂದಿಗೂ ಇಲ್ಲಿವೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.tbcAsi": {
+      "hash": "e913cb3bb362",
+      "en": "Which of these monuments are ASI-protected, and which are under the state department.",
+      "kn": "ಈ ಸ್ಮಾರಕಗಳಲ್ಲಿ ಯಾವುವು ASI ಸಂರಕ್ಷಿತ ಮತ್ತು ಯಾವುವು ರಾಜ್ಯ ಇಲಾಖೆಯ ವ್ಯಾಪ್ತಿಯಲ್ಲಿವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.tbcConservation": {
+      "hash": "d8e8601d2491",
+      "en": "Conservation status for the forts — several descriptions mention ruin without saying whether the site is safe to enter.",
+      "kn": "ಕೋಟೆಗಳ ಸಂರಕ್ಷಣಾ ಸ್ಥಿತಿ — ಹಲವು ವಿವರಣೆಗಳು ಶಿಥಿಲಾವಸ್ಥೆಯನ್ನು ಉಲ್ಲೇಖಿಸುತ್ತವೆ, ಆದರೆ ಸ್ಥಳದೊಳಗೆ ಪ್ರವೇಶಿಸುವುದು ಸುರಕ್ಷಿತವೇ ಎಂಬುದನ್ನು ತಿಳಿಸುವುದಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.tbcRestrictions": {
+      "hash": "e69353416880",
+      "en": "Whether any carry restrictions on photography or access.",
+      "kn": "ಯಾವುದಾದರೂ ಸ್ಥಳಗಳಲ್ಲಿ ಛಾಯಾಗ್ರಹಣ ಅಥವಾ ಪ್ರವೇಶದ ಮೇಲೆ ನಿರ್ಬಂಧಗಳಿವೆಯೇ ಎಂಬುದು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.teaser.body": {
+      "hash": "b8c5ac39a4ae",
+      "en": "Rattas and Kadambas built here. Yadavas, Hoysalas, Bahmani Sultans, Adil Shahis and Marathas each held its forts in turn. The British met Rani Chennamma’s revolt at Kittur in 1824, and Gandhi presided over the Congress at Belagavi in 1924 — the only session he ever chaired.",
+      "kn": "Rattas ಮತ್ತು Kadambas ಇಲ್ಲಿ ನಿರ್ಮಾಣ ಮಾಡಿದರು. Yadavas, Hoysalas, Bahmani ಸುಲ್ತಾನರು, Adil Shahis ಮತ್ತು Marathas ಸರದಿಯಂತೆ ಇಲ್ಲಿನ ಕೋಟೆಗಳನ್ನು ತಮ್ಮ ವಶದಲ್ಲಿ ಇರಿಸಿಕೊಂಡರು. ಬ್ರಿಟಿಷರು 1824ರಲ್ಲಿ Kitturನಲ್ಲಿ Rani Chennamma ಅವರ ದಂಗೆಯನ್ನು ಎದುರಿಸಿದರು, ಮತ್ತು 1924ರಲ್ಲಿ Belagaviನಲ್ಲಿ ನಡೆದ ಕಾಂಗ್ರೆಸ್ ಅಧಿವೇಶನದ ಅಧ್ಯಕ್ಷತೆಯನ್ನು Gandhi ವಹಿಸಿದರು — ಅವರು ಅಧ್ಯಕ್ಷತೆ ವಹಿಸಿದ ಏಕೈಕ ಅಧಿವೇಶನ ಅದು.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Case suffixes attached directly to place placeholders; check joins after name restoration."
+    },
+    "heritage.teaser.cta": {
+      "hash": "51b31972ae1e",
+      "en": "Explore Heritage",
+      "kn": "ಪರಂಪರೆಯನ್ನು ಅನ್ವೇಷಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.teaser.eyebrow": {
+      "hash": "ee922f6db8ee",
+      "en": "Our Heritage",
+      "kn": "ನಮ್ಮ ಪರಂಪರೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.teaser.note": {
+      "hash": "f7d5b92ccd37",
+      "en": "Its temples borrow from Chalukyan, Rashtrakuta and Dravidian traditions, often in the same building.",
+      "kn": "ಇಲ್ಲಿನ ದೇವಾಲಯಗಳು ಚಾಲುಕ್ಯ, ರಾಷ್ಟ್ರಕೂಟ ಮತ್ತು ದ್ರಾವಿಡ ಸಂಪ್ರದಾಯಗಳನ್ನು, ಹಲವು ಬಾರಿ ಒಂದೇ ಕಟ್ಟಡದಲ್ಲಿ, ಅಳವಡಿಸಿಕೊಂಡಿವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.teaser.script.0": {
+      "hash": "c96abfc9a71b",
+      "en": "Not just a destination,",
+      "kn": "ಕೇವಲ ಒಂದು ಪ್ರವಾಸಿ ತಾಣವಲ್ಲ,",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.teaser.script.1": {
+      "hash": "003789a68bc0",
+      "en": "a living history",
+      "kn": "ಜೀವಂತ ಇತಿಹಾಸ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "heritage.teaser.title": {
+      "hash": "9e3ec0fa46da",
+      "en": "A meeting point of empires",
+      "kn": "ಸಾಮ್ರಾಜ್ಯಗಳ ಸಂಗಮ ಸ್ಥಳ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Title and titleItalic are split; rendered so each reads on its own and the two concatenate grammatically."
+    },
+    "heritage.teaser.titleItalic": {
+      "hash": "0e5358adb188",
+      "en": "and cultures",
+      "kn": "ಮತ್ತು ಸಂಸ್ಕೃತಿಗಳ ಸಂಗಮ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Repeats ಸಂಗಮ so the italic fragment works when joined to the title; reviewer may prefer a shorter form."
+    },
+    "heritage.title": {
+      "hash": "70734c104e83",
+      "en": "Heritage",
+      "kn": "ಪರಂಪರೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.askAiCta": {
+      "hash": "140ccb2b3857",
+      "en": "Ask AI to plan itinerary",
+      "kn": "ಪ್ರವಾಸ ಯೋಜನೆ ರೂಪಿಸಲು AI ಕೇಳಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "AI kept in Latin script, as is usual on Kannada government interfaces."
+    },
+    "hero.exploreThisPlace": {
+      "hash": "50008189d057",
+      "en": "Explore this place",
+      "kn": "ಈ ಸ್ಥಳವನ್ನು ಅನ್ವೇಷಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.featuredDestinations": {
+      "hash": "be75b1a3e714",
+      "en": "Featured destinations",
+      "kn": "ಪ್ರಮುಖ ಪ್ರವಾಸಿ ತಾಣಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Featured' has no settled Kannada equivalent; ಪ್ರಮುಖ used."
+    },
+    "hero.goToSlide": {
+      "hash": "6f0d668fbb01",
+      "en": "Go to slide {n}: {label}",
+      "kn": "ಸ್ಲೈಡ್ {n}ಗೆ ಹೋಗಿ: {label}",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.pause": {
+      "hash": "8188999a2646",
+      "en": "Pause the hero slideshow",
+      "kn": "ಮುಖ್ಯ ಸ್ಲೈಡ್‌ಶೋ ವಿರಾಮಗೊಳಿಸಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Hero' rendered as ಮುಖ್ಯ (main), the usual gloss for this UI term."
+    },
+    "hero.play": {
+      "hash": "cedd30aa5b7f",
+      "en": "Play the hero slideshow",
+      "kn": "ಮುಖ್ಯ ಸ್ಲೈಡ್‌ಶೋ ಚಾಲನೆ ಮಾಡಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Hero' rendered as ಮುಖ್ಯ (main)."
+    },
+    "hero.scroll": {
+      "hash": "090a3c807816",
+      "en": "Scroll",
+      "kn": "ಸ್ಕ್ರಾಲ್",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Common transliteration; no settled Kannada term for this UI cue."
+    },
+    "hero.scrollCueAria": {
+      "hash": "19c0f26f365c",
+      "en": "Scroll to Top Experiences",
+      "kn": "ಪ್ರಮುಖ ಅನುಭವಗಳಿಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Top Experiences' appears to be a section name; translated rather than kept in English."
+    },
+    "hero.slides.kothali.description": {
+      "hash": "475a86bca2b7",
+      "en": "A Jain tirtha at Kothali, where a twenty-one-foot Shantinath stands in marble.",
+      "kn": "Kothaliನಲ್ಲಿರುವ ಜೈನ ತೀರ್ಥ, ಇಲ್ಲಿ ಇಪ್ಪತ್ತೊಂದು ಅಡಿ ಎತ್ತರದ ಶಾಂತಿನಾಥ ಮೂರ್ತಿ ಅಮೃತಶಿಲೆಯಲ್ಲಿ ನಿಂತಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.kothali.kicker": {
+      "hash": "6c6a7b4960e4",
+      "en": "Chikkodi Taluk",
+      "kn": "Chikkodi ತಾಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.rajahamsagad-fort.description": {
+      "hash": "e446937a5d81",
+      "en": "Two and a half thousand feet up. Yadavas, Hoysalas, Adil Shahis and Marathas each held this hill.",
+      "kn": "ಎರಡೂವರೆ ಸಾವಿರ ಅಡಿ ಎತ್ತರದಲ್ಲಿ. Yadavas, Hoysalas, Adil Shahis ಮತ್ತು Marathas ಸರದಿಯಂತೆ ಈ ಬೆಟ್ಟವನ್ನು ತಮ್ಮ ವಶದಲ್ಲಿ ಇರಿಸಿಕೊಂಡರು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.rajahamsagad-fort.kicker": {
+      "hash": "0320445156c5",
+      "en": "Belagavi Taluk",
+      "kn": "Belagavi ತಾಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.saundatti-fort.description": {
+      "hash": "874025fa3f76",
+      "en": "Four bastions still ring the hilltop temple, raised by the Sirasangi Desai in 1751.",
+      "kn": "1751ರಲ್ಲಿ Sirasangi ದೇಸಾಯಿ ಕಟ್ಟಿಸಿದ ಬೆಟ್ಟದ ಮೇಲಿನ ದೇವಾಲಯವನ್ನು ನಾಲ್ಕು ಬುರುಜುಗಳು ಇಂದಿಗೂ ಸುತ್ತುವರಿದಿವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.saundatti-fort.kicker": {
+      "hash": "9594fea4c7c1",
+      "en": "Saundatti Taluk",
+      "kn": "Saundatti ತಾಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.sri-kshetra.description": {
+      "hash": "6f3dc6da6485",
+      "en": "A pilgrimage ground in the district, filmed from the air at first light.",
+      "kn": "ಜಿಲ್ಲೆಯಲ್ಲಿರುವ ಒಂದು ಯಾತ್ರಾ ಕ್ಷೇತ್ರ, ಮುಂಜಾವಿನ ಬೆಳಕಿನಲ್ಲಿ ವೈಮಾನಿಕವಾಗಿ ಚಿತ್ರೀಕರಿಸಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.sri-kshetra.kicker": {
+      "hash": "445e18328d77",
+      "en": "Belagavi District",
+      "kn": "Belagavi ಜಿಲ್ಲೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.western-ghats.description": {
+      "hash": "921b5795baaa",
+      "en": "The range along the district’s western edge — waterfalls, forest and the Goa border beyond.",
+      "kn": "ಜಿಲ್ಲೆಯ ಪಶ್ಚಿಮ ಅಂಚಿನುದ್ದಕ್ಕೂ ಇರುವ ಪರ್ವತ ಶ್ರೇಣಿ — ಜಲಪಾತಗಳು, ಅರಣ್ಯ ಮತ್ತು ಆಚೆಗೆ Goa ಗಡಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slides.western-ghats.kicker": {
+      "hash": "ba94010a9501",
+      "en": "Khanapur Taluk",
+      "kn": "Khanapur ತಾಲ್ಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.slideStatus": {
+      "hash": "8a80e5152fff",
+      "en": "Slide {n} of {total}: {name}",
+      "kn": "{total} ರಲ್ಲಿ {n} ನೇ ಸ್ಲೈಡ್: {name}",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada puts the total first; ordinal suffix added to {n} as Kannada requires."
+    },
+    "hero.title": {
+      "hash": "1da3ece03fcc",
+      "en": "Belagavi",
+      "kn": "Belagavi",
+      "machine": true,
+      "confidence": "high"
+    },
+    "hero.welcome": {
+      "hash": "73ecd675a73b",
+      "en": "Welcome to",
+      "kn": "ಸ್ವಾಗತ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "English fragment 'Welcome to' precedes the title; Kannada needs the postposition on the title, so only 'ಸ್ವಾಗತ' can be given here. May need recombining in layout."
+    },
+    "masthead.homeAria": {
+      "hash": "a8528584aed1",
+      "en": "Belagavi — Karnataka Tourism, home",
+      "kn": "Belagavi — Karnataka ಪ್ರವಾಸೋದ್ಯಮ, ಮುಖಪುಟ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "masthead.tagline": {
+      "hash": "253a7044b1e9",
+      "en": "Land of Living Stories",
+      "kn": "ಜೀವಂತ ಕಥೆಗಳ ನಾಡು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "masthead.wordmark": {
+      "hash": "1da3ece03fcc",
+      "en": "Belagavi",
+      "kn": "Belagavi",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.belagavi-city": {
+      "hash": "21bb9609a49b",
+      "en": "A tiled and red-brick pavilion in a city garden in Belagavi, potted palms along its terrace and people sitting on the steps",
+      "kn": "Belagavi ನಗರದ ಉದ್ಯಾನದಲ್ಲಿರುವ ಹೆಂಚು ಮತ್ತು ಕೆಂಪು ಇಟ್ಟಿಗೆಯ ಮಂಟಪ, ಅದರ ಜಗಲಿಯುದ್ದಕ್ಕೂ ಕುಂಡಗಳಲ್ಲಿ ತಾಳೆ ಗಿಡಗಳು ಮತ್ತು ಮೆಟ್ಟಿಲುಗಳ ಮೇಲೆ ಕುಳಿತ ಜನರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.chinchli": {
+      "hash": "d8fdfbc0b755",
+      "en": "The temple at Chinchli",
+      "kn": "ಚಿಂಚಲಿಯಲ್ಲಿರುವ ದೇವಾಲಯ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Chinchli' was not a placeholder, so it is transliterated; reviewer may prefer Latin script."
+    },
+    "mediaAlt.coffee-table-book": {
+      "hash": "f593c3d609b7",
+      "en": "The Belagavi Coffee Table Book lying on a wooden table beside a cup of coffee, its cover showing fort ramparts above the city at sunrise",
+      "kn": "ಮರದ ಮೇಜಿನ ಮೇಲೆ ಕಾಫಿ ಕಪ್‌ನ ಪಕ್ಕದಲ್ಲಿ ಇರಿಸಿರುವ Belagavi ಕಾಫಿ ಟೇಬಲ್ ಪುಸ್ತಕ, ಅದರ ಮುಖಪುಟದಲ್ಲಿ ಸೂರ್ಯೋದಯದ ವೇಳೆ ನಗರದ ಮೇಲಿನ ಕೋಟೆಯ ಗೋಡೆಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.complete-guide": {
+      "hash": "fc16c56f8bed",
+      "en": "The Complete Guide to Belagavi Tourism on a desk with a map, compass and camera, its cover showing the fort walls above the city",
+      "kn": "ನಕ್ಷೆ, ದಿಕ್ಸೂಚಿ ಮತ್ತು ಕ್ಯಾಮೆರಾ ಇರುವ ಮೇಜಿನ ಮೇಲೆ Belagavi ಪ್ರವಾಸೋದ್ಯಮದ ಸಂಪೂರ್ಣ ಮಾರ್ಗದರ್ಶಿ, ಅದರ ಮುಖಪುಟದಲ್ಲಿ ನಗರದ ಮೇಲಿನ ಕೋಟೆಯ ಗೋಡೆಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.degaon": {
+      "hash": "4fceab81afd8",
+      "en": "Carved stonework at the Degaon temple",
+      "kn": "ದೇಗಾಂವ್ ದೇವಾಲಯದ ಕೆತ್ತನೆಯ ಶಿಲಾಕೆಲಸ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Degaon' transliterated as it was not a placeholder."
+    },
+    "mediaAlt.durga-doud": {
+      "hash": "6670d4eabedd",
+      "en": "Open country at Durga Doud",
+      "kn": "Durga Doud ನಲ್ಲಿನ ಬಯಲು ಪ್ರದೇಶ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.farming": {
+      "hash": "bda5ffac248b",
+      "en": "Farmland in the Belagavi countryside",
+      "kn": "Belagavi ಗ್ರಾಮಾಂತರ ಪ್ರದೇಶದ ಕೃಷಿ ಭೂಮಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.food-plate": {
+      "hash": "a0aa182ecb42",
+      "en": "A plate of local Belagavi food",
+      "kn": "Belagavi ಸ್ಥಳೀಯ ಆಹಾರದ ತಟ್ಟೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.halasi": {
+      "hash": "7a2278847e8f",
+      "en": "The overgrown curtain walls and bastion of the fort at Halasi",
+      "kn": "Halasi ನಲ್ಲಿರುವ ಕೋಟೆಯ ಗಿಡಗಂಟಿ ಬೆಳೆದ ಸುತ್ತುಗೋಡೆಗಳು ಮತ್ತು ಬುರುಜು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.handicrafts": {
+      "hash": "567734786b79",
+      "en": "Hand-woven bowls in dyed fibre, stacked on a reed mat",
+      "kn": "ಬಣ್ಣ ಹಾಕಿದ ನಾರಿನಿಂದ ಕೈಯಲ್ಲಿ ಹೆಣೆದ ಬಟ್ಟಲುಗಳು, ಬೆತ್ತದ ಚಾಪೆಯ ಮೇಲೆ ಜೋಡಿಸಿಟ್ಟಿವೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'reed mat' rendered as ಬೆತ್ತದ ಚಾಪೆ; no settled Kannada term for the specific fibre."
+    },
+    "mediaAlt.heritage": {
+      "hash": "efd9e5dacf56",
+      "en": "The pillared hall of the Kamala Narayana Temple at Degaon, its carved Kadamba columns receding into shadow",
+      "kn": "ದೇಗಾಂವ್‌ನ ಕಮಲ ನಾರಾಯಣ ದೇವಾಲಯದ ಕಂಬಗಳ ಸಭಾಂಗಣ, ಕೆತ್ತನೆಯ Kadamba ಕಂಬಗಳು ನೆರಳಿನೊಳಗೆ ಮರೆಯಾಗುತ್ತಿವೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.kamal-basti": {
+      "hash": "921dd6105aa0",
+      "en": "The carved lotus ceiling and polished black pillars inside Kamal Basti, Belagavi Fort",
+      "kn": "Belagavi ಕೋಟೆಯ ಕಮಲ ಬಸದಿಯ ಒಳಗಿನ ಕೆತ್ತನೆಯ ಕಮಲ ಚಾವಣಿ ಮತ್ತು ನಯಗೊಳಿಸಿದ ಕಪ್ಪು ಕಂಬಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.kittur-fort": {
+      "hash": "09f5cd85dd95",
+      "en": "Aerial view of Kittur Fort's ramparts and the ruined durbar hall, framed by rain trees",
+      "kn": "Kittur Fort ನ ಕೋಟೆ ಗೋಡೆಗಳು ಮತ್ತು ಶಿಥಿಲಗೊಂಡ ದರ್ಬಾರ್ ಸಭಾಂಗಣದ ವೈಮಾನಿಕ ನೋಟ, ಸುತ್ತಲೂ ಮಳೆಮರಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.kittur-utsava": {
+      "hash": "35cd0994b35f",
+      "en": "A kabaddi match in progress before a packed crowd during Kittur Utsava",
+      "kn": "Kittur ಉತ್ಸವದ ವೇಳೆ ಕಿಕ್ಕಿರಿದ ಜನಸಂದಣಿಯ ಮುಂದೆ ನಡೆಯುತ್ತಿರುವ ಕಬಡ್ಡಿ ಪಂದ್ಯ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.kunda": {
+      "hash": "9539e7e28b56",
+      "en": "Belagavi kunda being stirred in a wide pan, caramel-gold and glistening",
+      "kn": "ಅಗಲವಾದ ಬಾಣಲೆಯಲ್ಲಿ ಕಲಕುತ್ತಿರುವ Belagavi ಕುಂದಾ, ಕಂದು-ಚಿನ್ನದ ಬಣ್ಣದಲ್ಲಿ ಹೊಳೆಯುತ್ತಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.mudalkavi": {
+      "hash": "77c7ea4cddde",
+      "en": "The great circular bastion of Mudalkavi fort, with the river beyond",
+      "kn": "ಮುದಲಕವಿ ಕೋಟೆಯ ಬೃಹತ್ ವೃತ್ತಾಕಾರದ ಬುರುಜು, ಆಚೆಗೆ ನದಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Mudalkavi' transliterated as it was not a placeholder."
+    },
+    "mediaAlt.museum": {
+      "hash": "97aa7bf4ae54",
+      "en": "Gallery interior at the district museum, Belagavi",
+      "kn": "Belagavi ನಲ್ಲಿರುವ ಜಿಲ್ಲಾ ವಸ್ತುಸಂಗ್ರಹಾಲಯದ ಪ್ರದರ್ಶನ ಕೊಠಡಿಯ ಒಳಭಾಗ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.plan-band": {
+      "hash": "29eecb9743cd",
+      "en": "The temple at Torgal under a heavy monsoon sky, its shikhara rising above a pillared hall",
+      "kn": "ದಟ್ಟ ಮುಂಗಾರು ಆಕಾಶದ ಕೆಳಗೆ ತೊರಗಲ್‌ನ ದೇವಾಲಯ, ಕಂಬಗಳ ಸಭಾಂಗಣದ ಮೇಲೆ ಏರಿರುವ ಅದರ ಶಿಖರ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Torgal' transliterated as it was not a placeholder."
+    },
+    "mediaAlt.raamtheerth": {
+      "hash": "8eeb33d0e651",
+      "en": "The white shikharas and stepped tank of Raamtheerth seen from above",
+      "kn": "ಮೇಲಿನಿಂದ ಕಂಡ ರಾಮತೀರ್ಥದ ಬಿಳಿ ಶಿಖರಗಳು ಮತ್ತು ಮೆಟ್ಟಿಲುಗಳ ಕೊಳ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Raamtheerth' transliterated as it was not a placeholder."
+    },
+    "mediaAlt.rajyotsava": {
+      "hash": "83d34742080a",
+      "en": "Crowds filling the streets around a decorated chariot, seen from directly above, during Kannada Rajyotsava",
+      "kn": "Kannada ರಾಜ್ಯೋತ್ಸವದ ವೇಳೆ ಅಲಂಕೃತ ರಥದ ಸುತ್ತ ಬೀದಿಗಳನ್ನು ತುಂಬಿದ ಜನಸಂದಣಿ, ನೇರವಾಗಿ ಮೇಲಿನಿಂದ ಕಂಡ ನೋಟ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.sangolli": {
+      "hash": "c42e1ca9e462",
+      "en": "The memorial at Sangolli, birthplace of Sangolli Rayanna",
+      "kn": "Sangolli Rayanna ಅವರ ಜನ್ಮಸ್ಥಳವಾದ ಸಂಗೊಳ್ಳಿಯಲ್ಲಿನ ಸ್ಮಾರಕ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Sangolli' transliterated as it was not a placeholder."
+    },
+    "mediaAlt.savadatti-fort": {
+      "hash": "ccf075271ead",
+      "en": "The vast rocky plateau of Savadatti Fort seen from the air, its bastions dissolving into morning haze",
+      "kn": "ವೈಮಾನಿಕ ನೋಟದಲ್ಲಿ ಕಾಣುವ ಸವದತ್ತಿ ಕೋಟೆಯ ವಿಶಾಲ ಬಂಡೆಗಲ್ಲಿನ ಪ್ರಸ್ಥಭೂಮಿ, ಅದರ ಬುರುಜುಗಳು ಮುಂಜಾವಿನ ಮಂಜಿನಲ್ಲಿ ಕರಗುತ್ತಿವೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Savadatti' transliterated as it was not a placeholder."
+    },
+    "mediaAlt.shabari-valley": {
+      "hash": "bc0781e51a29",
+      "en": "Sheer rock cliffs rising above the temple settlement at Shabari Valley",
+      "kn": "ಶಬರಿ ಕಣಿವೆಯ ದೇವಾಲಯದ ನೆಲೆಯ ಮೇಲೆ ಏರಿ ನಿಂತ ಕಡಿದಾದ ಬಂಡೆಯ ಬೆಟ್ಟಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Shabari Valley' transliterated as it was not a placeholder."
+    },
+    "mediaAlt.sogal": {
+      "hash": "41386beb9175",
+      "en": "A dark green temple tank at Sogal seen directly from above, ringed by forest",
+      "kn": "ನೇರವಾಗಿ ಮೇಲಿನಿಂದ ಕಂಡ ಸೊಗಲದ ಕಡು ಹಸಿರು ದೇವಾಲಯದ ಕೊಳ, ಸುತ್ತಲೂ ಅರಣ್ಯ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Sogal' transliterated as it was not a placeholder."
+    },
+    "mediaAlt.st-marys-church": {
+      "hash": "573dd8b32e07",
+      "en": "The buttressed laterite flank of St. Mary's Church, Belagavi, its Gothic arches running back into the trees",
+      "kn": "Belagavi ನಲ್ಲಿರುವ St. Mary's Church ನ ಆಧಾರಗೋಡೆಗಳುಳ್ಳ ಜಂಬಿಟ್ಟಿಗೆಯ ಪಾರ್ಶ್ವಭಾಗ, ಅದರ ಗೋಥಿಕ್ ಕಮಾನುಗಳು ಮರಗಳ ನಡುವೆ ಹಿಂದಕ್ಕೆ ಸಾಗಿವೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Placeholder order reversed because Kannada puts the place name before the building name."
+    },
+    "mediaAlt.tradition": {
+      "hash": "fed9c68b6efc",
+      "en": "Folk performers in traditional Belagavi dress",
+      "kn": "ಸಾಂಪ್ರದಾಯಿಕ Belagavi ಉಡುಗೆಯಲ್ಲಿರುವ ಜಾನಪದ ಕಲಾವಿದರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "mediaAlt.yellur-fort": {
+      "hash": "69a1f3d4135d",
+      "en": "The Shivaji Maharaj memorial at Yellur Fort, seated between stone lions above the plains",
+      "kn": "ಎಲ್ಲೂರು ಕೋಟೆಯಲ್ಲಿ ಬಯಲು ಪ್ರದೇಶದ ಮೇಲೆ ಕಲ್ಲಿನ ಸಿಂಹಗಳ ನಡುವೆ ಆಸೀನರಾಗಿರುವ Shivaji ಮಹಾರಾಜ ಸ್ಮಾರಕ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Yellur' transliterated as it was not a placeholder."
+    },
+    "meta.defaultTitle": {
+      "hash": "11f3154d3fbd",
+      "en": "Belagavi — Karnataka Tourism",
+      "kn": "Belagavi — Karnataka ಪ್ರವಾಸೋದ್ಯಮ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "meta.description": {
+      "hash": "bd98897a62de",
+      "en": "Forts, basadis and the Western Ghats. Discover Belagavi district: its heritage, its landscapes and its food.",
+      "kn": "ಕೋಟೆಗಳು, ಬಸದಿಗಳು ಮತ್ತು ಪಶ್ಚಿಮ ಘಟ್ಟಗಳು. Belagavi ಜಿಲ್ಲೆಯನ್ನು ಅರಿಯಿರಿ: ಇಲ್ಲಿನ ಪರಂಪರೆ, ಪ್ರಕೃತಿ ದೃಶ್ಯಗಳು ಮತ್ತು ಆಹಾರ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "meta.titleTemplate": {
+      "hash": "676e545c5070",
+      "en": "%s · Belagavi Tourism",
+      "kn": "%s · Belagavi ಪ್ರವಾಸೋದ್ಯಮ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "nav.about": {
+      "hash": "6b21fb791ac0",
+      "en": "About",
+      "kn": "ಪರಿಚಯ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'About' as a nav item; 'ಪರಿಚಯ' (introduction) is the usual site-nav equivalent, chosen over the literal 'ನಮ್ಮ ಬಗ್ಗೆ' for brevity."
+    },
+    "nav.closeMenu": {
+      "hash": "6c9fc9908984",
+      "en": "Close menu",
+      "kn": "ಮೆನು ಮುಚ್ಚಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "nav.events": {
+      "hash": "c5497bca5846",
+      "en": "Events",
+      "kn": "ಕಾರ್ಯಕ್ರಮಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "nav.explore": {
+      "hash": "b965ae66fcc4",
+      "en": "Explore",
+      "kn": "ಅನ್ವೇಷಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "nav.language": {
+      "hash": "89b86ab0e66f",
+      "en": "Language",
+      "kn": "ಭಾಷೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "nav.more": {
+      "hash": "4bab2d8fe13f",
+      "en": "More",
+      "kn": "ಇನ್ನಷ್ಟು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "nav.officialPortals": {
+      "hash": "11f471f0f248",
+      "en": "Official portals",
+      "kn": "ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "nav.openMenu": {
+      "hash": "197101e9db29",
+      "en": "Open menu",
+      "kn": "ಮೆನು ತೆರೆಯಿರಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "nav.primary": {
+      "hash": "a9a96ec01949",
+      "en": "Primary",
+      "kn": "ಮುಖ್ಯ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Out of context; read as the label of the primary navigation landmark, so 'ಮುಖ್ಯ' rather than literal 'ಪ್ರಾಥಮಿಕ'."
+    },
+    "nav.search": {
+      "hash": "bce06414177f",
+      "en": "Search",
+      "kn": "ಹುಡುಕಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Ambiguous noun/verb; translated as a button imperative. If it labels a search region, 'ಹುಡುಕಾಟ' would be correct."
+    },
+    "nav.wordmark": {
+      "hash": "1da3ece03fcc",
+      "en": "Belagavi",
+      "kn": "Belagavi",
+      "machine": true,
+      "confidence": "high"
+    },
+    "notFound.busiest": {
+      "hash": "5313f901fb9a",
+      "en": "The district’s busiest places",
+      "kn": "ಜಿಲ್ಲೆಯ ಅತ್ಯಂತ ಜನನಿಬಿಡ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Busiest' rendered as 'most crowded/frequented'; no settled Kannada idiom for busiest-in-the-visitor-numbers sense."
+    },
+    "notFound.eyebrow": {
+      "hash": "475c848673a3",
+      "en": "Not found",
+      "kn": "ಕಂಡುಬಂದಿಲ್ಲ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "notFound.standfirst": {
+      "hash": "113032168fd0",
+      "en": "The link may be old, or the page may be one we have not built yet. Either way, here is where the district actually is.",
+      "kn": "ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು, ಅಥವಾ ಈ ಪುಟವನ್ನು ನಾವು ಇನ್ನೂ ರಚಿಸಿಲ್ಲದಿರಬಹುದು. ಏನೇ ಆದರೂ, ಜಿಲ್ಲೆ ನಿಜವಾಗಿ ಎಲ್ಲಿದೆ ಎಂಬುದು ಇಲ್ಲಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "notFound.titleA": {
+      "hash": "da05037a4341",
+      "en": "This page",
+      "kn": "ಈ ಪುಟ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "notFound.titleB": {
+      "hash": "afe7ebe5910d",
+      "en": "isn’t here",
+      "kn": "ಇಲ್ಲಿಲ್ಲ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "pageIntro.breadcrumb": {
+      "hash": "c766e665183d",
+      "en": "Breadcrumb",
+      "kn": "ಬ್ರೆಡ್‌ಕ್ರಂಬ್",
+      "machine": true,
+      "confidence": "medium",
+      "note": "No settled Kannada term for the breadcrumb navigation pattern; transliteration used, as on most Indian government sites. 'ಮಾರ್ಗಸೂಚಿ' is an alternative."
+    },
+    "plan.alsoIn": {
+      "hash": "ffcd2f7719b1",
+      "en": "Also in Plan Your Trip",
+      "kn": "ಪ್ರವಾಸ ಯೋಜನೆಯಲ್ಲಿ ಇನ್ನಷ್ಟು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Section name kept consistent with plan.breadcrumb; 'Also in' rendered as 'more in' to stay short."
+    },
+    "plan.bestTimeA": {
+      "hash": "5dc5b7873a18",
+      "en": "The department’s Belagavi destination page",
+      "kn": "ಇಲಾಖೆಯ Belagavi ತಾಣದ ಪುಟ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.bestTimeB": {
+      "hash": "4450fa6fcbd0",
+      "en": "Its practical-advice panel, on the same page",
+      "kn": "ಅದೇ ಪುಟದಲ್ಲಿನ ಅದರ ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ ಫಲಕ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.bestTimeNote": {
+      "hash": "438d6c4605fe",
+      "en": "Both read at karnatakatourism.org on {date}. The overlap — November to February — is the safe answer until the department confirms which is intended.",
+      "kn": "ಎರಡನ್ನೂ {date} ರಂದು karnatakatourism.org ನಲ್ಲಿ ನೋಡಲಾಗಿದೆ. ಯಾವುದು ಉದ್ದೇಶಿತ ಎಂಬುದನ್ನು ಇಲಾಖೆ ದೃಢಪಡಿಸುವವರೆಗೆ, ಒಂದಕ್ಕೊಂದು ಹೊಂದುವ ಅವಧಿ — ನವೆಂಬರ್‌ನಿಂದ ಫೆಬ್ರವರಿ — ಸುರಕ್ಷಿತ ಉತ್ತರ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.breadcrumb": {
+      "hash": "674236a9a4e3",
+      "en": "Plan Your Trip",
+      "kn": "ಪ್ರವಾಸ ಯೋಜನೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.description": {
+      "hash": "476c4ce2123a",
+      "en": "How to reach Belagavi district, how to get around it, and when to come — with what the Department of Tourism records, and what it does not.",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯನ್ನು ತಲುಪುವುದು ಹೇಗೆ, ಅಲ್ಲಿ ಸಂಚರಿಸುವುದು ಹೇಗೆ, ಮತ್ತು ಯಾವಾಗ ಬರಬೇಕು — Department of Tourism ದಾಖಲಿಸಿರುವುದು ಮತ್ತು ದಾಖಲಿಸದಿರುವುದರ ಸಹಿತ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.entries.best-time.hint": {
+      "hash": "71f65d02cef9",
+      "en": "Season by season",
+      "kn": "ಋತುವಿನಿಂದ ಋತುವಿಗೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.entries.best-time.label": {
+      "hash": "a3a02e990dd9",
+      "en": "Best Time to Visit",
+      "kn": "ಭೇಟಿಗೆ ಸೂಕ್ತ ಸಮಯ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.entries.getting-around.hint": {
+      "hash": "d53363190cb3",
+      "en": "Between the taluks",
+      "kn": "ತಾಲ್ಲೂಕುಗಳ ನಡುವೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.entries.getting-around.label": {
+      "hash": "a7f3acf6ca59",
+      "en": "Getting Around",
+      "kn": "ಸ್ಥಳೀಯ ಸಂಚಾರ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Getting Around' has no fixed Kannada label; 'ಸ್ಥಳೀಯ ಸಂಚಾರ' (local travel) chosen for length."
+    },
+    "plan.entries.how-to-reach.hint": {
+      "hash": "86c7ee363cdd",
+      "en": "Air, rail and road",
+      "kn": "ವಿಮಾನ, ರೈಲು ಮತ್ತು ರಸ್ತೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.entries.how-to-reach.label": {
+      "hash": "7ce71469c478",
+      "en": "How to Reach",
+      "kn": "ತಲುಪುವುದು ಹೇಗೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.entries.itineraries.hint": {
+      "hash": "ea7066cf5ef7",
+      "en": "Two days and up",
+      "kn": "ಎರಡು ದಿನ ಮತ್ತು ಹೆಚ್ಚು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.entries.itineraries.label": {
+      "hash": "c76b6d598702",
+      "en": "Suggested Itineraries",
+      "kn": "ಸೂಚಿತ ಪ್ರಯಾಣ ಯೋಜನೆಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Itinerary' has no settled Kannada equivalent; 'ಪ್ರಯಾಣ ಯೋಜನೆ' used consistently here and in plan.featured.eyebrow."
+    },
+    "plan.entries.where-to-stay.hint": {
+      "hash": "94dd51c861ab",
+      "en": "City and district",
+      "kn": "ನಗರ ಮತ್ತು ಜಿಲ್ಲೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.entries.where-to-stay.label": {
+      "hash": "69dbdf877a59",
+      "en": "Where to Stay",
+      "kn": "ಎಲ್ಲಿ ಉಳಿಯಬೇಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.eyebrow": {
+      "hash": "674236a9a4e3",
+      "en": "Plan Your Trip",
+      "kn": "ಪ್ರವಾಸ ಯೋಜನೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.featured.eyebrow": {
+      "hash": "1000b351f9b3",
+      "en": "Suggested Itinerary",
+      "kn": "ಸೂಚಿತ ಪ್ರಯಾಣ ಯೋಜನೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Same 'itinerary' term choice as plan.entries.itineraries.label."
+    },
+    "plan.featured.summary": {
+      "hash": "4cb5456e100b",
+      "en": "Two days across the district — the basadi and the fort on the first, Saundatti and the falls on the second.",
+      "kn": "ಜಿಲ್ಲೆಯಾದ್ಯಂತ ಎರಡು ದಿನ — ಮೊದಲ ದಿನ ಬಸದಿ ಮತ್ತು ಕೋಟೆ, ಎರಡನೇ ದಿನ Saundatti ಮತ್ತು ಜಲಪಾತ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.featured.title": {
+      "hash": "75d4161626bc",
+      "en": "Weekend in Belagavi",
+      "kn": "Belagavi ನಲ್ಲಿ ವಾರಾಂತ್ಯ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Locative suffix written with a space after the placeholder, since the restored name is in Latin script."
+    },
+    "plan.gettingAroundNote": {
+      "hash": "9484920deb25",
+      "en": "Source: Department of Tourism, karnatakatourism.org, read on {date}. Drive-time estimates on destination pages assume {speed} km/h door to door, with straight-line distance multiplied by {roadFactor} for road.",
+      "kn": "ಮೂಲ: Department of Tourism, karnatakatourism.org, {date} ರಂದು ನೋಡಲಾಗಿದೆ. ತಾಣದ ಪುಟಗಳಲ್ಲಿನ ಪ್ರಯಾಣ ಅವಧಿಯ ಅಂದಾಜುಗಳು ಬಾಗಿಲಿನಿಂದ ಬಾಗಿಲಿಗೆ ಗಂಟೆಗೆ {speed} ಕಿ.ಮೀ. ವೇಗವನ್ನು ಊಹಿಸುತ್ತವೆ, ರಸ್ತೆ ಮಾರ್ಗಕ್ಕಾಗಿ ನೇರ ರೇಖೆಯ ದೂರವನ್ನು {roadFactor} ರಿಂದ ಗುಣಿಸಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.h1a": {
+      "hash": "d7d81e35e4a1",
+      "en": "Plan your",
+      "kn": "ನಿಮ್ಮ ಪ್ರವಾಸವನ್ನು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Split heading: Kannada word order puts the verb last, so the verb 'ಯೋಜಿಸಿ' moves to h1b. Check that the two parts still read correctly in the layout."
+    },
+    "plan.h1b": {
+      "hash": "fdd91fbac0e5",
+      "en": "trip",
+      "kn": "ಯೋಜಿಸಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Carries the verb from h1a because of Kannada word order."
+    },
+    "planPages.how-to-reach.have": {
+      "hash": "ae6a710807fc",
+      "en": "The department sets out the three approaches below. Within the district, its 2024 list also records how far each place sits from its taluk town — about half the entries state a distance, and those appear on each destination’s page.",
+      "kn": "ಇಲಾಖೆಯು ಕೆಳಗಿನ ಮೂರು ಮಾರ್ಗಗಳನ್ನು ನೀಡಿದೆ. ಜಿಲ್ಲೆಯ ಒಳಗೆ, ಅದರ 2024ರ ಪಟ್ಟಿಯು ಪ್ರತಿ ಸ್ಥಳವು ತನ್ನ ತಾಲ್ಲೂಕು ಕೇಂದ್ರದಿಂದ ಎಷ್ಟು ದೂರದಲ್ಲಿದೆ ಎಂಬುದನ್ನೂ ದಾಖಲಿಸಿದೆ — ಸುಮಾರು ಅರ್ಧದಷ್ಟು ನಮೂದುಗಳಲ್ಲಿ ದೂರವನ್ನು ತಿಳಿಸಲಾಗಿದ್ದು, ಅವು ಆಯಾ ಸ್ಥಳದ ಪುಟದಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.how-to-reach.intro": {
+      "hash": "83709703b4f9",
+      "en": "Belagavi sits in Karnataka’s north-west, on the Maharashtra and Goa borders. The district has an airport, a railway junction and the NH-48 running through it.",
+      "kn": "Belagavi Karnatakaನ ವಾಯವ್ಯ ಭಾಗದಲ್ಲಿ, Maharashtra ಮತ್ತು Goa ಗಡಿಗಳಲ್ಲಿದೆ. ಜಿಲ್ಲೆಯಲ್ಲಿ ವಿಮಾನ ನಿಲ್ದಾಣ, ರೈಲ್ವೆ ಜಂಕ್ಷನ್ ಮತ್ತು ಅದರ ಮೂಲಕ ಹಾದುಹೋಗುವ ರಾ.ಹೆ.-48 ಇವೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada requires a genitive suffix attached to placeholder ⟦1⟧ ('⟦1⟧ನ'); reviewer may want a space or a different form once the Latin-script name is restored."
+    },
+    "planPages.how-to-reach.title": {
+      "hash": "0306fa1cf663",
+      "en": "How to reach",
+      "kn": "ತಲುಪುವುದು ಹೇಗೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.how-to-reach.titleItalic": {
+      "hash": "1da3ece03fcc",
+      "en": "Belagavi",
+      "kn": "Belagavi",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.itineraries.confirm.0": {
+      "hash": "590d96d8aebc",
+      "en": "Opening hours for the sites on those circuits — the guide gives routes but not times.",
+      "kn": "ಆ ಪ್ರವಾಸ ಮಾರ್ಗಗಳಲ್ಲಿನ ಸ್ಥಳಗಳ ಪ್ರವೇಶ ಸಮಯ — ಮಾರ್ಗದರ್ಶಿಯು ಮಾರ್ಗಗಳನ್ನು ನೀಡುತ್ತದೆ, ಸಮಯವನ್ನಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.itineraries.confirm.1": {
+      "hash": "af9bd07c7e9e",
+      "en": "Whether the department wants its eleven circuits reproduced as pages on this site, or kept in the PDF.",
+      "kn": "ಇಲಾಖೆಯು ತನ್ನ ಹನ್ನೊಂದು ಪ್ರವಾಸ ಮಾರ್ಗಗಳನ್ನು ಈ ತಾಣದಲ್ಲಿ ಪುಟಗಳಾಗಿ ಪ್ರಕಟಿಸಲು ಬಯಸುತ್ತದೆಯೇ ಅಥವಾ PDFನಲ್ಲಿಯೇ ಉಳಿಸಲು ಬಯಸುತ್ತದೆಯೇ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.itineraries.confirm.2": {
+      "hash": "81f791e81f62",
+      "en": "Whether temple sites have darshan timings that should shape the order of a day.",
+      "kn": "ದೇವಾಲಯ ಸ್ಥಳಗಳಲ್ಲಿ ದಿನದ ಕ್ರಮವನ್ನು ನಿರ್ಧರಿಸಬೇಕಾದ ದರ್ಶನ ಸಮಯಗಳಿವೆಯೇ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.itineraries.have": {
+      "hash": "526b03cd2ef3",
+      "en": "The department has already published eleven — single days through Gokak, Khanapur, Kittur, Saundatti and Ramdurg, two- and three-day runs across the district, and themed circuits. They are in its Complete Guide, linked from the homepage, and they are the routes to follow. Ask Belagavi will adapt one to your actual starting point and the time you have.",
+      "kn": "ಇಲಾಖೆಯು ಈಗಾಗಲೇ ಹನ್ನೊಂದನ್ನು ಪ್ರಕಟಿಸಿದೆ — Gokak, Khanapur, Kittur, Saundatti ಮತ್ತು Ramdurg ಮೂಲಕದ ಒಂದು ದಿನದ ಮಾರ್ಗಗಳು, ಜಿಲ್ಲೆಯಾದ್ಯಂತ ಎರಡು ಮತ್ತು ಮೂರು ದಿನಗಳ ಪ್ರವಾಸಗಳು ಹಾಗೂ ವಿಷಯಾಧಾರಿತ ಮಾರ್ಗಗಳು. ಅವು ಮುಖಪುಟದಿಂದ ಸಂಪರ್ಕ ಕಲ್ಪಿಸಲಾದ ಅದರ ಸಂಪೂರ್ಣ ಮಾರ್ಗದರ್ಶಿಯಲ್ಲಿವೆ, ಮತ್ತು ಅನುಸರಿಸಬೇಕಾದ ಮಾರ್ಗಗಳು ಅವೇ. Ask Belagavi ಅವುಗಳಲ್ಲಿ ಒಂದನ್ನು ನಿಮ್ಮ ನಿಜವಾದ ಆರಂಭಿಕ ಸ್ಥಳ ಮತ್ತು ನಿಮ್ಮ ಬಳಿ ಇರುವ ಸಮಯಕ್ಕೆ ಹೊಂದಿಸುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.itineraries.intro": {
+      "hash": "0c1111a0c4ca",
+      "en": "A route has to be built on real distances and real opening hours. The department has published eleven circuits of its own; this page points at them rather than inventing a twelfth.",
+      "kn": "ಮಾರ್ಗವನ್ನು ನಿಜವಾದ ದೂರಗಳು ಮತ್ತು ನಿಜವಾದ ಪ್ರವೇಶ ಸಮಯಗಳ ಆಧಾರದ ಮೇಲೆ ರೂಪಿಸಬೇಕು. ಇಲಾಖೆಯು ತನ್ನದೇ ಹನ್ನೊಂದು ಪ್ರವಾಸ ಮಾರ್ಗಗಳನ್ನು ಪ್ರಕಟಿಸಿದೆ; ಈ ಪುಟವು ಹನ್ನೆರಡನೆಯದನ್ನು ಹೊಸದಾಗಿ ರಚಿಸುವ ಬದಲು ಅವುಗಳನ್ನೇ ತೋರಿಸುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.itineraries.title": {
+      "hash": "7fcd8d44c6f2",
+      "en": "Suggested",
+      "kn": "ಸೂಚಿತ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Heading is split across two fields; Kannada word order for 'Suggested itineraries' works only if this precedes the italic part, as in English."
+    },
+    "planPages.itineraries.titleItalic": {
+      "hash": "bbb8fbb46552",
+      "en": "itineraries",
+      "kn": "ಪ್ರವಾಸ ಮಾರ್ಗಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Itinerary' has no settled single Kannada term; 'ಪ್ರವಾಸ ಮಾರ್ಗ' (tour route) chosen for brevity in a heading."
+    },
+    "planPages.where-to-stay.confirm.0": {
+      "hash": "f16162badbd3",
+      "en": "Any department-run or KSTDC accommodation in the district, with contact details.",
+      "kn": "ಜಿಲ್ಲೆಯಲ್ಲಿ ಇಲಾಖೆ ನಡೆಸುವ ಅಥವಾ KSTDC ವಸತಿ ಸೌಲಭ್ಯಗಳು, ಸಂಪರ್ಕ ವಿವರಗಳೊಂದಿಗೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.where-to-stay.confirm.1": {
+      "hash": "03f95c655ce4",
+      "en": "Yatri nivas and dharamshala at the major pilgrimage sites — Saundatti Yellamma and Chinchali in particular, which together take over 40 lakh visitors a year.",
+      "kn": "ಪ್ರಮುಖ ಯಾತ್ರಾ ಸ್ಥಳಗಳಲ್ಲಿನ ಯಾತ್ರಿ ನಿವಾಸ ಮತ್ತು ಧರ್ಮಶಾಲೆಗಳು — ವಿಶೇಷವಾಗಿ Saundatti Yellamma ಮತ್ತು Chinchali, ಇವೆರಡೂ ಸೇರಿ ವರ್ಷಕ್ಕೆ 40 ಲಕ್ಷಕ್ಕೂ ಹೆಚ್ಚು ಸಂದರ್ಶಕರನ್ನು ಸ್ವೀಕರಿಸುತ್ತವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.where-to-stay.confirm.2": {
+      "hash": "34c100a3447f",
+      "en": "Whether the department wants private hotels listed at all, and if so on what basis they are selected.",
+      "kn": "ಇಲಾಖೆಯು ಖಾಸಗಿ ಹೋಟೆಲ್‌ಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಲು ಬಯಸುತ್ತದೆಯೇ, ಬಯಸಿದರೆ ಯಾವ ಆಧಾರದ ಮೇಲೆ ಅವುಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಲಾಗುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.where-to-stay.confirm.3": {
+      "hash": "2b31002c4ef4",
+      "en": "Homestays and any registered eco-tourism accommodation in the Ghats.",
+      "kn": "ಹೋಮ್‌ಸ್ಟೇಗಳು ಮತ್ತು ಘಟ್ಟ ಪ್ರದೇಶದಲ್ಲಿನ ನೋಂದಾಯಿತ ಪರಿಸರ ಪ್ರವಾಸೋದ್ಯಮ ವಸತಿ ಸೌಲಭ್ಯಗಳು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.where-to-stay.intro": {
+      "hash": "1ae4aa5cc6c6",
+      "en": "Accommodation in the district ranges from Belagavi city to temple towns and the Ghats. None of it is recorded in the department’s list.",
+      "kn": "ಜಿಲ್ಲೆಯಲ್ಲಿನ ವಸತಿ ಸೌಲಭ್ಯಗಳು Belagavi ನಗರದಿಂದ ದೇವಾಲಯ ಪಟ್ಟಣಗಳು ಮತ್ತು ಘಟ್ಟ ಪ್ರದೇಶದವರೆಗೆ ಹರಡಿವೆ. ಅವುಗಳಲ್ಲಿ ಯಾವುದೂ ಇಲಾಖೆಯ ಪಟ್ಟಿಯಲ್ಲಿ ದಾಖಲಾಗಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.where-to-stay.title": {
+      "hash": "173c7cefba71",
+      "en": "Where to",
+      "kn": "ಎಲ್ಲಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Heading split across two fields; 'ಎಲ್ಲಿ ಉಳಿಯುವುದು' reads correctly only in this order."
+    },
+    "planPages.where-to-stay.titleItalic": {
+      "hash": "396f9974da4e",
+      "en": "stay",
+      "kn": "ಉಳಿಯುವುದು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "portrait.alt": {
+      "hash": "4f6cf1f23c85",
+      "en": "Portrait of {name}",
+      "kn": "{name} ಅವರ ಭಾವಚಿತ್ರ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.driveNote": {
+      "hash": "45e504ab0210",
+      "en": "(opens on Google Drive, in a new tab)",
+      "kn": "(Google Drive ನಲ್ಲಿ, ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.footnote": {
+      "hash": "8e0449ea90b8",
+      "en": "Both publications are the District Administration and Tourism Department’s own, hosted on the department’s Drive. They open in a new tab and are not mirrored here, so whatever the department publishes is what you get.",
+      "kn": "ಎರಡೂ ಪ್ರಕಟಣೆಗಳು ಜಿಲ್ಲಾಡಳಿತ ಮತ್ತು ಪ್ರವಾಸೋದ್ಯಮ ಇಲಾಖೆಯವೇ ಆಗಿದ್ದು, ಇಲಾಖೆಯ Drive ನಲ್ಲಿ ಇರಿಸಲಾಗಿದೆ. ಅವು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತವೆ ಮತ್ತು ಅವುಗಳ ಪ್ರತಿಯನ್ನು ಇಲ್ಲಿ ಇರಿಸಲಾಗಿಲ್ಲ, ಹಾಗಾಗಿ ಇಲಾಖೆ ಪ್ರಕಟಿಸುವುದೇ ನಿಮಗೆ ಸಿಗುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.intro.body": {
+      "hash": "79cc3b60ff52",
+      "en": "Two publications from the District Administration and Tourism Department, Belagavi — hosted by the department, and opened here rather than copied.",
+      "kn": "ಜಿಲ್ಲಾಡಳಿತ ಮತ್ತು ಪ್ರವಾಸೋದ್ಯಮ ಇಲಾಖೆ, Belagavi ಇವರ ಎರಡು ಪ್ರಕಟಣೆಗಳು — ಇಲಾಖೆಯಲ್ಲಿಯೇ ಇರಿಸಲಾಗಿದ್ದು, ಇಲ್ಲಿ ಪ್ರತಿ ಮಾಡುವ ಬದಲು ತೆರೆಯಲಾಗುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.intro.eyebrow": {
+      "hash": "de3553268c65",
+      "en": "From the department",
+      "kn": "ಇಲಾಖೆಯಿಂದ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.intro.title": {
+      "hash": "161ac4d1dce8",
+      "en": "Read the district",
+      "kn": "ಜಿಲ್ಲೆಯನ್ನು ಓದಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Heading split across two fields; natural Kannada order would put 'ಹೊರಡುವ ಮೊದಲು' first, but segment order is fixed by layout."
+    },
+    "publications.intro.titleItalic": {
+      "hash": "ee7e547d2f5c",
+      "en": "before you go",
+      "kn": "ಹೊರಡುವ ಮೊದಲು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.coffee-table-book.blurb": {
+      "hash": "14b26afba823",
+      "en": "The department’s photographic survey of the district — festivals, historical sites, eco-tourism and the places people actually go. Made to be looked at rather than searched, and the best single thing to read before a first visit.",
+      "kn": "ಜಿಲ್ಲೆಯ ಕುರಿತ ಇಲಾಖೆಯ ಛಾಯಾಚಿತ್ರ ಸಮೀಕ್ಷೆ — ಉತ್ಸವಗಳು, ಐತಿಹಾಸಿಕ ಸ್ಥಳಗಳು, ಪರಿಸರ ಪ್ರವಾಸೋದ್ಯಮ ಮತ್ತು ಜನರು ನಿಜವಾಗಿ ಭೇಟಿ ನೀಡುವ ಸ್ಥಳಗಳು. ಇದನ್ನು ಹುಡುಕಲು ಅಲ್ಲ, ನೋಡಲು ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ; ಮೊದಲ ಭೇಟಿಗೆ ಮುನ್ನ ಓದಲು ಇದೇ ಅತ್ಯುತ್ತಮ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.coffee-table-book.cta": {
+      "hash": "820f5cf1f4ec",
+      "en": "View the book",
+      "kn": "ಪುಸ್ತಕವನ್ನು ನೋಡಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.coffee-table-book.kicker": {
+      "hash": "fafb4b869ec3",
+      "en": "2025 edition",
+      "kn": "2025ರ ಆವೃತ್ತಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.blurb": {
+      "hash": "ed7f509750d6",
+      "en": "The practical companion: how to reach the district, what to eat, and eleven ready-made routes — single days through each taluk, two- and three-day runs across the district, and themed circuits.",
+      "kn": "ಪ್ರಾಯೋಗಿಕ ಸಂಗಾತಿ: ಜಿಲ್ಲೆಯನ್ನು ತಲುಪುವುದು ಹೇಗೆ, ಏನು ತಿನ್ನಬೇಕು, ಮತ್ತು ಸಿದ್ಧ ರೂಪದ ಹನ್ನೊಂದು ಮಾರ್ಗಗಳು — ಪ್ರತಿ ತಾಲ್ಲೂಕಿನ ಒಂದು ದಿನದ ಮಾರ್ಗಗಳು, ಜಿಲ್ಲೆಯಾದ್ಯಂತ ಎರಡು ಮತ್ತು ಮೂರು ದಿನಗಳ ಪ್ರವಾಸಗಳು ಹಾಗೂ ವಿಷಯಾಧಾರಿತ ಮಾರ್ಗಗಳು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.contents.0": {
+      "hash": "6da3696d7745",
+      "en": "About Belagavi",
+      "kn": "Belagavi ಕುರಿತು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.contents.1": {
+      "hash": "62c052f067ce",
+      "en": "Major events in the district",
+      "kn": "ಜಿಲ್ಲೆಯ ಪ್ರಮುಖ ಕಾರ್ಯಕ್ರಮಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.contents.2": {
+      "hash": "0306fa1cf663",
+      "en": "How to reach",
+      "kn": "ತಲುಪುವುದು ಹೇಗೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.contents.3": {
+      "hash": "cc503dcb482b",
+      "en": "Eleven district circuits — one, two and three days",
+      "kn": "ಜಿಲ್ಲೆಯ ಹನ್ನೊಂದು ಪ್ರವಾಸ ಮಾರ್ಗಗಳು — ಒಂದು, ಎರಡು ಮತ್ತು ಮೂರು ದಿನಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.contents.4": {
+      "hash": "390123604376",
+      "en": "Must-visit places",
+      "kn": "ಅಗತ್ಯವಾಗಿ ಭೇಟಿ ನೀಡಬೇಕಾದ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.contents.5": {
+      "hash": "8b9fffb89cf0",
+      "en": "Native foods to try",
+      "kn": "ಸವಿಯಬೇಕಾದ ಸ್ಥಳೀಯ ಖಾದ್ಯಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.cta": {
+      "hash": "ff51f748d133",
+      "en": "Download the guide",
+      "kn": "ಮಾರ್ಗದರ್ಶಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "publications.items.detailed-guide.kicker": {
+      "hash": "5d6b8ec34b0b",
+      "en": "Official guide",
+      "kn": "ಅಧಿಕೃತ ಮಾರ್ಗದರ್ಶಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "quickView.askPrompt": {
+      "hash": "a6be02be330a",
+      "en": "Tell me about {name} and how to fit it into a day.",
+      "kn": "{name} ಬಗ್ಗೆ ಮತ್ತು ಅದನ್ನು ಒಂದು ದಿನದಲ್ಲಿ ಹೇಗೆ ಹೊಂದಿಸಬಹುದು ಎಂಬುದರ ಬಗ್ಗೆ ತಿಳಿಸಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "quickView.directions": {
+      "hash": "f814a9fb4687",
+      "en": "Directions",
+      "kn": "ಮಾರ್ಗಸೂಚಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Directions' (map navigation) has no fixed Kannada UI term; ಮಾರ್ಗಸೂಚಿ chosen for button length."
+    },
+    "quickView.fullDetails": {
+      "hash": "a005b4058495",
+      "en": "Full details",
+      "kn": "ಪೂರ್ಣ ವಿವರಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "quickView.sourcedNote": {
+      "hash": "b5a8c3a1d4b4",
+      "en": "Source: Department of Tourism, Belagavi District (Jan–Dec 2024). No opening hours or entry fees are recorded.",
+      "kn": "ಮೂಲ: Department of Tourism, Belagavi ಜಿಲ್ಲೆ (ಜನವರಿ–ಡಿಸೆಂಬರ್ 2024). ಭೇಟಿ ಸಮಯ ಅಥವಾ ಪ್ರವೇಶ ಶುಲ್ಕ ದಾಖಲಾಗಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "quickView.talukKicker": {
+      "hash": "82a3b65e87d8",
+      "en": "{taluk} Taluk",
+      "kn": "{taluk} ತಾಲ್ಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "quickView.unsourcedNote": {
+      "hash": "9aa8cfd40dc5",
+      "en": "No official record for this entry.",
+      "kn": "ಈ ನಮೂದಿಗೆ ಅಧಿಕೃತ ದಾಖಲೆ ಇಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "quickView.unsourcedNotice": {
+      "hash": "a78c7844013b",
+      "en": "Not in the Department of Tourism’s 2024 list — this is what the photograph shows, and nothing more is confirmed.",
+      "kn": "Department of Tourismದ 2024ರ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ — ಛಾಯಾಚಿತ್ರದಲ್ಲಿ ಕಾಣುವುದು ಇಷ್ಟೇ, ಇದಕ್ಕಿಂತ ಹೆಚ್ಚೇನೂ ದೃಢಪಟ್ಟಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Genitive suffix attached to the Latin-script placeholder; if ⟦0⟧ is a department name a reviewer may prefer a different case ending."
+    },
+    "quickView.visitorsRecorded": {
+      "hash": "787a6d4c49b2",
+      "en": "{count} visitors recorded in 2024",
+      "kn": "2024ರಲ್ಲಿ {count} ಪ್ರವಾಸಿಗರು ದಾಖಲಾಗಿದ್ದಾರೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.closeAria": {
+      "hash": "0906f923243f",
+      "en": "Close search",
+      "kn": "ಹುಡುಕಾಟ ಮುಚ್ಚಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.contextEvent": {
+      "hash": "ad8919ace091",
+      "en": "Event",
+      "kn": "ಕಾರ್ಯಕ್ರಮ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.contextPage": {
+      "hash": "fb06270f7c21",
+      "en": "Page",
+      "kn": "ಪುಟ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.contextPlan": {
+      "hash": "1c66ebb36703",
+      "en": "Plan your trip",
+      "kn": "ನಿಮ್ಮ ಪ್ರವಾಸ ಯೋಜಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.districtContext": {
+      "hash": "76ae5327641c",
+      "en": "Every tourist place, across {count} taluks",
+      "kn": "{count} ತಾಲ್ಲೂಕುಗಳ ಎಲ್ಲ ಪ್ರವಾಸಿ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.emptyHint": {
+      "hash": "81b50d1b7d14",
+      "en": "Try a place, a taluk, or the old spelling — Belgaum and Savadatti both work.",
+      "kn": "ಸ್ಥಳ, ತಾಲ್ಲೂಕು ಅಥವಾ ಹಳೆಯ ಕಾಗುಣಿತ ಪ್ರಯತ್ನಿಸಿ — Belgaum ಮತ್ತು Savadatti ಎರಡೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "“Savadatti” kept in Latin script, matching how the restored placeholder names will appear; a reviewer may prefer ಸವದತ್ತಿ."
+    },
+    "search.groupEvents": {
+      "hash": "c5497bca5846",
+      "en": "Events",
+      "kn": "ಕಾರ್ಯಕ್ರಮಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.groupPages": {
+      "hash": "600584c2d5cc",
+      "en": "Pages",
+      "kn": "ಪುಟಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.groupPlaces": {
+      "hash": "0cd3597453ab",
+      "en": "Places",
+      "kn": "ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.groupPlan": {
+      "hash": "ae2f98a099fe",
+      "en": "Plan",
+      "kn": "ಯೋಜನೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.groupTaluks": {
+      "hash": "4559eced5658",
+      "en": "Taluks",
+      "kn": "ತಾಲ್ಲೂಕುಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.inputAria": {
+      "hash": "5bbcc92e559f",
+      "en": "Search the site",
+      "kn": "ಈ ತಾಣದಲ್ಲಿ ಹುಡುಕಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.kbdHint": {
+      "hash": "e0d17e48f37c",
+      "en": "Press <kbd>/</kbd> anywhere to open this.",
+      "kn": "ಇದನ್ನು ತೆರೆಯಲು ಎಲ್ಲಿಯಾದರೂ <kbd>/</kbd> ಒತ್ತಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.keywordsDistrict": {
+      "hash": "503b9495d7f4",
+      "en": "district overview every place",
+      "kn": "ಜಿಲ್ಲೆ ಅವಲೋಕನ ಎಲ್ಲ ಸ್ಥಳ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Keyword list for search matching, not a sentence; translated word for word."
+    },
+    "search.keywordsTaluk": {
+      "hash": "0872ce35afac",
+      "en": "taluk taluq tehsil",
+      "kn": "ತಾಲ್ಲೂಕು ತಾಲೂಕು ತಹಶೀಲ್",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Three spelling variants of the same administrative unit; Kannada has only two common variants plus the Urdu-origin term."
+    },
+    "search.nothingMatches": {
+      "hash": "bf954793f22a",
+      "en": "Nothing matches “{query}”.",
+      "kn": "“{query}” ಗೆ ಯಾವುದೂ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.pages.about": {
+      "hash": "ccb2b7a7214d",
+      "en": "Where this site’s information comes from, and contact details",
+      "kn": "ಈ ತಾಣದ ಮಾಹಿತಿಯ ಮೂಲ ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.pages.events": {
+      "hash": "d5f9c64ae7d5",
+      "en": "What is happening in Belagavi",
+      "kn": "Belagaviದಲ್ಲಿ ಏನು ನಡೆಯುತ್ತಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.pages.explore": {
+      "hash": "6b11b8961fc2",
+      "en": "Every place in the district",
+      "kn": "ಜಿಲ್ಲೆಯ ಎಲ್ಲ ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.pages.heritage": {
+      "hash": "a1b903c50f63",
+      "en": "Rattas, Kadambas, Adil Shahis, the Marathas and the British",
+      "kn": "Rattas, Kadambas, Adil Shahis, Marathas ಮತ್ತು ಬ್ರಿಟಿಷರು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.pages.plan": {
+      "hash": "8ac194440ad5",
+      "en": "How to reach, where to stay, getting around",
+      "kn": "ತಲುಪುವ ಮಾರ್ಗ, ವಸತಿ, ಸಂಚಾರ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.pages.stories": {
+      "hash": "039d2a9313d5",
+      "en": "Travel writing from the district",
+      "kn": "ಜಿಲ್ಲೆಯ ಪ್ರವಾಸ ಬರಹಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.pages.taluks": {
+      "hash": "9b62bea4153a",
+      "en": "All thirteen taluks",
+      "kn": "ಎಲ್ಲ ಹದಿಮೂರು ತಾಲ್ಲೂಕುಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.placeholder": {
+      "hash": "5b1f4cf79ae7",
+      "en": "Search places, taluks, pages…",
+      "kn": "ಸ್ಥಳ, ತಾಲ್ಲೂಕು, ಪುಟಗಳನ್ನು ಹುಡುಕಿ…",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.preQueryHint": {
+      "hash": "4d3d4048c111",
+      "en": "Search every place, all thirteen taluks and every page.",
+      "kn": "ಎಲ್ಲ ಸ್ಥಳಗಳು, ಎಲ್ಲ ಹದಿಮೂರು ತಾಲ್ಲೂಕುಗಳು ಮತ್ತು ಎಲ್ಲ ಪುಟಗಳಲ್ಲಿ ಹುಡುಕಿ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.resultsAria": {
+      "hash": "0144dae8fb18",
+      "en": "Search results",
+      "kn": "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.talukPlaceCount": {
+      "hash": "88d52f8809f4",
+      "en": "{count} places",
+      "kn": "{count} ಸ್ಥಳಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "search.talukTitle": {
+      "hash": "82a3b65e87d8",
+      "en": "{taluk} Taluk",
+      "kn": "{taluk} ತಾಲ್ಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "stories.description": {
+      "hash": "6289b41c2015",
+      "en": "Writing from Belagavi district — an editorial section that has not been commissioned yet.",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯ ಬರಹಗಳು — ಇನ್ನೂ ನಿಯೋಜಿಸದಿರುವ ಸಂಪಾದಕೀಯ ವಿಭಾಗ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "stories.empty1": {
+      "hash": "d4ecadba77cc",
+      "en": "Nothing has been written for this section yet. It is here because the homepage points at it, and an empty page that says so is better than a broken link — or than travel writing invented to fill a grid.",
+      "kn": "ಈ ವಿಭಾಗಕ್ಕೆ ಇನ್ನೂ ಏನನ್ನೂ ಬರೆದಿಲ್ಲ. ಮುಖಪುಟ ಇದರತ್ತ ಸೂಚಿಸುವ ಕಾರಣ ಇದು ಇಲ್ಲಿದೆ; ಮುರಿದ ಕೊಂಡಿಗಿಂತ — ಅಥವಾ ಜಾಗ ತುಂಬಲು ಕಲ್ಪಿಸಿ ಬರೆದ ಪ್ರವಾಸ ಬರಹಕ್ಕಿಂತ — ಅದನ್ನು ಹೇಳುವ ಖಾಲಿ ಪುಟವೇ ಉತ್ತಮ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "stories.empty2": {
+      "hash": "493abf2b34fe",
+      "en": "In the meantime, the district’s own record is worth reading — every place with the department’s description of what is there and how many people came in 2024.",
+      "kn": "ಅಷ್ಟರಲ್ಲಿ, ಜಿಲ್ಲೆಯ ಸ್ವಂತ ದಾಖಲೆ ಓದಲು ಯೋಗ್ಯವಾಗಿದೆ — ಪ್ರತಿ ಸ್ಥಳ, ಅಲ್ಲಿ ಏನಿದೆ ಎಂಬ ಇಲಾಖೆಯ ವಿವರಣೆ ಮತ್ತು 2024ರಲ್ಲಿ ಎಷ್ಟು ಜನ ಬಂದರು ಎಂಬ ಮಾಹಿತಿ ಸಹಿತ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "stories.h1a": {
+      "hash": "22fb76e46f64",
+      "en": "Travel",
+      "kn": "ಪ್ರವಾಸ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "stories.h1b": {
+      "hash": "e53922df741b",
+      "en": "stories",
+      "kn": "ಕಥನಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Second half of a split heading; ಕಥನಗಳು reads better than ಕಥೆಗಳು for non-fiction travel writing, but word order in the split layout should be checked."
+    },
+    "stories.standfirst": {
+      "hash": "03330077e3c1",
+      "en": "Real people, real journeys through the district.",
+      "kn": "ನಿಜ ಜನರು, ಜಿಲ್ಲೆಯೊಳಗಿನ ನಿಜವಾದ ಪ್ರಯಾಣಗಳು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "stories.tbcApproval": {
+      "hash": "a94ecd4fb73c",
+      "en": "Who approves editorial copy before it is published under the department’s name.",
+      "kn": "ಇಲಾಖೆಯ ಹೆಸರಿನಲ್ಲಿ ಪ್ರಕಟವಾಗುವ ಮೊದಲು ಸಂಪಾದಕೀಯ ಬರಹವನ್ನು ಯಾರು ಅನುಮೋದಿಸುತ್ತಾರೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "stories.tbcCommissioned": {
+      "hash": "5a77f997cd58",
+      "en": "Whether the department wants commissioned travel writing here, or contributions from visitors.",
+      "kn": "ಇಲ್ಲಿ ಇಲಾಖೆಗೆ ನಿಯೋಜಿತ ಪ್ರವಾಸ ಬರಹ ಬೇಕೇ, ಅಥವಾ ಸಂದರ್ಶಕರ ಕೊಡುಗೆಗಳು ಬೇಕೇ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'commissioned travel writing' has no settled Kannada term; used ನಿಯೋಜಿತ ಪ್ರವಾಸ ಬರಹ."
+    },
+    "stories.tbcReproduction": {
+      "hash": "09044f157fce",
+      "en": "Whether existing department publications can be reproduced in this section.",
+      "kn": "ಇಲಾಖೆಯ ಈಗಿರುವ ಪ್ರಕಟಣೆಗಳನ್ನು ಈ ವಿಭಾಗದಲ್ಲಿ ಮರುಪ್ರಕಟಿಸಬಹುದೇ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "stories.title": {
+      "hash": "67b5fefd39cf",
+      "en": "Stories",
+      "kn": "ಕಥನಗಳು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Stories' as an editorial section; ಕಥನಗಳು reads less fictional than ಕಥೆಗಳು."
+    },
+    "talukPage.h1Suffix": {
+      "hash": "6346d047c41f",
+      "en": "taluk",
+      "kn": "ತಾಲ್ಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "talukPage.metaDescription": {
+      "hash": "72cb8134c234",
+      "en": "{count} places in {name} taluk, Belagavi district — from the Department of Tourism’s official list.",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯ {name} ತಾಲ್ಲೂಕಿನಲ್ಲಿ {count} ಸ್ಥಳಗಳು — Department of Tourism ಅಧಿಕೃತ ಪಟ್ಟಿಯಿಂದ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Genitive marker on ⟦0⟧ omitted because the restored Latin-script name cannot take a Kannada case suffix cleanly."
+    },
+    "talukPage.metaTitle": {
+      "hash": "931481c804ae",
+      "en": "{name} Taluk",
+      "kn": "{name} ತಾಲ್ಲೂಕು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "talukPage.otherTaluks": {
+      "hash": "6e96380ffb75",
+      "en": "Other taluks",
+      "kn": "ಇತರ ತಾಲ್ಲೂಕುಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "talukPage.photoAll": {
+      "hash": "802f406ee929",
+      "en": "Every one of them carries a photograph.",
+      "kn": "ಇವುಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದಕ್ಕೂ ಛಾಯಾಚಿತ್ರವಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "talukPage.photoNone": {
+      "hash": "4b1a8d0a1223",
+      "en": "We hold no photography of this taluk yet — every entry below is drawn from the department’s own description.",
+      "kn": "ಈ ತಾಲ್ಲೂಕಿನ ಛಾಯಾಚಿತ್ರಗಳು ನಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಇಲ್ಲ — ಕೆಳಗಿನ ಪ್ರತಿಯೊಂದು ನಮೂದೂ ಇಲಾಖೆಯ ಸ್ವಂತ ವಿವರಣೆಯಿಂದ ಪಡೆದದ್ದು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "talukPage.photoSome": {
+      "hash": "c252a8dc67a9",
+      "en": "{count} of them carry a photograph.",
+      "kn": "ಅವುಗಳಲ್ಲಿ {count} ಕ್ಕೆ ಛಾಯಾಚಿತ್ರವಿದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Case suffix written separately after the numeric placeholder to avoid breaking ICU interpolation."
+    },
+    "taluks.andMore": {
+      "hash": "6301f7a6efe2",
+      "en": " and {count} more",
+      "kn": " ಮತ್ತು ಇನ್ನೂ {count}",
+      "machine": true,
+      "confidence": "high"
+    },
+    "taluks.breadcrumb": {
+      "hash": "4559eced5658",
+      "en": "Taluks",
+      "kn": "ತಾಲ್ಲೂಕುಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "taluks.description": {
+      "hash": "0813f685a3ba",
+      "en": "The 13 taluks of Belagavi district and the places the Department of Tourism records in each.",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯ 13 ತಾಲ್ಲೂಕುಗಳು ಮತ್ತು ಪ್ರತಿಯೊಂದರಲ್ಲಿ Department of Tourism ದಾಖಲಿಸಿರುವ ಸ್ಥಳಗಳು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "taluks.h1": {
+      "hash": "80edaebda411",
+      "en": "Thirteen<em>taluks</em>",
+      "kn": "ಹದಿಮೂರು<em>ತಾಲ್ಲೂಕುಗಳು</em>",
+      "machine": true,
+      "confidence": "high"
+    },
+    "taluks.noPhotographyYet": {
+      "hash": "e53763146630",
+      "en": "No photography yet",
+      "kn": "ಇನ್ನೂ ಛಾಯಾಚಿತ್ರಗಳಿಲ್ಲ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "taluks.title": {
+      "hash": "4559eced5658",
+      "en": "Taluks",
+      "kn": "ತಾಲ್ಲೂಕುಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "textSize.group": {
+      "hash": "3cc6e124a8e4",
+      "en": "Text size",
+      "kn": "ಪಠ್ಯದ ಗಾತ್ರ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "textSize.larger": {
+      "hash": "118f9b2b3021",
+      "en": "Larger text",
+      "kn": "ದೊಡ್ಡ ಪಠ್ಯ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "textSize.largest": {
+      "hash": "eb2bdae3b0be",
+      "en": "Largest text",
+      "kn": "ಅತಿ ದೊಡ್ಡ ಪಠ್ಯ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "textSize.normal": {
+      "hash": "1195b15f05b0",
+      "en": "Normal text size",
+      "kn": "ಸಾಮಾನ್ಯ ಪಠ್ಯ ಗಾತ್ರ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "toConfirm.heading": {
+      "hash": "f03a987a8e7e",
+      "en": "To be confirmed with the Department",
+      "kn": "ಇಲಾಖೆಯೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಬೇಕಾಗಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "toConfirm.intro": {
+      "hash": "f18262a794fe",
+      "en": "We publish only what the Department of Tourism’s own list records. It does not cover the following, so rather than estimate, we have left it out and asked:",
+      "kn": "Department of Tourism ತನ್ನ ಪಟ್ಟಿಯಲ್ಲಿ ದಾಖಲಿಸಿರುವುದನ್ನು ಮಾತ್ರ ನಾವು ಪ್ರಕಟಿಸುತ್ತೇವೆ. ಅದು ಈ ಕೆಳಗಿನವುಗಳನ್ನು ಒಳಗೊಂಡಿಲ್ಲ, ಆದ್ದರಿಂದ ಅಂದಾಜು ಮಾಡುವ ಬದಲು ನಾವು ಅದನ್ನು ಬಿಟ್ಟು, ವಿಚಾರಿಸಿದ್ದೇವೆ:",
+      "machine": true,
+      "confidence": "high"
+    },
+    "destination.rankSentence": {
+      "hash": "53af7afafe33",
+      "en": "The <ordinal>{rank, selectordinal, one{#st} two{#nd} few{#rd} other{#th}}</ordinal> most-visited of the {of} places the department recorded figures for in 2024 — {visitors} of the district’s {total} visits.",
+      "kn": "2024ರಲ್ಲಿ ಇಲಾಖೆ ಅಂಕಿಅಂಶ ದಾಖಲಿಸಿದ {of} ಸ್ಥಳಗಳಲ್ಲಿ <ordinal>{rank, selectordinal, one{#ನೇ} two{#ನೇ} few{#ನೇ} other{#ನೇ}}</ordinal> ಅತಿ ಹೆಚ್ಚು ಭೇಟಿ ಪಡೆದ ಸ್ಥಳ — ಜಿಲ್ಲೆಯ {total} ಭೇಟಿಗಳಲ್ಲಿ {visitors}.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Kannada has a single ordinal form (#ನೇ); all selectordinal branches kept as required but carry the same text."
+    },
+    "filters.showingCount": {
+      "hash": "67db584f6c83",
+      "en": "Showing {count} {count, plural, one{place} other{places}}",
+      "kn": "{count} {count, plural, one{ಸ್ಥಳ} other{ಸ್ಥಳಗಳು}} ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.heading": {
+      "hash": "674236a9a4e3",
+      "en": "Plan Your Trip",
+      "kn": "ನಿಮ್ಮ ಪ್ರವಾಸ ಯೋಜಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.howToReachNote": {
+      "hash": "7cb474b64fb7",
+      "en": "Source: Department of Tourism, karnatakatourism.org, read on {date}.",
+      "kn": "ಮೂಲ: Department of Tourism, karnatakatourism.org, {date} ರಂದು ಓದಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.makeItHappen": {
+      "hash": "c5c5efa89af5",
+      "en": "Make it happen",
+      "kn": "ಕಾರ್ಯರೂಪಕ್ಕೆ ತನ್ನಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Idiomatic CTA with no settled Kannada equivalent; chose a short neutral phrase."
+    },
+    "plan.otherPagesNav": {
+      "hash": "f7da77b3f9e7",
+      "en": "Other planning pages",
+      "kn": "ಇತರ ಯೋಜನಾ ಪುಟಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.planStandfirst": {
+      "hash": "896379a1161c",
+      "en": "Everything you need to explore Belagavi, in one place.",
+      "kn": "Belagavi ಅನ್ವೇಷಿಸಲು ಬೇಕಾದ ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.scriptNoteA": {
+      "hash": "3c4edc3ea8e8",
+      "en": "Short trips,",
+      "kn": "ಸಣ್ಣ ಪ್ರವಾಸಗಳು,",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.scriptNoteB": {
+      "hash": "92d73bb20e76",
+      "en": "big stories",
+      "kn": "ದೊಡ್ಡ ಕಥೆಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.standfirst": {
+      "hash": "76b967564315",
+      "en": "Thirteen taluks and about 13,400 square kilometres. These pages hold what the Department of Tourism’s list actually records — and say plainly where it records nothing.",
+      "kn": "ಹದಿಮೂರು ತಾಲ್ಲೂಕುಗಳು ಮತ್ತು ಸುಮಾರು 13,400 ಚದರ ಕಿಲೋಮೀಟರ್. Department of Tourism ಪಟ್ಟಿಯಲ್ಲಿ ನಿಜವಾಗಿ ದಾಖಲಾಗಿರುವುದನ್ನು ಈ ಪುಟಗಳು ಒಳಗೊಂಡಿವೆ — ಮತ್ತು ಎಲ್ಲಿ ಏನೂ ದಾಖಲಾಗಿಲ್ಲವೋ ಅದನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳುತ್ತವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.tbcWeekendDarshan": {
+      "hash": "0a66bb58591f",
+      "en": "Darshan timings at Saundatti Yellamma, which shape the whole of day two.",
+      "kn": "Saundatti Yellamma ದರ್ಶನದ ಸಮಯ, ಇದು ಎರಡನೇ ದಿನದ ಇಡೀ ಕ್ರಮವನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Locative suffix omitted after the Latin-script placeholder; reviewer may attach one after restoration."
+    },
+    "plan.tbcWeekendHours": {
+      "hash": "99255b2e7437",
+      "en": "Opening hours for the sites on this route — the single blocker.",
+      "kn": "ಈ ಮಾರ್ಗದಲ್ಲಿನ ಸ್ಥಳಗಳ ತೆರೆಯುವ ಸಮಯ — ಇದೊಂದೇ ಅಡಚಣೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.tbcWeekendRoute": {
+      "hash": "3f4738b2204b",
+      "en": "Whether the department has an approved two-day route it would rather we publish.",
+      "kn": "ಇಲಾಖೆ ಪ್ರಕಟಿಸಬೇಕೆಂದು ಬಯಸುವ ಅನುಮೋದಿತ ಎರಡು ದಿನಗಳ ಮಾರ್ಗ ಇದೆಯೇ ಎಂಬುದು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.title": {
+      "hash": "674236a9a4e3",
+      "en": "Plan Your Trip",
+      "kn": "ನಿಮ್ಮ ಪ್ರವಾಸ ಯೋಜಿಸಿ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.viewItinerary": {
+      "hash": "b48cc72598a6",
+      "en": "View itinerary",
+      "kn": "ಪ್ರವಾಸ ಕಾರ್ಯಕ್ರಮ ನೋಡಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Itinerary' has no single settled Kannada term; ಪ್ರವಾಸ ಕಾರ್ಯಕ್ರಮ used consistently."
+    },
+    "plan.weekendAskLabel": {
+      "hash": "e9509eb7d049",
+      "en": "Plan a weekend with the assistant",
+      "kn": "ಸಹಾಯಕನೊಂದಿಗೆ ವಾರಾಂತ್ಯ ಯೋಜಿಸಿ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'Assistant' rendered as ಸಹಾಯಕ; unclear out of context whether this is a digital assistant."
+    },
+    "plan.weekendAskName": {
+      "hash": "1bbc9e251c09",
+      "en": "a weekend in Belagavi district",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯಲ್ಲಿ ಒಂದು ವಾರಾಂತ್ಯ",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.weekendBreadcrumb": {
+      "hash": "c76b6d598702",
+      "en": "Suggested Itineraries",
+      "kn": "ಸೂಚಿತ ಪ್ರವಾಸ ಕಾರ್ಯಕ್ರಮಗಳು",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.weekendDescription": {
+      "hash": "2f34ca7a2c10",
+      "en": "A two-day route through Belagavi district — not yet published, because a printed itinerary needs opening hours the department’s list does not record.",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯ ಮೂಲಕ ಎರಡು ದಿನಗಳ ಮಾರ್ಗ — ಇನ್ನೂ ಪ್ರಕಟಿಸಿಲ್ಲ, ಏಕೆಂದರೆ ಮುದ್ರಿತ ಪ್ರವಾಸ ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ತೆರೆಯುವ ಸಮಯ ಬೇಕು, ಅದನ್ನು ಇಲಾಖೆಯ ಪಟ್ಟಿ ದಾಖಲಿಸಿಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.weekendH1a": {
+      "hash": "ee0a632611cd",
+      "en": "Weekend in",
+      "kn": "ವಾರಾಂತ್ಯ",
+      "machine": true,
+      "confidence": "low",
+      "note": "Kannada word order would put the place name first; the split heading forces the place name after this fragment. Reviewer may need to re-split H1a/H1b."
+    },
+    "plan.weekendH1b": {
+      "hash": "1da3ece03fcc",
+      "en": "Belagavi",
+      "kn": "Belagavi",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Placeholder only; locative suffix not added, as it would attach to a Latin-script name."
+    },
+    "plan.weekendStandfirst": {
+      "hash": "58c11bed5151",
+      "en": "This route is not published yet. The places in it are all in the department’s 2024 list — but the order, the drive times and the hours they keep are not, and a weekend plan is only useful if all three are right.",
+      "kn": "ಈ ಮಾರ್ಗವನ್ನು ಇನ್ನೂ ಪ್ರಕಟಿಸಿಲ್ಲ. ಇದರಲ್ಲಿನ ಎಲ್ಲಾ ಸ್ಥಳಗಳೂ ಇಲಾಖೆಯ 2024ರ ಪಟ್ಟಿಯಲ್ಲಿವೆ — ಆದರೆ ಕ್ರಮ, ಪ್ರಯಾಣದ ಅವಧಿ ಮತ್ತು ಅವು ತೆರೆದಿರುವ ಸಮಯ ಅದರಲ್ಲಿ ಇಲ್ಲ, ಮತ್ತು ಈ ಮೂರೂ ಸರಿಯಿದ್ದರೆ ಮಾತ್ರ ವಾರಾಂತ್ಯದ ಯೋಜನೆ ಉಪಯುಕ್ತ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "plan.weekendTitle": {
+      "hash": "75d4161626bc",
+      "en": "Weekend in Belagavi",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯಲ್ಲಿ ವಾರಾಂತ್ಯ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Added ಜಿಲ್ಲೆ to carry the locative without suffixing a Latin-script name; if the placeholder is a town rather than the district, reviewer should drop it."
+    },
+    "planPages.best-time.confirm.0": {
+      "hash": "8b0a21a5686a",
+      "en": "Which of the department’s two published seasons is correct — November to February, or October to March.",
+      "kn": "ಇಲಾಖೆ ಪ್ರಕಟಿಸಿರುವ ಎರಡು ಋತುಗಳಲ್ಲಿ ಯಾವುದು ಸರಿ — ನವೆಂಬರ್‌ನಿಂದ ಫೆಬ್ರವರಿಯೋ ಅಥವಾ ಅಕ್ಟೋಬರ್‌ನಿಂದ ಮಾರ್ಚ್‌ವರೆಗೋ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.best-time.confirm.1": {
+      "hash": "89c6d1b7ef29",
+      "en": "A recommended season per region rather than for the district as a whole: the Ghats and the plains are not the same trip.",
+      "kn": "ಜಿಲ್ಲೆಗೆ ಒಟ್ಟಾರೆಯಾಗಿ ಅಲ್ಲದೆ ಪ್ರತಿ ಪ್ರದೇಶಕ್ಕೆ ಶಿಫಾರಸು ಮಾಡಿದ ಋತು: ಘಟ್ಟಗಳ ಪ್ರವಾಸ ಮತ್ತು ಬಯಲು ಪ್ರದೇಶದ ಪ್ರವಾಸ ಒಂದೇ ಅಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.best-time.confirm.2": {
+      "hash": "fa2c5a2f5037",
+      "en": "Monsoon months, and which waterfall and Ghats sites are best or worst in them.",
+      "kn": "ಮಳೆಗಾಲದ ತಿಂಗಳುಗಳು, ಮತ್ತು ಆ ತಿಂಗಳುಗಳಲ್ಲಿ ಯಾವ ಜಲಪಾತ ಹಾಗೂ ಘಟ್ಟ ಪ್ರದೇಶದ ಸ್ಥಳಗಳು ಅತ್ಯುತ್ತಮ ಅಥವಾ ಅತ್ಯಂತ ಕೆಟ್ಟವು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.best-time.confirm.3": {
+      "hash": "57cac8ce6eaa",
+      "en": "Whether any sites close seasonally.",
+      "kn": "ಯಾವುದಾದರೂ ಸ್ಥಳಗಳು ಋತುಮಾನಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಮುಚ್ಚುತ್ತವೆಯೇ ಎಂಬುದು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.best-time.confirm.4": {
+      "hash": "ad0d1826ac52",
+      "en": "Jatra and temple festival months at the major pilgrimage sites — these change the experience completely and are not in the list.",
+      "kn": "ಪ್ರಮುಖ ಯಾತ್ರಾ ಸ್ಥಳಗಳಲ್ಲಿ ಜಾತ್ರೆ ಮತ್ತು ದೇವಸ್ಥಾನದ ಉತ್ಸವಗಳು ನಡೆಯುವ ತಿಂಗಳುಗಳು — ಇವು ಅನುಭವವನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಬದಲಾಯಿಸುತ್ತವೆ ಮತ್ತು ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.best-time.have": {
+      "hash": "ca2724c687c3",
+      "en": "The department gives two answers. Its Belagavi page says November to February; the practical-advice panel on the same page says October to March. Both are below, because choosing one would invent a certainty the source does not have.",
+      "kn": "ಇಲಾಖೆಯು ಎರಡು ಉತ್ತರಗಳನ್ನು ನೀಡುತ್ತದೆ. ಅದರ Belagavi ಪುಟವು ನವೆಂಬರ್‌ನಿಂದ ಫೆಬ್ರವರಿ ಎನ್ನುತ್ತದೆ; ಅದೇ ಪುಟದಲ್ಲಿರುವ ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ ಫಲಕವು ಅಕ್ಟೋಬರ್‌ನಿಂದ ಮಾರ್ಚ್ ಎನ್ನುತ್ತದೆ. ಎರಡನ್ನೂ ಕೆಳಗೆ ನೀಡಲಾಗಿದೆ, ಏಕೆಂದರೆ ಒಂದನ್ನು ಆಯ್ಕೆ ಮಾಡಿದರೆ ಮೂಲದಲ್ಲಿ ಇಲ್ಲದ ಖಚಿತತೆಯನ್ನು ಸೃಷ್ಟಿಸಿದಂತಾಗುತ್ತದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.best-time.intro": {
+      "hash": "096de41a78d7",
+      "en": "The district covers both the Western Ghats and the drier Deccan plain, so the right season depends on which part of it you are going to.",
+      "kn": "ಜಿಲ್ಲೆಯು ಪಶ್ಚಿಮ ಘಟ್ಟಗಳನ್ನೂ ಒಣ ಹವೆಯ ಡೆಕ್ಕನ್ ಬಯಲನ್ನೂ ಒಳಗೊಂಡಿದೆ, ಆದ್ದರಿಂದ ಸೂಕ್ತ ಋತು ನೀವು ಯಾವ ಭಾಗಕ್ಕೆ ಹೋಗುತ್ತೀರಿ ಎಂಬುದರ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.best-time.title": {
+      "hash": "a5039346e885",
+      "en": "Best time",
+      "kn": "ಸೂಕ್ತ ಸಮಯ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Split heading: in Kannada the italic part ('to visit') would normally come before this segment, so the concatenated heading may read in a different order than English."
+    },
+    "planPages.best-time.titleItalic": {
+      "hash": "d80b91555ab5",
+      "en": "to visit",
+      "kn": "ಭೇಟಿ ನೀಡಲು",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Word-order pair with the title segment; reviewer may wish to swap the two slots so the rendered heading reads naturally."
+    },
+    "planPages.getting-around.confirm.0": {
+      "hash": "0f323e2bb9c9",
+      "en": "Inter-taluk bus services, and whether any run usefully for a visitor rather than a commuter.",
+      "kn": "ತಾಲ್ಲೂಕುಗಳ ನಡುವಿನ ಬಸ್ ಸೇವೆಗಳು, ಮತ್ತು ನಿತ್ಯ ಪ್ರಯಾಣಿಕರಿಗಲ್ಲದೆ ಪ್ರವಾಸಿಗರಿಗೆ ಉಪಯುಕ್ತವಾಗುವಂತೆ ಯಾವುದಾದರೂ ಸಂಚರಿಸುತ್ತವೆಯೇ ಎಂಬುದು.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'commuter' has no settled Kannada term; rendered as 'ನಿತ್ಯ ಪ್ರಯಾಣಿಕರು' (daily travellers)."
+    },
+    "planPages.getting-around.confirm.1": {
+      "hash": "63b412c60e13",
+      "en": "Road condition and access advice for the Ghats sites, especially in monsoon.",
+      "kn": "ಘಟ್ಟ ಪ್ರದೇಶದ ಸ್ಥಳಗಳಿಗೆ, ವಿಶೇಷವಾಗಿ ಮಳೆಗಾಲದಲ್ಲಿ, ರಸ್ತೆ ಸ್ಥಿತಿ ಮತ್ತು ಪ್ರವೇಶದ ಕುರಿತ ಸಲಹೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.getting-around.confirm.2": {
+      "hash": "340270808dfb",
+      "en": "Any places that should not be attempted without a local guide.",
+      "kn": "ಸ್ಥಳೀಯ ಮಾರ್ಗದರ್ಶಿ ಇಲ್ಲದೆ ಹೋಗಲು ಪ್ರಯತ್ನಿಸಬಾರದ ಸ್ಥಳಗಳು.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.getting-around.have": {
+      "hash": "b57045597092",
+      "en": "For local travel the department names auto-rickshaws and rural taxis, and says taxis, app cabs and autos wait at the airport. Beyond that, each destination page carries an estimated drive time to its nearest neighbours — straight-line distance multiplied for road, at an assumed average speed. They are estimates, labelled as such, and shown only where the coordinate is a real point rather than a taluk town centre.",
+      "kn": "ಸ್ಥಳೀಯ ಪ್ರಯಾಣಕ್ಕಾಗಿ ಇಲಾಖೆಯು ಆಟೋ ರಿಕ್ಷಾಗಳು ಮತ್ತು ಗ್ರಾಮೀಣ ಟ್ಯಾಕ್ಸಿಗಳನ್ನು ಹೆಸರಿಸುತ್ತದೆ, ಹಾಗೂ ವಿಮಾನ ನಿಲ್ದಾಣದಲ್ಲಿ ಟ್ಯಾಕ್ಸಿಗಳು, ಆ್ಯಪ್ ಕ್ಯಾಬ್‌ಗಳು ಮತ್ತು ಆಟೋಗಳು ಕಾದಿರುತ್ತವೆ ಎನ್ನುತ್ತದೆ. ಅದರಾಚೆಗೆ, ಪ್ರತಿ ತಾಣದ ಪುಟವು ತನ್ನ ಸಮೀಪದ ತಾಣಗಳಿಗೆ ಅಂದಾಜು ಪ್ರಯಾಣ ಅವಧಿಯನ್ನು ನೀಡುತ್ತದೆ — ನೇರ ರೇಖೆಯ ದೂರವನ್ನು ರಸ್ತೆ ಮಾರ್ಗಕ್ಕಾಗಿ ಗುಣಿಸಿ, ಊಹಿಸಿದ ಸರಾಸರಿ ವೇಗದ ಆಧಾರದಲ್ಲಿ ಲೆಕ್ಕ ಹಾಕಲಾಗಿದೆ. ಅವು ಅಂದಾಜುಗಳು, ಹಾಗೆಂದೇ ನಮೂದಿಸಲಾಗಿದೆ, ಮತ್ತು ನಿರ್ದೇಶಾಂಕವು ತಾಲ್ಲೂಕು ಕೇಂದ್ರದ ಪಟ್ಟಣವಲ್ಲದೆ ನಿಜವಾದ ಸ್ಥಳವಾಗಿರುವಲ್ಲಿ ಮಾತ್ರ ತೋರಿಸಲಾಗಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.getting-around.intro": {
+      "hash": "5b166c48b479",
+      "en": "Belagavi district is thirteen taluks and roughly 13,400 square kilometres. Most of its recorded places are villages rather than towns, and the distances between them are real.",
+      "kn": "Belagavi ಜಿಲ್ಲೆಯು ಹದಿಮೂರು ತಾಲ್ಲೂಕುಗಳು ಮತ್ತು ಸುಮಾರು 13,400 ಚದರ ಕಿಲೋಮೀಟರ್ ವ್ಯಾಪ್ತಿ ಹೊಂದಿದೆ. ಇಲ್ಲಿ ದಾಖಲಾಗಿರುವ ಬಹುತೇಕ ಸ್ಥಳಗಳು ಪಟ್ಟಣಗಳಲ್ಲ, ಹಳ್ಳಿಗಳು; ಮತ್ತು ಅವುಗಳ ನಡುವಿನ ದೂರಗಳು ನೈಜವಾಗಿವೆ.",
+      "machine": true,
+      "confidence": "high"
+    },
+    "planPages.getting-around.title": {
+      "hash": "77195551022e",
+      "en": "Getting around",
+      "kn": "ಸಂಚಾರ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Split heading; in Kannada the italic segment ('the district') normally precedes this word."
+    },
+    "planPages.getting-around.titleItalic": {
+      "hash": "10abf1cf7bec",
+      "en": "the district",
+      "kn": "ಜಿಲ್ಲೆಯೊಳಗೆ",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Word-order pair with the title segment; reviewer may wish to swap the two slots."
+    },
+    "planPages.how-to-reach.confirm.0": {
+      "hash": "67461b13cfee",
+      "en": "Which airlines serve Belagavi (Sambra), and on which routes — the department names the airport but not its carriers.",
+      "kn": "Belagavi (Sambra) ವಿಮಾನ ನಿಲ್ದಾಣಕ್ಕೆ ಯಾವ ವಿಮಾನಯಾನ ಸಂಸ್ಥೆಗಳು ಸೇವೆ ನೀಡುತ್ತವೆ ಮತ್ತು ಯಾವ ಮಾರ್ಗಗಳಲ್ಲಿ — ಇಲಾಖೆಯು ವಿಮಾನ ನಿಲ್ದಾಣವನ್ನು ಹೆಸರಿಸುತ್ತದೆ, ಆದರೆ ಅಲ್ಲಿನ ವಿಮಾನಯಾನ ಸಂಸ್ಥೆಗಳನ್ನಲ್ಲ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "'(Sambra)' left in Latin script as in the source, alongside the placeholder."
+    },
+    "planPages.how-to-reach.confirm.1": {
+      "hash": "388f392b9436",
+      "en": "Journey times by road from Bengaluru, Hubballi, Pune and Goa.",
+      "kn": "Bengaluru, Hubballi, Pune ಮತ್ತು Goaನಿಂದ ರಸ್ತೆ ಮಾರ್ಗದ ಪ್ರಯಾಣ ಅವಧಿ.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Case suffix ನಿಂದ attached directly after the placeholder; reviewer should check it reads well with the restored Latin-script name."
+    },
+    "planPages.how-to-reach.confirm.2": {
+      "hash": "4f8d27a2a0a5",
+      "en": "Whether the department wants distances quoted from Bengaluru, from Belagavi city, or from both.",
+      "kn": "ಇಲಾಖೆಯು ದೂರಗಳನ್ನು Bengaluruನಿಂದ, Belagavi ನಗರದಿಂದ, ಅಥವಾ ಎರಡರಿಂದಲೂ ನಮೂದಿಸಬೇಕೆಂದು ಬಯಸುತ್ತದೆಯೇ ಎಂಬುದು.",
+      "machine": true,
+      "confidence": "medium",
+      "note": "Case suffix attached after the first placeholder; reviewer should check it with the restored Latin-script name."
+    },
+    "search.resultCount": {
+      "hash": "80a84b2f7990",
+      "en": "{count} {count, plural, one{result} other{results}}",
+      "kn": "{count} {count, plural, one{ಫಲಿತಾಂಶ} other{ಫಲಿತಾಂಶಗಳು}}",
+      "machine": true,
+      "confidence": "high"
+    },
+    "talukPage.standfirstCount": {
+      "hash": "8d5a43816386",
+      "en": "{count} {count, plural, one{place} other{places}} the department records here.",
+      "kn": "{count} {count, plural, one{ಸ್ಥಳವನ್ನು} other{ಸ್ಥಳಗಳನ್ನು}} ಇಲಾಖೆ ಇಲ್ಲಿ ದಾಖಲಿಸಿದೆ.",
+      "machine": true,
+      "confidence": "high"
+    }
+  }
+}
