@@ -16,15 +16,20 @@ Claude Opus 5 and answering from all 101 destinations; a **public MCP server**
 runs at `/api/mcp` with five tools. Location-aware itineraries and Google Maps
 links work. Next.js + Tailwind v4, typechecks and production-builds clean.
 
-**i18n is finished and committed (2026-09-25, branch `next-intl-foundation`,
-8 commits):** next-intl is the site's **only** translation mechanism. All 145
-pages live under `app/[locale]/` with `locales: ["en"]` — public URLs
-unchanged — and **all 446 site-authored strings** are in `messages/en.json`.
-The old `LanguageProvider` + `content/ui-strings.ts` system is deleted, and
-`content/*.ts` now holds data only. Turning `/kn` on is adding `"kn"` to
-`routing.locales` plus a reviewed `messages/kn.json`; that was tested
-end-to-end (285 pages, reciprocal hreflang) and reverted. Kannada *content*
-remains the blocker — see Open Questions.
+**The site is bilingual (2026-09-26, branch `next-intl-foundation`):**
+next-intl is the **only** translation mechanism, all 444 site-authored message
+keys are in `messages/en.json`, and `messages/kn.json` is 100% complete.
+`locales: ["en", "kn"]` — **285 pages**, English unprefixed and Kannada at
+`/kn/*`, with reciprocal hreflang across 280 sitemap URLs.
+
+⚠️ **The Kannada is an unreviewed machine draft and must not be deployed.**
+113 of 464 strings are flagged medium confidence; `npm run translate -- --report`
+lists them. A fluent reader has to go through it first — nothing is deployed
+publicly today, which is the only reason the draft can sit in the repo safely.
+
+Still English on a Kannada page, all by decision: the department's 111
+destination descriptions (`EnglishContentNotice` says so on the pages that carry
+them), `official-links.ts` labels, and `officials.ts` names and designations.
 
 The homepage is hero carousel, Top Experiences, Plan Your Trip, Heritage and
 Events & Stories. Every other *page* (per-destination, heritage, events,
@@ -200,6 +205,65 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 ---
 
 ## Progress Log
+
+### 2026-09-26 — Kannada is on: 464 strings translated, /kn live, unreviewed
+
+Commits `ea81ed1` (the translation) and `4f3c01b` (the switch). 285 pages.
+
+**464 of 464 translated, none rejected.** 323 high confidence, 113 medium after
+the retry, none low. Cost roughly 140,000 output tokens; prompt caching worked
+(989 written against 9,890 read on the first pass).
+
+**Three bugs the first real run exposed, all mine.** Worth keeping because each
+was invisible until money was spent:
+
+1. **The validator rejected the model for obeying the prompt.** `markupIntact`
+   compared innermost `{…}` matches — which in
+   `{count, plural, one{result} other{results}}` are the BRANCH CONTENTS, exactly
+   what the prompt asks to be translated. `search.resultCount` and
+   `talukPage.standfirstCount` were discarded for being correct. It now applies
+   strict brace equality only where there is no plural/select, and structural
+   equality where there is (same arg names, branch keywords, tags, brace counts).
+   Nine cases unit-tested.
+2. **Batching by string count cannot bound the reply.** Measured: Kannada costs
+   about **5 output tokens per English character** with JSON keys, confidences
+   and notes included. 40 strings averaged ~10,900 output tokens and the largest
+   batch blew through a 16,384 ceiling, losing 42 strings. Now packed to an
+   1,800-character budget against a 32,000 ceiling.
+3. **A high `max_tokens` makes the SDK refuse a non-streaming request** — it
+   throws before sending ("Streaming is required for operations that may take
+   longer than 10 minutes"), so the first retry lost all 44 instantly. Now
+   `.stream()` + `finalMessage()`, as `app/api/chat/route.ts` already does.
+
+The write-after-each-batch and continue-on-failure hardening paid for itself
+twice: the truncated batch cost 42 strings rather than 420, and the retry paid
+for 44 rather than 464.
+
+**Verified on the output**, not assumed: 444/444 keys; list messages are arrays
+rather than the `{"0":…}` objects the earlier `message-tree` bug produced; both
+ICU plurals keep their structure with only branches in Kannada; proper nouns
+restored in Latin script (`Rattas`, `Department of Tourism`); no `⟦n⟧` left
+unrestored. On the two-locale build: no link leaks, the toggle points at
+unprefixed `/explore` from `/kn/explore`, `<html lang="kn">`, per-locale
+canonicals, Kannada fonts still unpreloaded (101 KB on both locales).
+
+**A process failure of mine, recorded because the lesson is not about i18n:** I
+ran `node scripts/check-i18n.mjs 2>&1 | tail -2` and committed on the strength of
+reading its output. A pipe reports `tail`'s exit status, so the guard's failure —
+two catalogue keys dropped by an unrelated commit — did not stop the commit. The
+check worked; the invocation discarded the only part that stops anything. Capture
+exit codes, do not read for them.
+
+### Next
+
+1. A fluent reader goes through `/kn` on a dev server, `--report` order first.
+2. Corrections into `messages/kn.json` — `check:i18n` refuses an incomplete
+   catalogue for a live locale, so a broken edit fails the build.
+3. **Do not deploy before that review.**
+4. Still chasing: the department's Kannada source document for the 111
+   destination descriptions, and Kannada-script search aliases (a visitor typing
+   Kannada currently matches nothing — `lib/search-index.ts` aliases are
+   romanised).
 
 ### 2026-09-26 — Kannada: Claude drafts it, and /kn is one line away
 
@@ -1839,6 +1903,9 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 | 2026-09-25 | next-intl adopted: `app/[locale]/` + middleware, **en only**, as-needed prefixes | The i18n foundation the user asked for. One locale means the same 145 URLs and zero visible change, but the tree is shaped for `/kn`. Most of the original Phase 2 list is now *done* — the `ui-strings` merge, hreflang, locale-aware canonicals and the sitemap loop all shipped 2026-09-25 and were tested with `kn` switched on. What is left is genuinely only: add `"kn"` to `routing.locales`, and supply a reviewed `messages/kn.json`. Kannada stays gated on real content. |
 | 2026-09-25 | ~~`LanguageProvider` + `content/ui-strings.ts` stay until Phase 2~~ **Superseded the same day: both deleted.** | Two string systems in one render was a bug in waiting, not just duplication — they contended over `<html lang>`, and 11 strings existed twice. The user's call: one mechanism, no legacy baggage. The EN/ಕನ್ನಡ toggle went with them; its 23 Kannada strings are kept, unshipped, in `messages/kn.partial.json`. |
 | 2026-09-25 | `[locale]` + middleware over route groups, accepting the no-JS 404 limitation | Route groups (the reverted 2026-09-23 architecture) render full-HTML 404s with no middleware, but forfeit next-intl's typed navigation. User chose the canonical next-intl structure; the cost is that 404 bodies are flight-payload-only for no-JS visitors (open Next.js bug with middleware rewrites). Status 404 + `noindex` are unaffected. |
+| 2026-09-26 | Translation batches are capped by CHARACTERS, not by string count | Measured: Kannada costs ~5 output tokens per English character once JSON keys, confidences and notes are counted. A 40-string batch averaged ~10,900 output tokens and the largest exceeded a 16,384 ceiling, losing the batch. The reply is what has a limit, so the input's length is what must be bounded. |
+| 2026-09-26 | `translate.mjs` streams its requests | The SDK refuses a non-streaming call whose `max_tokens` could take over ten minutes, throwing before it sends. Nothing to do with wanting progress output. |
+| 2026-09-26 | ICU plural strings are validated structurally, not by brace equality | The strict check rejected correctly-translated plurals, because the innermost braces in `{count, plural, one{…}}` are the branch contents the prompt asks to be translated. Strict equality still applies to strings with no plural/select, where nothing inside a brace is translatable. |
 | 2026-09-26 | **`/kn` ships with the department's destination text still English** — reverses 2026-09-23 and 2026-09-25 | The user's call: "we want the entire site converted to kn our side, it's fine if it is partial en for now." The earlier rule was that `/kn` must not publish pages whose bodies are English, for duplicate-content reasons. Everything the site authors IS Kannada; only the department's 111 descriptions are not, and `EnglishContentNotice` says so on the pages that show them. `i18n/routing.ts` still carried the old rule in a comment — updated, not left to mislead. |
 | 2026-09-26 | Claude drafts the Kannada, not Google Cloud Translation | No new credential or billing decision, and it translates the ICU plural/rich-text strings Translate v2 had to skip. Decisive extra: a per-string confidence, which is what makes a 462-unit native review affordable. Machine translation of OUR interface copy is fine; the standing refusal to machine-translate the DEPARTMENT's official text is untouched. |
 | 2026-09-26 | Kannada faces use `preload: false` and are declared only on a non-English document | Measured: preloading them from the shared layout cost every English page 212 KB of font it can never render. The swap flash on a Kannada page is the smaller harm. This is the second time these faces have been a pure cost to English visitors; do not re-add preload. |
