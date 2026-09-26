@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { picturedByCategory, type Category, type PicturedDestination } from "@/content/destinations";
 import { VineDivider, Pattern, MOTIF_CYCLE } from "@/components/ornament/Pattern";
 import { CategoryIndex } from "./CategoryIndex";
@@ -10,6 +11,8 @@ import { QuickView } from "./QuickView";
 const GAP = 28; // px — must match `gap-7` on the track.
 
 export function TopExperiences() {
+  const t = useTranslations("experiences");
+  const tC = useTranslations("common");
   const [category, setCategory] = useState<Category>("historic");
   const [hovered, setHovered] = useState<string | null>(null);
   const [opened, setOpened] = useState<PicturedDestination | null>(null);
@@ -105,18 +108,17 @@ export function TopExperiences() {
 
         <div className="flex flex-wrap items-end justify-between gap-8">
           <header className="max-w-3xl">
-            <p className="label text-moss">Belagavi District</p>
+            <p className="label text-moss">{tC("district")}</p>
             <h2
               id="experiences-heading"
               className="mt-4 font-serif font-medium leading-[1.08] text-forest"
               style={{ fontSize: "clamp(2.5rem, 5.2vw, 4rem)" }}
             >
-              Top Experiences
-              <span className="block italic font-normal text-moss">in Belagavi</span>
+              {t("heading")}
+              <span className="block italic font-normal text-moss">{t("headingSub")}</span>
             </h2>
             <p className="mt-6 max-w-xl text-[1.0625rem] font-normal leading-relaxed text-charcoal/75">
-              Eight hundred years of stonework, a plateau of forts, and the
-              country between them — the district rewards the unhurried.
+              {t("standfirst")}
             </p>
           </header>
 
@@ -143,7 +145,7 @@ export function TopExperiences() {
         <div
           ref={trackRef}
           role="region"
-          aria-label={`${items.length} experiences`}
+          aria-label={t("regionAria", { count: items.length })}
           tabIndex={0}
           className="flex snap-x snap-mandatory gap-7 overflow-x-auto scroll-smooth
                      px-4 pb-24 sm:px-8 lg:pb-28
@@ -209,12 +211,13 @@ function Arrow({
   disabled: boolean;
   onClick: () => void;
 }) {
+  const t = useTranslations("experiences");
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={dir === "prev" ? "Previous experiences" : "Next experiences"}
+      aria-label={dir === "prev" ? t("previous") : t("next")}
       className="group flex h-12 w-12 items-center justify-center rounded-full
                  border border-sandstone/50 text-forest
                  transition-all duration-500 enabled:hover:border-turmeric

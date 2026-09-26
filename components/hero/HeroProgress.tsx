@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 type Props = {
   count: number;
   index: number;
@@ -15,6 +17,7 @@ type Props = {
  * without warning.
  */
 export function HeroProgress({ count, index, duration, paused, onSelect, labels }: Props) {
+  const t = useTranslations("hero");
   return (
     <div className="flex items-center gap-3 self-start lg:self-auto lg:pb-2">
       <span className="label tabular-nums text-ivory/50">
@@ -30,7 +33,7 @@ export function HeroProgress({ count, index, duration, paused, onSelect, labels 
               key={i}
               type="button"
               onClick={() => onSelect(i)}
-              aria-label={`Go to slide ${i + 1}: ${labels[i]}`}
+              aria-label={t("goToSlide", { n: i + 1, label: labels[i] })}
               aria-current={active}
               /* h-11 on phones: the visual rule stays a hairline, centred,
                  but the hit area is a thumb's worth. h-6 met the 24px

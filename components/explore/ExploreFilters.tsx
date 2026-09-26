@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
+// usePathname/useRouter from next-intl, not next/navigation: the plain
+// ones see the middleware's internal `/en` prefix, so the mirrored filter
+// URL would become `/en/explore?…` and round-trip through a redirect.
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import type { Category } from "@/content/destinations";
 
 /**
@@ -39,10 +44,10 @@ type Props = {
 type Sort = "name" | "visitors";
 type Photos = "all" | "only";
 
-const SORTS: { id: Sort; label: string; icon: ReactNode }[] = [
+const SORTS: { id: Sort; label: "az" | "mostVisited"; icon: ReactNode }[] = [
   {
     id: "name",
-    label: "A–Z",
+    label: "az",
     // Letters over a down arrow: the one sort glyph that needs no legend.
     icon: (
       <>
@@ -54,7 +59,7 @@ const SORTS: { id: Sort; label: string; icon: ReactNode }[] = [
   },
   {
     id: "visitors",
-    label: "Most visited",
+    label: "mostVisited",
     // Ascending bars — the footfall figure these are ranked on.
     icon: (
       <>
@@ -68,6 +73,8 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+  const t = useTranslations("filters");
+  const tCat = useTranslations("categories");
 
   const [category, setCategory] = useState<Category | null>(
     (params.get("category") as Category | null) ?? null,
@@ -137,9 +144,9 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
     <>
       <div className="flex flex-col gap-6 border-y border-sandstone/30 py-6 sm:gap-8 sm:py-8">
         <fieldset className="flex flex-wrap items-baseline gap-x-5 gap-y-3 sm:gap-x-12 sm:gap-y-4">
-          <legend className="sr-only">Filter by category</legend>
+          <legend className="sr-only">{t("categoryLegend")}</legend>
           <Toggle on={category === null} onClick={() => setCategory(null)} numeral="00">
-            All
+            {t("all")}
           </Toggle>
           {categories.map((c) => (
             <Toggle
@@ -148,7 +155,7 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
               onClick={() => setCategory(category === c.id ? null : c.id)}
               numeral={c.numeral}
             >
-              {c.label}
+              {tCat(c.id)}
             </Toggle>
           ))}
         </fieldset>
@@ -165,7 +172,7 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
           <Pill
             on={photos === "only"}
             onClick={() => setPhotos(photos === "only" ? "all" : "only")}
-            label="Photographs only"
+            label={t("photographsOnly")}
             icon={
               <>
                 <path d="M1 5.5h3L5.5 3h5L12 5.5h3v9H1z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
@@ -175,14 +182,14 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
           />
 
           <fieldset className="flex items-center gap-4 sm:gap-5">
-            <legend className="sr-only">Sort</legend>
-            <span className="label hidden text-sandstone sm:inline">Sort</span>
+            <legend className="sr-only">{t("sortLegend")}</legend>
+            <span className="label hidden text-sandstone sm:inline">{t("sortLabel")}</span>
             {SORTS.map((s) => (
               <Pill
                 key={s.id}
                 on={sort === s.id}
                 onClick={() => setSort(s.id)}
-                label={s.label}
+                label={t(s.label)}
                 icon={s.icon}
               />
             ))}
@@ -198,8 +205,8 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Find a place, a temple, a fort…"
-              aria-label="Find a place"
+              placeholder={t("placeholder")}
+              aria-label={t("searchAria")}
               className="w-full bg-transparent py-1.5 text-[0.9375rem] text-charcoal placeholder:text-charcoal/40 focus:outline-none"
             />
           </div>
@@ -211,9 +218,7 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
           The unfiltered state no longer quotes a total: that number is a
           snapshot of one list, not a fact about the district. */}
       <p aria-live="polite" aria-atomic="true" className="label pt-8 text-moss">
-        {shown === total
-          ? "All tourist places"
-          : `Showing ${shown} ${shown === 1 ? "place" : "places"}`}
+        {shown === total ? t("allPlaces") : t("showingCount", { count: shown })}
       </p>
 
       <div className="mt-10">
@@ -221,20 +226,18 @@ export function ExploreFilters({ total, categories, gridId }: Props) {
           <div className="py-16">
             <p className="font-serif text-[1.75rem] leading-tight text-forest">
               {photos === "only"
-                ? "No photographs yet for this selection."
-                : "Nothing matches that."}
+                ? t("noPhotographsHeading")
+                : t("nothingMatchesHeading")}
             </p>
             <p className="mt-3 max-w-lg leading-relaxed text-charcoal/75">
-              {photos === "only"
-                ? "The department lists these places, but we hold no photography of them yet. Every one of them still has a page."
-                : "Try a different spelling, or browse by taluk."}
+              {photos === "only" ? t("noPhotographsBody") : t("nothingMatchesBody")}
             </p>
             <button
               type="button"
               onClick={photos === "only" ? () => setPhotos("all") : reset}
               className="label mt-6 inline-flex min-h-[44px] items-center gap-2 text-forest transition-colors hover:text-turmeric"
             >
-              {photos === "only" ? "Show all places" : "Clear filters"}
+              {photos === "only" ? t("showAllPlaces") : t("clearFilters")}
               <svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true" className="text-turmeric">
                 <path d="M8.5 1L12 4.5L8.5 8M12 4.5H0" stroke="currentColor" strokeWidth="1.5" />
               </svg>

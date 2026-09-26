@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { useTranslations } from "next-intl";
 
 /**
  * Text size — the A / A / A control the state's own tourism site carries.
@@ -52,13 +53,14 @@ function getServerSnapshot(): number {
   return 1;
 }
 
-const LABEL: Record<Step, string> = {
-  1: "Normal text size",
-  1.15: "Larger text",
-  1.3: "Largest text",
+const LABEL: Record<Step, "normal" | "larger" | "largest"> = {
+  1: "normal",
+  1.15: "larger",
+  1.3: "largest",
 };
 
 export function TextSize({ tone }: { tone: "light" | "dark" }) {
+  const t = useTranslations("textSize");
   const scale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
@@ -78,14 +80,14 @@ export function TextSize({ tone }: { tone: "light" | "dark" }) {
   const on = tone === "dark" ? "text-warm" : "text-turmeric";
 
   return (
-    <div role="group" aria-label="Text size" className="flex items-center">
+    <div role="group" aria-label={t("group")} className="flex items-center">
       {STEPS.map((step, i) => (
         <button
           key={step}
           type="button"
           onClick={() => setScale(step)}
           aria-pressed={scale === step}
-          aria-label={LABEL[step]}
+          aria-label={t(LABEL[step])}
           className={`flex min-h-11 items-center px-1.5 font-serif font-medium leading-none transition-colors duration-300 ${
             scale === step ? on : idle
           }`}

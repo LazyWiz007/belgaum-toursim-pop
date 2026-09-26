@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { CATEGORIES, type Category } from "@/content/destinations";
 
 type Props = {
@@ -12,9 +13,11 @@ type Props = {
  * with a turmeric rule that draws under whichever entry is live.
  */
 export function CategoryIndex({ active, onSelect }: Props) {
+  const t = useTranslations("experiences");
+  const tCat = useTranslations("categories");
   return (
     <nav
-      aria-label="Experience categories"
+      aria-label={t("categoriesNav")}
       className="grid grid-cols-2 gap-x-8 gap-y-5 sm:gap-x-14 lg:flex lg:flex-wrap lg:items-baseline lg:gap-x-12 xl:gap-x-16"
     >
       {CATEGORIES.map((c) => {
@@ -46,7 +49,7 @@ export function CategoryIndex({ active, onSelect }: Props) {
                     : "font-normal text-forest/55 group-hover:text-forest/85",
                 ].join(" ")}
               >
-                {c.label}
+                {tCat(c.id)}
               </span>
               <span
                 aria-hidden="true"

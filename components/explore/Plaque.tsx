@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import type { Destination, Category } from "@/content/destinations";
 import { Pattern, MOTIF_CYCLE } from "@/components/ornament/Pattern";
 
@@ -32,7 +33,7 @@ const REVERSE: Record<Category, { fg: string; sub: string }> = {
   food: { fg: "text-sandstone", sub: "text-sandstone/80" },
 };
 
-export function Plaque({ destination: d, index }: { destination: Destination; index: number }) {
+export async function Plaque({ destination: d, index }: { destination: Destination; index: number }) {
   /**
    * Temples is 76 of 111, so colouring strictly by category gives long runs
    * of one green. Every third plaque reverses out to break them up. The
@@ -43,6 +44,8 @@ export function Plaque({ destination: d, index }: { destination: Destination; in
   const ink = INK[d.category];
   const rev = REVERSE[d.category];
   const motif = MOTIF_CYCLE[index % MOTIF_CYCLE.length];
+  const t = await getTranslations("explore");
+  const tCommon = await getTranslations("common");
 
   return (
     <div
@@ -73,7 +76,7 @@ export function Plaque({ destination: d, index }: { destination: Destination; in
           that would read as a missing image. */}
       <div className="relative">
         <p className={`label ${reversed ? rev.sub : ink.sub}`}>
-          {d.officialCategory ?? "Belagavi District"}
+          {d.officialCategory ?? tCommon("district")}
         </p>
 
         {d.annualVisitors !== null ? (
@@ -84,14 +87,14 @@ export function Plaque({ destination: d, index }: { destination: Destination; in
             >
               {d.annualVisitors.toLocaleString("en-IN")}
             </p>
-            <p className={`label mt-2 ${reversed ? rev.sub : ink.sub}`}>Visitors in 2024</p>
+            <p className={`label mt-2 ${reversed ? rev.sub : ink.sub}`}>{t("plaqueVisitors")}</p>
           </>
         ) : (
           <p
             className={`mt-3 font-serif italic leading-tight ${reversed ? rev.fg : ink.fg}`}
             style={{ fontSize: "clamp(1.5rem, 3vw, 2.125rem)" }}
           >
-            {d.taluk ? `${d.taluk} Taluk` : "Belagavi District"}
+            {d.taluk ? t("talukKicker", { taluk: d.taluk }) : tCommon("district")}
           </p>
         )}
       </div>

@@ -1,50 +1,54 @@
 /**
- * Plan Your Trip — the practical entry points, and one featured itinerary.
+ * Plan Your Trip — where the homepage's entry points lead.
  *
- * These are navigation labels rather than factual claims, so nothing here
- * needs sourcing. The pages they point at are built — see `app/plan/` and
- * `content/plan-pages.ts`, which holds their copy and their open questions.
+ * Only routing and assets are left here: slugs, hrefs, icon names, media
+ * slugs. Every word moved to `messages/en.json` on 2026-09-25 — the entry
+ * labels and hints to `plan.entries.*`, the featured itinerary to
+ * `plan.featured.*`, the homepage heritage band to `heritage.teaser.*`.
+ *
+ * The sourcing rules that governed that copy live with the pages it belongs
+ * to; see the header of `content/plan-pages.ts`.
  */
 
+import type { PlanSlug } from "./plan-pages.ts";
+
+/** Label and hint live in `plan.entries.<slug>` in `messages/en.json`. */
 export type PlanEntry = {
-  slug: string;
-  label: string;
-  /** One line, shown under the label on wider screens. */
-  hint: string;
+  slug: PlanSlug;
   href: string;
   /** Key into the icon set in components/plan/PlanIcon.tsx. */
   icon: "plane" | "bed" | "bus" | "sun" | "map";
 };
 
 export const PLAN_ENTRIES: PlanEntry[] = [
-  { slug: "how-to-reach", label: "How to Reach", hint: "Air, rail and road", href: "/plan/how-to-reach", icon: "plane" },
-  { slug: "where-to-stay", label: "Where to Stay", hint: "City and district", href: "/plan/where-to-stay", icon: "bed" },
-  { slug: "getting-around", label: "Getting Around", hint: "Between the taluks", href: "/plan/getting-around", icon: "bus" },
-  { slug: "best-time", label: "Best Time to Visit", hint: "Season by season", href: "/plan/best-time", icon: "sun" },
-  { slug: "itineraries", label: "Suggested Itineraries", hint: "Two days and up", href: "/plan/itineraries", icon: "map" },
+  { slug: "how-to-reach", href: "/plan/how-to-reach", icon: "plane" },
+  { slug: "where-to-stay", href: "/plan/where-to-stay", icon: "bed" },
+  { slug: "getting-around", href: "/plan/getting-around", icon: "bus" },
+  { slug: "best-time", href: "/plan/best-time", icon: "sun" },
+  { slug: "itineraries", href: "/plan/itineraries", icon: "map" },
 ];
 
 /**
- * The featured itinerary.
+ * The featured itinerary. Copy: `plan.featured.*`.
  *
  * The page exists (`app/plan/itineraries/weekend/page.tsx`) but deliberately
- * publishes no route: the places below are all in the department's 2024 list,
- * the day-by-day ordering is not, and it cannot be written honestly without
- * opening hours. TODO carried on that page's own To-be-confirmed block.
+ * publishes no route: the places it names are all in the department's 2024
+ * list, the day-by-day ordering is not, and it cannot be written honestly
+ * without opening hours. TODO carried on that page's own To-be-confirmed
+ * block.
  */
 export const FEATURED_ITINERARY = {
-  title: "Weekend in Belagavi",
-  summary:
-    "Two days across the district — the basadi and the fort on the first, Saundatti and the falls on the second.",
   href: "/plan/itineraries/weekend",
   media: "shabari-valley",
-  eyebrow: "Suggested Itinerary",
 };
 
 /**
- * Heritage.
+ * The homepage heritage band. Copy: `heritage.teaser.*` in `messages/en.json`.
  *
- * Every dynasty and date below is drawn from
+ * ── SOURCING FOR `heritage.teaser.body` AND `.note` ─────────────────────
+ *
+ * The copy moved to the catalogue, which cannot hold comments, so its
+ * provenance stays here. Every dynasty and date in it is drawn from
  * "Belagavi_District_New_Tourist_Places_English_Official (1).pdf":
  *  - Rattas — Kamal Basadi (1204, Ratta King Kartavirya IV), Parasgad (10th c.),
  *    Chachadi agrahara (1124)
@@ -54,16 +58,11 @@ export const FEATURED_ITINERARY = {
  *  - British — Rani Chennamma's revolt at Kittur (1824); the 39th Congress
  *    Session at Belagavi presided over by Gandhi (December 1924)
  *  - Chalukyan / Rashtrakuta / Dravidian styles — Saundatti Yellamma (1514)
+ *
+ * Do not edit those sentences in `en.json` without checking them back against
+ * that PDF.
  */
 export const HERITAGE = {
-  eyebrow: "Our Heritage",
-  title: "A meeting point of empires",
-  titleItalic: "and cultures",
-  body:
-    "Rattas and Kadambas built here. Yadavas, Hoysalas, Bahmani Sultans, Adil Shahis and Marathas each held its forts in turn. The British met Rani Chennamma's revolt at Kittur in 1824, and Gandhi presided over the Congress at Belagavi in 1924 — the only session he ever chaired.",
-  note:
-    "Its temples borrow from Chalukyan, Rashtrakuta and Dravidian traditions, often in the same building.",
-  cta: { label: "Explore Heritage", href: "/heritage" },
+  href: "/heritage",
   media: "heritage",
-  script: ["Not just a destination,", "a living history"],
 };

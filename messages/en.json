@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "defaultTitle": "Belagavi — Karnataka Tourism",
+    "titleTemplate": "%s · Belagavi Tourism",
+    "description": "Forts, basadis and the Western Ghats. Discover Belagavi district: its heritage, its landscapes and its food."
+  },
+  "common": {
+    "district": "Belagavi District",
+    "opensNewTab": "(opens in a new tab)",
+    "opensNewTabWithNote": "({note}, opens in a new tab)",
+    "browseEveryPlace": "Browse every place",
+    "datesToBeConfirmed": "Dates to be confirmed",
+    "explore": "Explore",
+    "close": "Close",
+    "askAboutThisPlace": "Ask about this place",
+    "emblemAlt": "Government of Karnataka",
+    "visitors": "{count} visitors",
+    "skipToContent": "Skip to content",
+    "englishContentNotice": "Place descriptions on this site are the Department of Tourism’s own English text. We are waiting on the department’s Kannada."
+  },
+  "masthead": {
+    "homeAria": "Belagavi — Karnataka Tourism, home",
+    "wordmark": "Belagavi",
+    "tagline": "Land of Living Stories"
+  },
+  "nav": {
+    "primary": "Primary",
+    "officialPortals": "Official portals",
+    "wordmark": "Belagavi",
+    "explore": "Explore",
+    "events": "Events",
+    "about": "About",
+    "search": "Search",
+    "more": "More",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "footer": {
+    "taluksNav": "Taluks",
+    "planNav": "Plan your trip",
+    "aboutNav": "About this site",
+    "government": "Government of Karnataka",
+    "department": "Department of Tourism",
+    "taluksHeading": "Browse by taluk",
+    "planHeading": "Plan",
+    "theDistrict": "The district",
+    "heritage": "Heritage",
+    "events": "Events",
+    "stories": "Stories",
+    "aboutSite": "About this site",
+    "pdfDriveNote": "(PDF, opens on Google Drive in a new tab)",
+    "districtAdminNav": "District administration",
+    "districtAdmin": "District Administration",
+    "ktb": "Karnataka Tourism Board",
+    "termsNav": "Terms, privacy and feedback",
+    "footnote": "Destination information: Department of Tourism, Belagavi District — List of Tourist Places, January to December 2024. The list records no opening hours and no entry fees, so none are stated here.",
+    "copyright": "Karnataka Tourism",
+    "wordmark": "Belagavi District"
+  },
+  "textSize": {
+    "group": "Text size",
+    "normal": "Normal text size",
+    "larger": "Larger text",
+    "largest": "Largest text"
+  },
+  "pageIntro": {
+    "breadcrumb": "Breadcrumb"
+  },
+  "toConfirm": {
+    "heading": "To be confirmed with the Department",
+    "intro": "We publish only what the Department of Tourism’s own list records. It does not cover the following, so rather than estimate, we have left it out and asked:"
+  },
+  "portrait": {
+    "alt": "Portrait of {name}"
+  },
+  "publications": {
+    "driveNote": "(opens on Google Drive, in a new tab)",
+    "footnote": "Both publications are the District Administration and Tourism Department’s own, hosted on the department’s Drive. They open in a new tab and are not mirrored here, so whatever the department publishes is what you get.",
+    "intro": {
+      "eyebrow": "From the department",
+      "title": "Read the district",
+      "titleItalic": "before you go",
+      "body": "Two publications from the District Administration and Tourism Department, Belagavi — hosted by the department, and opened here rather than copied."
+    },
+    "items": {
+      "coffee-table-book": {
+        "kicker": "2025 edition",
+        "blurb": "The department’s photographic survey of the district — festivals, historical sites, eco-tourism and the places people actually go. Made to be looked at rather than searched, and the best single thing to read before a first visit.",
+        "cta": "View the book"
+      },
+      "detailed-guide": {
+        "kicker": "Official guide",
+        "blurb": "The practical companion: how to reach the district, what to eat, and eleven ready-made routes — single days through each taluk, two- and three-day runs across the district, and themed circuits.",
+        "cta": "Download the guide",
+        "contents": [
+          "About Belagavi",
+          "Major events in the district",
+          "How to reach",
+          "Eleven district circuits — one, two and three days",
+          "Must-visit places",
+          "Native foods to try"
+        ]
+      }
+    }
+  },
+  "ask": {
+    "suggestionBest": "Best time to visit Savadatti?",
+    "suggestionPlan": "Plan a 2-day trip",
+    "suggestionEat": "Where do I eat Belagavi kunda?",
+    "retryAfterError": "That’s a lot of questions at once. Try again in {seconds} seconds.",
+    "genericError": "Something went wrong. Try that again?",
+    "openAria": "Open Ask Belagavi",
+    "pill": "Ask Belagavi",
+    "panelHeading": "Ask Belagavi",
+    "statusUnknown": "Your guide to the district",
+    "statusLive": "Every tourist place in the district",
+    "statusOffline": "Preview — not yet connected",
+    "closeAria": "Close Ask Belagavi",
+    "emptyState": "Ask about anywhere in the district — when to go, what’s there, how to reach it.",
+    "placeholder": "Ask about a place…",
+    "inputAria": "Ask a question about Belagavi",
+    "sendAria": "Send",
+    "locationUsing": "Using your location",
+    "locationClear": "Clear",
+    "locationDenied": "Location is blocked in your browser — just tell me which town you’re in.",
+    "locationUnsupported": "Your browser can’t share location — just tell me which town you’re in.",
+    "locationWaiting": "Waiting for permission…",
+    "locationUse": "Use my location"
+  },
+  "hero": {
+    "title": "Belagavi",
+    "welcome": "Welcome to",
+    "askAiCta": "Ask AI to plan itinerary",
+    "exploreThisPlace": "Explore this place",
+    "featuredDestinations": "Featured destinations",
+    "play": "Play the hero slideshow",
+    "pause": "Pause the hero slideshow",
+    "slideStatus": "Slide {n} of {total}: {name}",
+    "goToSlide": "Go to slide {n}: {label}",
+    "scrollCueAria": "Scroll to Top Experiences",
+    "scroll": "Scroll",
+    "slides": {
+      "saundatti-fort": {
+        "kicker": "Saundatti Taluk",
+        "description": "Four bastions still ring the hilltop temple, raised by the Sirasangi Desai in 1751."
+      },
+      "rajahamsagad-fort": {
+        "kicker": "Belagavi Taluk",
+        "description": "Two and a half thousand feet up. Yadavas, Hoysalas, Adil Shahis and Marathas each held this hill."
+      },
+      "western-ghats": {
+        "kicker": "Khanapur Taluk",
+        "description": "The range along the district’s western edge — waterfalls, forest and the Goa border beyond."
+      },
+      "kothali": {
+        "kicker": "Chikkodi Taluk",
+        "description": "A Jain tirtha at Kothali, where a twenty-one-foot Shantinath stands in marble."
+      },
+      "sri-kshetra": {
+        "kicker": "Belagavi District",
+        "description": "A pilgrimage ground in the district, filmed from the air at first light."
+      }
+    }
+  },
+  "experiences": {
+    "categoriesNav": "Experience categories",
+    "openDetailsAria": "{name} — open details",
+    "view": "View",
+    "heading": "Top Experiences",
+    "headingSub": "in Belagavi",
+    "standfirst": "Eight hundred years of stonework, a plateau of forts, and the country between them — the district rewards the unhurried.",
+    "regionAria": "{count} experiences",
+    "previous": "Previous experiences",
+    "next": "Next experiences"
+  },
+  "quickView": {
+    "talukKicker": "{taluk} Taluk",
+    "visitorsRecorded": "{count} visitors recorded in 2024",
+    "unsourcedNotice": "Not in the Department of Tourism’s 2024 list — this is what the photograph shows, and nothing more is confirmed.",
+    "askPrompt": "Tell me about {name} and how to fit it into a day.",
+    "fullDetails": "Full details",
+    "directions": "Directions",
+    "sourcedNote": "Source: Department of Tourism, Belagavi District (Jan–Dec 2024). No opening hours or entry fees are recorded.",
+    "unsourcedNote": "No official record for this entry."
+  },
+  "askAbout": {
+    "promptTaluk": "Tell me about {name} in {taluk} taluk, and how to fit it into a day.",
+    "prompt": "Tell me about {name} and how to fit it into a day."
+  },
+  "filters": {
+    "az": "A–Z",
+    "mostVisited": "Most visited",
+    "categoryLegend": "Filter by category",
+    "all": "All",
+    "photographsOnly": "Photographs only",
+    "sortLegend": "Sort",
+    "sortLabel": "Sort",
+    "placeholder": "Find a place, a temple, a fort…",
+    "searchAria": "Find a place",
+    "allPlaces": "All tourist places",
+    "showingCount": "Showing {count} {count, plural, one{place} other{places}}",
+    "noPhotographsHeading": "No photographs yet for this selection.",
+    "nothingMatchesHeading": "Nothing matches that.",
+    "noPhotographsBody": "The department lists these places, but we hold no photography of them yet. Every one of them still has a page.",
+    "nothingMatchesBody": "Try a different spelling, or browse by taluk.",
+    "showAllPlaces": "Show all places",
+    "clearFilters": "Clear filters"
+  },
+  "explore": {
+    "cardAria": "{name}",
+    "cardAriaWithTaluk": "{name}, {taluk} taluk",
+    "talukKicker": "{taluk} Taluk",
+    "heroVisitors": "Visitors recorded in 2024",
+    "plaqueVisitors": "Visitors in 2024",
+    "browseByTaluk": "Browse by taluk",
+    "taluksNav": "Taluks",
+    "title": "Explore",
+    "description": "Every place the Department of Tourism records in Belagavi district — forts, basadis, temples and the Western Ghats, across all thirteen taluks.",
+    "h1": "Every place<em>in the district</em>",
+    "standfirst": "Every place the Department of Tourism records, across all {count} taluks of the district. Most carry a photograph from the department’s own list. The handful that do not are here too: a place does not stop existing because nobody has photographed it yet.",
+    "sourceNote": "Source: Department of Tourism, Belagavi District — List of Tourist Places, January to December 2024. The list records no opening hours and no entry fees, so neither this site nor the assistant states any.",
+    "backToTaluk": "Back to {taluk} taluk",
+    "backToAll": "Back to all places"
+  },
+  "destination": {
+    "metaTitle": "{name}, {taluk} Taluk",
+    "metaTitleNoTaluk": "{name}, Belagavi District",
+    "notInList": "Not in the department’s list",
+    "notInListBody": "This place is not in the Department of Tourism’s 2024 list. What is written below describes the photograph we hold, and nothing more is confirmed — no history, no dates, no timings.",
+    "sourceNote": "Department of Tourism, Belagavi District — List of Tourist Places, January to December 2024. The list records no opening hours and no entry fees.",
+    "whereThisIs": "Where this is",
+    "directions": "Directions",
+    "openInMaps": "Open in Maps",
+    "talukOnlyNote": "We hold a point for {taluk} town, not for this place itself — so this link searches by name rather than navigating to a pin.",
+    "noCoordsNote": "No coordinates are recorded for this place yet, so this link searches Maps by name.",
+    "searchMaps": "Search Maps for this place",
+    "nearby": "Nearby",
+    "distance": "≈{km} km · {minutes} min",
+    "nearbyNote": "Straight-line distances multiplied by {roadFactor} for road, at {speed} km/h door to door. Estimates, not measurements. Only places we hold a confirmed point for are listed, so this is not every neighbour.",
+    "rankSentence": "The <ordinal>{rank, selectordinal, one{#st} two{#nd} few{#rd} other{#th}}</ordinal> most-visited of the {of} places the department recorded figures for in 2024 — {visitors} of the district’s {total} visits.",
+    "alsoIn": "Also in {taluk}<em> taluk</em>",
+    "allPlacesIn": "All {count} places in {taluk}"
+  },
+  "taluks": {
+    "title": "Taluks",
+    "description": "The 13 taluks of Belagavi district and the places the Department of Tourism records in each.",
+    "breadcrumb": "Taluks",
+    "h1": "Thirteen<em>taluks</em>",
+    "andMore": " and {count} more",
+    "noPhotographyYet": "No photography yet"
+  },
+  "talukPage": {
+    "metaTitle": "{name} Taluk",
+    "metaDescription": "{count} places in {name} taluk, Belagavi district — from the Department of Tourism’s official list.",
+    "h1Suffix": "taluk",
+    "standfirstCount": "{count} {count, plural, one{place} other{places}} the department records here.",
+    "photoNone": "We hold no photography of this taluk yet — every entry below is drawn from the department’s own description.",
+    "photoAll": "Every one of them carries a photograph.",
+    "photoSome": "{count} of them carry a photograph.",
+    "otherTaluks": "Other taluks"
+  },
+  "events": {
+    "title": "Events",
+    "description": "Kittur Utsava and Kannada Rajyotsava in Belagavi district — what the Department of Tourism’s list records, and what it does not.",
+    "standfirst": "The department’s list names two district events. It gives dates for neither, so neither is stated here as fact.",
+    "badgeDates": "Dates",
+    "badgeTbc": "TBC",
+    "dateNotePublished": "We have not published a district programme because the list does not contain one.",
+    "dateNoteNoDate": "We have not guessed a date. A wrong festival date sends someone on a long drive for nothing.",
+    "sourceLine": "Source: Department of Tourism, Belagavi District — List of Tourist Places, January to December 2024.",
+    "intro": {
+      "eyebrow": "Events & Stories",
+      "title": "What’s happening",
+      "titleItalic": "in Belagavi",
+      "body": "Festivals, commemorations and the district’s own writing — from the heart of Belagavi.",
+      "cta": "View all events"
+    },
+    "cards": {
+      "kittur-utsava": {
+        "summary": "The district’s commemoration of Rani Chennamma, centred on Kittur and Bailhongal.",
+        "dateNote": "Listed by the department for 22–24 October 2026; their event page says “around 23 to 25 October”",
+        "todo": "The department’s calendar and its Kittur Utsava page give different dates. Confirm which is right for 2026, and the daily programme."
+      },
+      "kannada-rajyotsava": {
+        "summary": "Karnataka’s formation day, marked across the district — and at Rani Chennamma’s samadhi.",
+        "dateNote": "Statewide date — district programme to be confirmed"
+      },
+      "travel-stories": {
+        "title": "Travel Stories",
+        "summary": "Real people, real journeys through the district.",
+        "todo": "Editorial slot — no stories written yet."
+      }
+    }
+  },
+  "heritage": {
+    "title": "Heritage",
+    "description": "Rattas, Kadambas, Yadavas, Hoysalas, Adil Shahis, Marathas and the British — the empires that built and held Belagavi district.",
+    "scriptNoteA": "Centuries,",
+    "scriptNoteB": "still here",
+    "dynasties": {
+      "rattas": {
+        "name": "Rattas",
+        "note": "Kamal Basadi at Belagavi Fort, raised 1204 under Ratta King Kartavirya IV. Parasgad fort, 10th century. The Chachadi agrahara, 1124."
+      },
+      "kadambas": {
+        "name": "Kadambas",
+        "note": "The Kamala Narayana Temple at Degaon, 1174, under the Goa Kadamba king Shivachitta Permadi."
+      },
+      "others": {
+        "name": "Yadavas, Hoysalas, Bahmani Sultans, Adil Shahis and Marathas",
+        "note": "Each held Rajahamsagad fort in turn."
+      },
+      "british": {
+        "name": "The British",
+        "note": "Met Rani Chennamma’s revolt at Kittur in 1824. A century later, in December 1924, Gandhi presided over the Congress session at Belagavi — the only one he ever chaired."
+      }
+    },
+    "noteSuffix": "Every date above is drawn from the Department of Tourism’s 2024 list.",
+    "h2": "Historic places<em> to visit</em>",
+    "allHistoric": "All {count} historic places",
+    "teaser": {
+      "eyebrow": "Our Heritage",
+      "title": "A meeting point of empires",
+      "titleItalic": "and cultures",
+      "body": "Rattas and Kadambas built here. Yadavas, Hoysalas, Bahmani Sultans, Adil Shahis and Marathas each held its forts in turn. The British met Rani Chennamma’s revolt at Kittur in 1824, and Gandhi presided over the Congress at Belagavi in 1924 — the only session he ever chaired.",
+      "note": "Its temples borrow from Chalukyan, Rashtrakuta and Dravidian traditions, often in the same building.",
+      "cta": "Explore Heritage",
+      "script": [
+        "Not just a destination,",
+        "a living history"
+      ]
+    }
+  },
+  "plan": {
+    "eyebrow": "Plan Your Trip",
+    "title": "Plan Your Trip",
+    "description": "How to reach Belagavi district, how to get around it, and when to come — with what the Department of Tourism records, and what it does not.",
+    "h1a": "Plan your",
+    "h1b": "trip",
+    "standfirst": "Thirteen taluks and about 13,400 square kilometres. These pages hold what the Department of Tourism’s list actually records — and say plainly where it records nothing.",
+    "breadcrumb": "Plan Your Trip",
+    "otherPagesNav": "Other planning pages",
+    "alsoIn": "Also in Plan Your Trip",
+    "scriptNoteA": "Short trips,",
+    "scriptNoteB": "big stories",
+    "makeItHappen": "Make it happen",
+    "heading": "Plan Your Trip",
+    "planStandfirst": "Everything you need to explore Belagavi, in one place.",
+    "viewItinerary": "View itinerary",
+    "bestTimeA": "The department’s Belagavi destination page",
+    "bestTimeB": "Its practical-advice panel, on the same page",
+    "bestTimeNote": "Both read at karnatakatourism.org on {date}. The overlap — November to February — is the safe answer until the department confirms which is intended.",
+    "gettingAroundNote": "Source: Department of Tourism, karnatakatourism.org, read on {date}. Drive-time estimates on destination pages assume {speed} km/h door to door, with straight-line distance multiplied by {roadFactor} for road.",
+    "howToReachNote": "Source: Department of Tourism, karnatakatourism.org, read on {date}.",
+    "weekendTitle": "Weekend in Belagavi",
+    "weekendDescription": "A two-day route through Belagavi district — not yet published, because a printed itinerary needs opening hours the department’s list does not record.",
+    "weekendH1a": "Weekend in",
+    "weekendH1b": "Belagavi",
+    "weekendBreadcrumb": "Suggested Itineraries",
+    "weekendStandfirst": "This route is not published yet. The places in it are all in the department’s 2024 list — but the order, the drive times and the hours they keep are not, and a weekend plan is only useful if all three are right.",
+    "weekendAskName": "a weekend in Belagavi district",
+    "weekendAskLabel": "Plan a weekend with the assistant",
+    "entries": {
+      "how-to-reach": {
+        "label": "How to Reach",
+        "hint": "Air, rail and road"
+      },
+      "where-to-stay": {
+        "label": "Where to Stay",
+        "hint": "City and district"
+      },
+      "getting-around": {
+        "label": "Getting Around",
+        "hint": "Between the taluks"
+      },
+      "best-time": {
+        "label": "Best Time to Visit",
+        "hint": "Season by season"
+      },
+      "itineraries": {
+        "label": "Suggested Itineraries",
+        "hint": "Two days and up"
+      }
+    },
+    "featured": {
+      "eyebrow": "Suggested Itinerary",
+      "title": "Weekend in Belagavi",
+      "summary": "Two days across the district — the basadi and the fort on the first, Saundatti and the falls on the second."
+    }
+  },
+  "stories": {
+    "title": "Stories",
+    "description": "Writing from Belagavi district — an editorial section that has not been commissioned yet.",
+    "h1a": "Travel",
+    "h1b": "stories",
+    "standfirst": "Real people, real journeys through the district.",
+    "empty1": "Nothing has been written for this section yet. It is here because the homepage points at it, and an empty page that says so is better than a broken link — or than travel writing invented to fill a grid.",
+    "empty2": "In the meantime, the district’s own record is worth reading — every place with the department’s description of what is there and how many people came in 2024."
+  },
+  "about": {
+    "title": "About",
+    "description": "Belagavi — once Venugrama, the bamboo village — where Karnataka meets Maharashtra and Goa. The district’s story, and where this site’s information comes from.",
+    "factList": "places in the department’s 2024 list",
+    "factTaluks": "taluks in the district",
+    "factVisits": "visits recorded across 2024",
+    "factAntiquityValue": "2nd c. AD",
+    "factAntiquity": "earliest recorded antiquity",
+    "eyebrow": "About",
+    "h1a": "Venugrama,",
+    "h1b": "the bamboo village",
+    "standfirst": "Belagavi is among the oldest cities in Karnataka and the largest in area — a district where the state meets Maharashtra and Goa, and has taken something from both.",
+    "provenanceNote": "The district’s story above is drawn from the Department of Tourism’s own pages at <link>karnatakatourism.org</link>, read on {date}.",
+    "figChurch": "St. Mary’s Church, Belagavi",
+    "figFolk": "Folk performers in the district",
+    "figCraft": "Hand-woven craft from Belagavi",
+    "officeH2": "Under whose<em> office</em>",
+    "govtH3": "Government of Karnataka",
+    "districtOfficeH3": "District Administration and Tourism Department, Belagavi",
+    "publishedFor": "This site is published for the {department}.",
+    "headOfficeNote": "Head office details as published at karnatakatourism.org.",
+    "forDistrictLabel": "For the district itself",
+    "districtSiteNote": "From the district’s own site, <link>belagavitourism.com</link>, read on {date}.",
+    "browseAll": "Browse all {count} places",
+    "story": {
+      "bambooVillage": {
+        "heading": "The bamboo village",
+        "body": "Belagavi was Venugrama — or Velugrama — long before it was Belagavi: literally the bamboo village, for the venu that grew thickly here. It is among the oldest cities in Karnataka and the largest in area, and its recorded antiquity runs back to the 2nd century AD."
+      },
+      "transition": {
+        "heading": "A zone of transition",
+        "body": "The district sits where Karnataka meets Maharashtra and Goa, and it has taken something from each. What the department calls a zone of cultural transition shows up in the food, the language on the street and the festivals — Marathi and Konkani inflections folded into a Kannada culture rather than sitting beside it."
+      },
+      "freedomStruggle": {
+        "heading": "The freedom struggle",
+        "body": "Belagavi is bound up with the fight for independence. Kittur Rani Chennamma raised her revolt against the East India Company here in 1824, three decades before 1857. A century later, in December 1924, the district hosted the 39th session of the Indian National Congress — the only session Mahatma Gandhi ever presided over. The Congress Well, dug to water the delegates, still stands."
+      },
+      "today": {
+        "heading": "The district today",
+        "body": "It is a district of art, literature, spirituality, education, industry and sport. Visvesvaraya Technological University is based here, and every technical and engineering college in Karnataka comes under it."
+      }
+    },
+    "gettingHere": {
+      "air": {
+        "mode": "By air",
+        "body": "Belagavi Airport (IXG) at Sambra is about 10–12 km from the city centre, with direct domestic flights on selected routes. Taxis, app cabs and autos wait at the terminal."
+      },
+      "rail": {
+        "mode": "By rail",
+        "body": "Belagavi (BGM) is a major station on the South Western Railway, with trains to Bengaluru, Mumbai, Pune, Delhi, Ahmedabad and Hyderabad among others. It sits close to the city centre."
+      },
+      "road": {
+        "mode": "By road",
+        "body": "National and state highways connect the district to Bengaluru, Pune, Goa and Hubballi. KSRTC and private buses run regularly, and taxis and self-drive hire are available."
+      }
+    },
+    "gettingAround": [
+      "Auto-rickshaws",
+      "Rural taxis"
+    ],
+    "bestTime": {
+      "overview": "November to February",
+      "practical": "October to March"
+    },
+    "publisherH2": "Who publishes<em> this site</em>"
+  },
+  "notFound": {
+    "eyebrow": "Not found",
+    "titleA": "This page",
+    "titleB": "isn’t here",
+    "standfirst": "The link may be old, or the page may be one we have not built yet. Either way, here is where the district actually is.",
+    "busiest": "The district’s busiest places"
+  },
+  "search": {
+    "groupPlaces": "Places",
+    "groupTaluks": "Taluks",
+    "groupPlan": "Plan",
+    "groupEvents": "Events",
+    "groupPages": "Pages",
+    "closeAria": "Close search",
+    "inputAria": "Search the site",
+    "placeholder": "Search places, taluks, pages…",
+    "resultCount": "{count} {count, plural, one{result} other{results}}",
+    "nothingMatches": "Nothing matches “{query}”.",
+    "emptyHint": "Try a place, a taluk, or the old spelling — Belgaum and Savadatti both work.",
+    "resultsAria": "Search results",
+    "preQueryHint": "Search every place, all thirteen taluks and every page.",
+    "kbdHint": "Press <kbd>/</kbd> anywhere to open this.",
+    "talukTitle": "{taluk} Taluk",
+    "talukPlaceCount": "{count} places",
+    "contextPlan": "Plan your trip",
+    "contextEvent": "Event",
+    "contextPage": "Page",
+    "districtContext": "Every tourist place, across {count} taluks",
+    "keywordsTaluk": "taluk taluq tehsil",
+    "keywordsDistrict": "district overview every place",
+    "pages": {
+      "explore": "Every place in the district",
+      "taluks": "All thirteen taluks",
+      "heritage": "Rattas, Kadambas, Adil Shahis, the Marathas and the British",
+      "events": "What is happening in Belagavi",
+      "stories": "Travel writing from the district",
+      "about": "Where this site’s information comes from, and contact details",
+      "plan": "How to reach, where to stay, getting around"
+    }
+  },
+  "categories": {
+    "nature": "Nature",
+    "historic": "Historic Places",
+    "temples": "Religious Places",
+    "food": "Food & Flavours"
+  },
+  "planPages": {
+    "how-to-reach": {
+      "title": "How to reach",
+      "titleItalic": "Belagavi",
+      "intro": "Belagavi sits in Karnataka’s north-west, on the Maharashtra and Goa borders. The district has an airport, a railway junction and the NH-48 running through it.",
+      "have": "The department sets out the three approaches below. Within the district, its 2024 list also records how far each place sits from its taluk town — about half the entries state a distance, and those appear on each destination’s page."
+    },
+    "where-to-stay": {
+      "title": "Where to",
+      "titleItalic": "stay",
+      "intro": "Accommodation in the district ranges from Belagavi city to temple towns and the Ghats. None of it is recorded in the department’s list."
+    },
+    "getting-around": {
+      "title": "Getting around",
+      "titleItalic": "the district",
+      "intro": "Belagavi district is thirteen taluks and roughly 13,400 square kilometres. Most of its recorded places are villages rather than towns, and the distances between them are real.",
+      "have": "For local travel the department names auto-rickshaws and rural taxis, and says taxis, app cabs and autos wait at the airport. Beyond that, each destination page carries an estimated drive time to its nearest neighbours — straight-line distance multiplied for road, at an assumed average speed. They are estimates, labelled as such, and shown only where the coordinate is a real point rather than a taluk town centre."
+    },
+    "best-time": {
+      "title": "Best time",
+      "titleItalic": "to visit",
+      "intro": "The district covers both the Western Ghats and the drier Deccan plain, so the right season depends on which part of it you are going to.",
+      "have": "The department gives two answers. Its Belagavi page says November to February; the practical-advice panel on the same page says October to March. Both are below, because choosing one would invent a certainty the source does not have."
+    },
+    "itineraries": {
+      "title": "Suggested",
+      "titleItalic": "itineraries",
+      "intro": "A route has to be built on real distances and real opening hours. The department has published eleven circuits of its own; this page points at them rather than inventing a twelfth.",
+      "have": "The department has already published eleven — single days through Gokak, Khanapur, Kittur, Saundatti and Ramdurg, two- and three-day runs across the district, and themed circuits. They are in its Complete Guide, linked from the homepage, and they are the routes to follow. Ask Belagavi will adapt one to your actual starting point and the time you have."
+    }
+  },
+  "mediaAlt": {
+    "belagavi-city": "A tiled and red-brick pavilion in a city garden in Belagavi, potted palms along its terrace and people sitting on the steps",
+    "chinchli": "The temple at Chinchli",
+    "coffee-table-book": "The Belagavi Coffee Table Book lying on a wooden table beside a cup of coffee, its cover showing fort ramparts above the city at sunrise",
+    "complete-guide": "The Complete Guide to Belagavi Tourism on a desk with a map, compass and camera, its cover showing the fort walls above the city",
+    "degaon": "Carved stonework at the Degaon temple",
+    "durga-doud": "Open country at Durga Doud",
+    "farming": "Farmland in the Belagavi countryside",
+    "food-plate": "A plate of local Belagavi food",
+    "halasi": "The overgrown curtain walls and bastion of the fort at Halasi",
+    "handicrafts": "Hand-woven bowls in dyed fibre, stacked on a reed mat",
+    "heritage": "The pillared hall of the Kamala Narayana Temple at Degaon, its carved Kadamba columns receding into shadow",
+    "kamal-basti": "The carved lotus ceiling and polished black pillars inside Kamal Basti, Belagavi Fort",
+    "kittur-fort": "Aerial view of Kittur Fort's ramparts and the ruined durbar hall, framed by rain trees",
+    "kittur-utsava": "A kabaddi match in progress before a packed crowd during Kittur Utsava",
+    "kunda": "Belagavi kunda being stirred in a wide pan, caramel-gold and glistening",
+    "mudalkavi": "The great circular bastion of Mudalkavi fort, with the river beyond",
+    "museum": "Gallery interior at the district museum, Belagavi",
+    "plan-band": "The temple at Torgal under a heavy monsoon sky, its shikhara rising above a pillared hall",
+    "raamtheerth": "The white shikharas and stepped tank of Raamtheerth seen from above",
+    "rajyotsava": "Crowds filling the streets around a decorated chariot, seen from directly above, during Kannada Rajyotsava",
+    "sangolli": "The memorial at Sangolli, birthplace of Sangolli Rayanna",
+    "savadatti-fort": "The vast rocky plateau of Savadatti Fort seen from the air, its bastions dissolving into morning haze",
+    "shabari-valley": "Sheer rock cliffs rising above the temple settlement at Shabari Valley",
+    "sogal": "A dark green temple tank at Sogal seen directly from above, ringed by forest",
+    "st-marys-church": "The buttressed laterite flank of St. Mary's Church, Belagavi, its Gothic arches running back into the trees",
+    "tradition": "Folk performers in traditional Belagavi dress",
+    "yellur-fort": "The Shivaji Maharaj memorial at Yellur Fort, seated between stone lions above the plains"
+  },
+  "films": {
+    "kicker": "From the department’s channel",
+    "headingA": "See the district",
+    "headingB": "on film",
+    "subscribe": "Subscribe on YouTube",
+    "onFilm": "On film"
+  }
+}

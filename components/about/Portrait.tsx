@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type { Official } from "@/content/officials";
 
 /**
@@ -23,6 +24,7 @@ function initials(name: string): string {
 }
 
 export function Portrait({ official: o }: { official: Official }) {
+  const t = useTranslations("portrait");
   return (
     <figure className="flex flex-col items-center text-center">
       {o.photo === false ? (
@@ -39,7 +41,7 @@ export function Portrait({ official: o }: { official: Official }) {
       ) : (
         <img
           src={`/media/officials/${o.slug}.webp`}
-          alt={`Portrait of ${o.name}`}
+          alt={t("alt", { name: o.name })}
           width={152}
           height={152}
           loading="lazy"

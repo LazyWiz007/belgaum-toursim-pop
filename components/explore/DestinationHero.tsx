@@ -1,4 +1,8 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+// next-intl's Link, not next/link: main added this back-link on a single-locale
+// branch, where a bare href was fine. Here it would send a /kn visitor to the
+// English taluk page.
+import { Link } from "@/i18n/navigation";
 import { talukSlug, type Destination } from "@/content/destinations";
 import { Frame } from "@/components/media/Frame";
 import { Pattern, MOTIF_CYCLE } from "@/components/ornament/Pattern";
@@ -13,10 +17,12 @@ import { AskAbout } from "./AskAbout";
  * treatment is lifted from `PlanYourTrip`'s full-bleed forest band, which is
  * already shipped and proven against this palette.
  */
-export function DestinationHero({ destination: d }: { destination: Destination }) {
+export async function DestinationHero({ destination: d }: { destination: Destination }) {
   const hint = distanceHint(d);
   // Stable per slug, so a page always shows the same motif.
   const motif = MOTIF_CYCLE[d.slug.length % MOTIF_CYCLE.length];
+  const t = await getTranslations("explore");
+  const tCommon = await getTranslations("common");
 
   return (
     <section className="relative isolate overflow-hidden bg-forest">
@@ -73,12 +79,12 @@ export function DestinationHero({ destination: d }: { destination: Destination }
               <path d="M5 1L1 5l4 4M1 5h13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
             <span className="label">
-              {d.taluk ? `Back to ${d.taluk} taluk` : "Back to all places"}
+              {d.taluk ? t("backToTaluk", { taluk: d.taluk }) : t("backToAll")}
             </span>
           </Link>
 
           <p className="label text-warm">
-            {d.taluk ? `${d.taluk} Taluk` : "Belagavi District"}
+            {d.taluk ? t("talukKicker", { taluk: d.taluk }) : tCommon("district")}
             {d.officialCategory ? ` · ${d.officialCategory}` : ""}
           </p>
 
@@ -108,7 +114,7 @@ export function DestinationHero({ destination: d }: { destination: Destination }
             >
               {d.annualVisitors.toLocaleString("en-IN")}
             </p>
-            <p className="label mt-2 text-ivory/65">Visitors recorded in 2024</p>
+            <p className="label mt-2 text-ivory/65">{t("heroVisitors")}</p>
           </div>
         )}
       </div>

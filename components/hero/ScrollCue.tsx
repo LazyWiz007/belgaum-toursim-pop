@@ -1,18 +1,21 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 /**
  * A 1px hairline with a dot running down it. Enough to say the page continues,
  * quiet enough not to read as a button.
  */
 export function ScrollCue() {
+  const t = useTranslations("hero");
   return (
     <a
       href="#experiences"
-      aria-label="Scroll to Top Experiences"
+      aria-label={t("scrollCueAria")}
       className="group absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex"
     >
       <span className="label text-[0.625rem] text-ivory/45 transition-colors duration-500 group-hover:text-ivory/80">
-        Scroll
+        {t("scroll")}
       </span>
       <span className="relative block h-12 w-px overflow-hidden bg-ivory/20">
         <span

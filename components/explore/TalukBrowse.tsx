@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 import { talukSlug } from "@/content/destinations";
 
 /**
@@ -21,16 +22,17 @@ import { talukSlug } from "@/content/destinations";
  * reliably forces a closed `<details>` open — and duplicate same-page links
  * to the same URLs cost nothing.
  */
-export function TalukBrowse({ list }: { list: { taluk: string; count: number }[] }) {
+export async function TalukBrowse({ list }: { list: { taluk: string; count: number }[] }) {
+  const t = await getTranslations("explore");
   return (
-    <nav aria-label="Taluks" className="mt-12 sm:mt-14">
+    <nav aria-label={t("taluksNav")} className="mt-12 sm:mt-14">
       {/* Phones: collapsed by default. */}
       <details className="group border-y border-sandstone/30 sm:hidden">
         <summary
           className="label flex min-h-[44px] cursor-pointer list-none items-center
                      justify-between text-sandstone [&::-webkit-details-marker]:hidden"
         >
-          Browse by taluk
+          {t("browseByTaluk")}
           <svg
             width="13"
             height="8"
@@ -61,7 +63,7 @@ export function TalukBrowse({ list }: { list: { taluk: string; count: number }[]
 
       {/* Everything wider: unchanged. */}
       <div className="hidden sm:block">
-        <h2 className="label text-sandstone">Browse by taluk</h2>
+        <h2 className="label text-sandstone">{t("browseByTaluk")}</h2>
         <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
           {list.map((t) => (
             <li key={t.taluk}>

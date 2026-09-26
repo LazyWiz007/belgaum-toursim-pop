@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+// next-intl's router keeps pushes locale-aware; at a single locale it
+// behaves identically to next/navigation's, but it is the seam Phase 2
+// needs (a plain push on a `/kn` page would lead back to English).
+import { useRouter } from "@/i18n/navigation";
 import MiniSearch from "minisearch";
-import type { SearchDoc } from "@/lib/search-index";
+import { GROUP_ORDER, type SearchDoc, type SearchGroup } from "@/lib/search-index";
 import { onSearch } from "@/lib/search-bus";
 
 /**
@@ -34,15 +38,24 @@ const OPTIONS = {
   },
 };
 
-const GROUP_ORDER = ["Places", "Taluks", "Plan", "Events", "Pages"];
-
 export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
   const router = useRouter();
+  const t = useTranslations("search");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+
+  // `GROUP_ORDER` holds stable ids, exported by the index itself so the two
+  // cannot drift. Only the heading is translated.
+  const groupHeadings: Record<SearchGroup, string> = {
+    places: t("groupPlaces"),
+    taluks: t("groupTaluks"),
+    plan: t("groupPlan"),
+    events: t("groupEvents"),
+    pages: t("groupPages"),
+  };
 
   const mini = useMemo(() => {
     const m = new MiniSearch<SearchDoc>(OPTIONS);
@@ -141,7 +154,7 @@ export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
       <button
         type="button"
         tabIndex={-1}
-        aria-label="Close search"
+        aria-label={t("closeAria")}
         onClick={() => setOpen(false)}
         className="absolute inset-0 cursor-default bg-forest/60 backdrop-blur-[2px]"
       />
@@ -160,7 +173,7 @@ export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
             aria-controls="search-results"
             aria-autocomplete="list"
             aria-activedescendant={results[active] ? `search-opt-${active}` : undefined}
-            aria-label="Search the site"
+            aria-label={t("inputAria")}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -170,7 +183,7 @@ export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
               setActive(0);
             }}
             onKeyDown={onKeyDown}
-            placeholder="Search places, taluks, pages…"
+            placeholder={t("placeholder")}
             className="w-full bg-transparent py-5 text-[1.0625rem] text-charcoal placeholder:text-charcoal/40 focus:outline-none"
           />
           <kbd className="label hidden shrink-0 rounded border border-sandstone/50 px-2 py-1 text-[0.625rem] text-moss sm:block">
@@ -179,25 +192,23 @@ export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
         </div>
 
         <p aria-live="polite" className="sr-only">
-          {query.trim().length < 2
-            ? ""
-            : `${results.length} ${results.length === 1 ? "result" : "results"}`}
+          {query.trim().length < 2 ? "" : t("resultCount", { count: results.length })}
         </p>
 
         <div className="max-h-[55vh] overflow-y-auto">
           {query.trim().length >= 2 && results.length === 0 && (
             <p className="px-5 py-10 text-center leading-relaxed text-charcoal/60">
-              Nothing matches &ldquo;{query.trim()}&rdquo;.
-              <span className="mt-1 block text-[0.875rem]">
-                Try a place, a taluk, or the old spelling — Belgaum and Savadatti both work.
-              </span>
+              {t("nothingMatches", { query: query.trim() })}
+              <span className="mt-1 block text-[0.875rem]">{t("emptyHint")}</span>
             </p>
           )}
 
-          <ul id="search-results" ref={listRef} role="listbox" aria-label="Search results">
+          <ul id="search-results" ref={listRef} role="listbox" aria-label={t("resultsAria")}>
             {grouped.map((g) => (
               <li key={g.group} role="presentation">
-                <p className="label sticky top-0 bg-ivory px-5 pb-2 pt-4 text-sandstone">{g.group}</p>
+                <p className="label sticky top-0 bg-ivory px-5 pb-2 pt-4 text-sandstone">
+                  {groupHeadings[g.group]}
+                </p>
                 <ul role="presentation">
                   {g.items.map((r) => {
                     const i = r.optionIndex;
@@ -227,9 +238,11 @@ export function SiteSearch({ docs }: { docs: SearchDoc[] }) {
 
           {query.trim().length < 2 && (
             <p className="px-5 py-10 text-center text-[0.9375rem] leading-relaxed text-charcoal/55">
-              Search every place, all thirteen taluks and every page.
+              {t("preQueryHint")}
               <span className="mt-1 block">
-                Press <kbd className="font-sans">/</kbd> anywhere to open this.
+                {t.rich("kbdHint", {
+                  kbd: (chunks: ReactNode) => <kbd className="font-sans">{chunks}</kbd>,
+                })}
               </span>
             </p>
           )}

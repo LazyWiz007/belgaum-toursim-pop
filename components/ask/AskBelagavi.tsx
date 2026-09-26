@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { sendMessage, isLive, RateLimited, type ChatMessage } from "@/lib/chat-transport";
 import { onAsk } from "@/lib/ask-bus";
 import { Pattern, PatternMask } from "@/components/ornament/Pattern";
@@ -8,11 +9,7 @@ import { UseMyLocation } from "./UseMyLocation";
 import { RichText } from "./RichText";
 import type { LatLng } from "@/lib/geo";
 
-const SUGGESTIONS = [
-  "Best time to visit Savadatti?",
-  "Plan a 2-day trip",
-  "Where do I eat Belagavi kunda?",
-];
+const SUGGESTIONS = ["suggestionBest", "suggestionPlan", "suggestionEat"] as const;
 
 let counter = 0;
 const nextId = () => `m${++counter}`;
@@ -29,6 +26,7 @@ const nextId = () => `m${++counter}`;
  * them onto a disabled input later would mean throwing this away.
  */
 export function AskBelagavi() {
+  const t = useTranslations("ask");
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -129,8 +127,8 @@ export function AskBelagavi() {
       setMessages((prev) => prev.filter((m) => m.id !== replyId));
       setError(
         err instanceof RateLimited
-          ? `That's a lot of questions at once. Try again in ${err.retryAfter} seconds.`
-          : "Something went wrong. Try that again?",
+          ? t("retryAfterError", { seconds: err.retryAfter })
+          : t("genericError"),
       );
     } finally {
       setStreaming(false);
@@ -156,7 +154,7 @@ export function AskBelagavi() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Open Ask Belagavi"
+        aria-label={t("openAria")}
         aria-expanded={open}
         /* Gold, not forest. Forest text on turmeric measures 5.6:1, which
            clears AA for this label's size; ivory on turmeric would have been
@@ -183,7 +181,7 @@ export function AskBelagavi() {
           name="mandala"
           className="h-6 w-6 shrink-0 text-forest/70 animate-[ornament-turn_18s_linear_infinite]"
         />
-        <span className="label text-forest">Ask Belagavi</span>
+        <span className="label text-forest">{t("pill")}</span>
       </button>
 
       {/* Panel */}
@@ -217,20 +215,20 @@ export function AskBelagavi() {
           <div className="relative flex items-start justify-between gap-4">
             <div>
               <h2 id={titleId} className="font-serif text-2xl font-medium text-ivory">
-                Ask Belagavi
+                {t("panelHeading")}
               </h2>
               <p className="label mt-1 text-[0.625rem] text-warm">
                 {live === null
-                  ? "Your guide to the district"
+                  ? t("statusUnknown")
                   : live
-                    ? "Every tourist place in the district"
-                    : "Preview — not yet connected"}
+                    ? t("statusLive")
+                    : t("statusOffline")}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close Ask Belagavi"
+              aria-label={t("closeAria")}
               className="-mr-1 -mt-1 p-1.5 text-ivory/60 transition-colors hover:text-ivory"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -245,19 +243,18 @@ export function AskBelagavi() {
           {empty && (
             <div>
               <p className="text-[1rem] font-normal leading-relaxed text-charcoal/80">
-                Ask about anywhere in the district — when to go, what&rsquo;s there, how
-                to reach it.
+                {t("emptyState")}
               </p>
               <div className="mt-5 flex flex-col items-start gap-2.5">
                 {SUGGESTIONS.map((s) => (
                   <button
                     key={s}
                     type="button"
-                    onClick={() => ask(s)}
+                    onClick={() => ask(t(s))}
                     className="group text-left"
                   >
                     <span className="text-[0.9375rem] font-medium text-forest/85 transition-colors duration-300 group-hover:text-forest">
-                      {s}
+                      {t(s)}
                     </span>
                     <span
                       aria-hidden="true"
@@ -332,17 +329,17 @@ export function AskBelagavi() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={streaming}
-              placeholder="Ask about a place…"
+              placeholder={t("placeholder")}
               inputMode="text"
               enterKeyHint="send"
               autoComplete="off"
-              aria-label="Ask a question about Belagavi"
+              aria-label={t("inputAria")}
               className="min-w-0 flex-1 bg-transparent text-[0.9375rem] font-normal text-charcoal placeholder:text-charcoal/45 focus:outline-none disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={streaming || input.trim() === ""}
-              aria-label="Send"
+              aria-label={t("sendAria")}
               className="-mr-2 flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center text-turmeric transition-opacity disabled:opacity-25"
             >
               <svg width="15" height="10" viewBox="0 0 13 9" fill="none" aria-hidden="true">

@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { taluks, talukSlug } from "@/content/destinations";
-import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
 import { PUBLICATIONS } from "@/content/publications";
 import { DISTRICT_OFFICE } from "@/content/about";
 import {
@@ -12,7 +12,16 @@ import {
   type OfficialLink,
 } from "@/content/official-links";
 import { openAsk } from "@/lib/ask-bus";
-import { useLang } from "./LanguageProvider";
+
+/**
+ * One Plan Your Trip link, resolved by the server.
+ *
+ * The labels live in the `planPages` namespace, which is server-only — it
+ * carries the five pages' whole copy, and this is a client component. Rather
+ * than pull that namespace into the browser for five headings, the layout
+ * resolves them and passes them down, the same way it passes the search index.
+ */
+export type PlanLink = { slug: string; label: string };
 
 /**
  * The footer.
@@ -31,9 +40,12 @@ import { useLang } from "./LanguageProvider";
  * Still absent: social links and a newsletter, for want of anything real to
  * point at.
  */
-export function Footer() {
+export function Footer({ planLinks }: { planLinks: PlanLink[] }) {
   const list = taluks();
-  const { lang, t } = useLang();
+  const tF = useTranslations("footer");
+  const tAsk = useTranslations("ask");
+  const tFilters = useTranslations("filters");
+  const tC = useTranslations("common");
 
   return (
     <footer className="bg-forest text-ivory">
@@ -47,15 +59,15 @@ export function Footer() {
                 in words, which is where that attribution lives now. */}
             <img
               src="/brand/district-emblem.png"
-              alt="Government of Karnataka"
+              alt={tC("emblemAlt")}
               width={147}
               height={127}
               className="h-16 w-auto"
             />
-            <p className="label mt-6 text-ivory/70">{t("footer.government")}</p>
-            <p className="label mt-1 text-ivory/70">{t("footer.department")}</p>
+            <p className="label mt-6 text-ivory/70">{tF("government")}</p>
+            <p className="label mt-1 text-ivory/70">{tF("department")}</p>
             <p className="mt-4 font-serif text-[1.5rem] leading-tight text-warm">
-              Belagavi District
+              {tF("wordmark")}
             </p>
 
             <address className="mt-6 not-italic text-[0.875rem] leading-relaxed text-ivory/65">
@@ -77,17 +89,17 @@ export function Footer() {
             </address>
           </div>
 
-          <nav aria-label="Taluks">
-            <h2 className="label text-warm">{t("footer.exploreByTaluk")}</h2>
+          <nav aria-label={tF("taluksNav")}>
+            <h2 className="label text-warm">{tF("taluksHeading")}</h2>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5">
-              {list.map((t) => (
-                <li key={t.taluk}>
+              {list.map((entry) => (
+                <li key={entry.taluk}>
                   <Link
-                    href={`/explore/taluk/${talukSlug(t.taluk)}`}
+                    href={`/explore/taluk/${talukSlug(entry.taluk)}`}
                     className="inline-flex items-baseline gap-2 text-[0.9375rem] text-ivory/80 transition-colors duration-500 hover:text-warm"
                   >
-                    {t.taluk}
-                    <span className="label tabular-nums text-ivory/35">{t.count}</span>
+                    {entry.taluk}
+                    <span className="label tabular-nums text-ivory/35">{entry.count}</span>
                   </Link>
                 </li>
               ))}
@@ -96,11 +108,11 @@ export function Footer() {
               href="/explore"
               className="label mt-6 inline-block text-warm transition-colors hover:text-ivory"
             >
-              {t("common.allPlaces")} →
+              {tFilters("allPlaces")} →
             </Link>
           </nav>
 
-          <nav aria-label="Plan your trip">
+          <nav aria-label={tF("planNav")}>
             {/* A link, not just a heading: this is the only thing pointing at
                 `/plan` now that the header does not. */}
             <h2 className="label text-warm">
@@ -108,31 +120,31 @@ export function Footer() {
                 href="/plan"
                 className="transition-colors duration-500 hover:text-turmeric"
               >
-                {t("footer.plan")}
+                {tF("planHeading")}
               </Link>
             </h2>
             <ul className="mt-5 space-y-2.5">
-              {PLAN_ORDER.map((slug) => (
-                <li key={slug}>
+              {planLinks.map((l) => (
+                <li key={l.slug}>
                   <Link
-                    href={`/plan/${slug}`}
+                    href={`/plan/${l.slug}`}
                     className="text-[0.9375rem] text-ivory/80 transition-colors duration-500 hover:text-warm"
                   >
-                    {PLAN_PAGES[slug].title} {PLAN_PAGES[slug].titleItalic}
+                    {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="About this site">
-            <h2 className="label text-warm">{t("footer.theDistrict")}</h2>
+          <nav aria-label={tF("aboutNav")}>
+            <h2 className="label text-warm">{tF("theDistrict")}</h2>
             <ul className="mt-5 space-y-2.5">
               {[
-                { href: "/heritage", label: "Heritage" },
-                { href: "/events", label: "Events" },
-                { href: "/stories", label: "Stories" },
-                { href: "/about", label: "About this site" },
+                { href: "/heritage", label: tF("heritage") },
+                { href: "/events", label: tF("events") },
+                { href: "/stories", label: tF("stories") },
+                { href: "/about", label: tF("aboutSite") },
               ].map((l) => (
                 <li key={l.href}>
                   <Link
@@ -161,7 +173,7 @@ export function Footer() {
                         reader hears only the title and gets no warning that
                         the link leaves the site. Every other outbound link
                         in this footer says so. */}
-                    <span className="sr-only">(PDF, opens on Google Drive in a new tab)</span>
+                    <span className="sr-only">{tF("pdfDriveNote")}</span>
                   </a>
                 </li>
               ))}
@@ -172,7 +184,7 @@ export function Footer() {
               onClick={() => openAsk()}
               className="label mt-6 text-warm transition-colors hover:text-ivory"
             >
-              {t("common.askBelagavi")} →
+              {tAsk("pill")} →
             </button>
           </nav>
         </div>
@@ -185,8 +197,8 @@ export function Footer() {
             and checked; see `content/official-links.ts` for what was
             deliberately left out and why. */}
         <div className="mt-16 grid gap-10 border-t border-ivory/15 pt-12 sm:grid-cols-2">
-          <nav aria-label="District administration">
-            <h2 className="label text-warm">District Administration</h2>
+          <nav aria-label={tF("districtAdminNav")}>
+            <h2 className="label text-warm">{tF("districtAdmin")}</h2>
             <ul className="mt-5 space-y-2.5">
               {DISTRICT_ADMIN.map((l) => (
                 <li key={l.href}>
@@ -196,8 +208,8 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Karnataka Tourism Board">
-            <h2 className="label text-warm">Karnataka Tourism Board</h2>
+          <nav aria-label={tF("ktb")}>
+            <h2 className="label text-warm">{tF("ktb")}</h2>
             <ul className="mt-5 space-y-2.5">
               {TOURISM_BOARD.map((l) => (
                 <li key={l.href}>
@@ -209,7 +221,7 @@ export function Footer() {
         </div>
 
         <div className="mt-16 border-t border-ivory/15 pt-8">
-          <nav aria-label="Terms, privacy and feedback">
+          <nav aria-label={tF("termsNav")}>
             <ul className="flex flex-wrap gap-x-7 gap-y-1">
               {STATUTORY.map((l) => (
                 <li key={l.href}>
@@ -220,19 +232,10 @@ export function Footer() {
           </nav>
 
           <p className="mt-8 max-w-3xl text-[0.8125rem] leading-relaxed text-ivory/50">
-            Destination information: Department of Tourism, Belagavi District —
-            List of Tourist Places, January to December 2024. The list records
-            no opening hours and no entry fees, so none are stated here.
+            {tF("footnote")}
           </p>
-          {lang === "kn" && (
-            /* Shown only in Kannada. In English there is nothing to
-               disclose — the content IS the department's English. */
-            <p className="mt-5 max-w-3xl border-l-2 border-warm/50 pl-4 text-[0.875rem] leading-relaxed text-warm/90">
-              {t("lang.contentNotice")}
-            </p>
-          )}
           <p className="label mt-6 text-ivory/45">
-            © {t("footer.government")} · Karnataka Tourism
+            © {tF("government")} · {tF("copyright")}
           </p>
         </div>
       </div>
@@ -249,6 +252,7 @@ export function Footer() {
  * `target="_blank"`: without it the opened page gets a handle on ours.
  */
 function External({ link, className = "" }: { link: OfficialLink; className?: string }) {
+  const tC = useTranslations("common");
   return (
     <a
       href={link.href}
@@ -263,7 +267,7 @@ function External({ link, className = "" }: { link: OfficialLink; className?: st
         <path d="M4 2h6v6M10 2L3 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
       <span className="sr-only">
-        {link.note ? `(${link.note}, opens in a new tab)` : "(opens in a new tab)"}
+        {link.note ? tC("opensNewTabWithNote", { note: link.note }) : tC("opensNewTab")}
       </span>
     </a>
   );

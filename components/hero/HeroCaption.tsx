@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import type { HeroSlide } from "@/content/hero";
 
 /**
@@ -13,6 +14,7 @@ import type { HeroSlide } from "@/content/hero";
  * Keyed on the slide so React remounts it and the stagger replays on change.
  */
 export function HeroCaption({ slide }: { slide: HeroSlide }) {
+  const t = useTranslations("hero");
   return (
     <div key={slide.slug} data-hero-caption className="max-w-[30rem]">
       <p
@@ -22,7 +24,7 @@ export function HeroCaption({ slide }: { slide: HeroSlide }) {
           textShadow: "0 1px 12px rgba(10,24,17,0.9)",
         }}
       >
-        {slide.kicker}
+        {t(`slides.${slide.slug}.kicker`)}
       </p>
 
       {/* Text over photography needs more weight than text over ivory. These
@@ -53,7 +55,7 @@ export function HeroCaption({ slide }: { slide: HeroSlide }) {
           textShadow: "0 1px 16px rgba(10,24,17,0.85), 0 1px 2px rgba(10,24,17,0.6)",
         }}
       >
-        {slide.description}
+        {t(`slides.${slide.slug}.description`)}
       </p>
 
       <Link
@@ -64,7 +66,7 @@ export function HeroCaption({ slide }: { slide: HeroSlide }) {
         style={{ animationDelay: "300ms", textShadow: "0 1px 14px rgba(10,24,17,0.9)" }}
       >
         <span className="label text-ivory transition-colors duration-500 group-hover:text-warm">
-          Explore this place
+          {t("exploreThisPlace")}
         </span>
         <span className="relative block h-px w-8 overflow-hidden bg-ivory/40">
           <span

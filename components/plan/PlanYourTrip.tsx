@@ -1,8 +1,10 @@
+import { getTranslations } from "next-intl/server";
 import { PLAN_ENTRIES, FEATURED_ITINERARY } from "@/content/plan";
 import { Frame } from "@/components/media/Frame";
 import { Pattern } from "@/components/ornament/Pattern";
 import { ScriptNote } from "@/components/ornament/ScriptNote";
 import { PlanIcon } from "./PlanIcon";
+import { Link } from "@/i18n/navigation";
 
 /**
  * The practical band.
@@ -12,7 +14,8 @@ import { PlanIcon } from "./PlanIcon";
  * photography is the one place the palette goes dark — everything above and
  * below it is ivory, so it lands as a deliberate pause.
  */
-export function PlanYourTrip() {
+export async function PlanYourTrip() {
+  const t = await getTranslations("plan");
   return (
     <section
       id="plan"
@@ -39,10 +42,10 @@ export function PlanYourTrip() {
                 of the band — the fixed nav covers that — and none below the
                 icons, where it collided with the last one. */}
             <ScriptNote
-              lines={["Short trips,", "big stories"]}
+              lines={[t("scriptNoteA"), t("scriptNoteB")]}
               className="absolute right-4 top-[4.25rem] hidden text-[1.75rem] xl:block"
             />
-            <p className="label text-warm">Make it happen</p>
+            <p className="label text-warm">{t("makeItHappen")}</p>
             <h2
               id="plan-heading"
               className="mt-4 font-serif font-medium leading-[1.05] text-ivory"
@@ -51,16 +54,16 @@ export function PlanYourTrip() {
                 textShadow: "0 1px 24px rgba(12,28,20,0.5)",
               }}
             >
-              Plan Your Trip
+              {t("heading")}
             </h2>
             <p className="mt-4 max-w-lg text-[1.0625rem] font-medium text-ivory/85">
-              Everything you need to explore Belagavi, in one place.
+              {t("planStandfirst")}
             </p>
 
             <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-9 sm:gap-x-14">
               {PLAN_ENTRIES.map((entry) => (
                 <li key={entry.slug}>
-                  <a href={entry.href} className="group flex w-[7.5rem] flex-col items-start gap-3.5">
+                  <Link href={entry.href} className="group flex w-[7.5rem] flex-col items-start gap-3.5">
                     <span
                       className="flex h-14 w-14 items-center justify-center rounded-full border border-ivory/35 text-ivory
                                  transition-all duration-500 group-hover:border-turmeric group-hover:bg-ivory/10 group-hover:text-warm"
@@ -70,13 +73,13 @@ export function PlanYourTrip() {
                     </span>
                     <span>
                       <span className="block text-[0.9375rem] font-semibold leading-snug text-ivory transition-colors duration-500 group-hover:text-warm">
-                        {entry.label}
+                        {t(`entries.${entry.slug}.label`)}
                       </span>
                       <span className="mt-0.5 block text-[0.8125rem] font-normal leading-snug text-ivory/60">
-                        {entry.hint}
+                        {t(`entries.${entry.slug}.hint`)}
                       </span>
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -84,7 +87,7 @@ export function PlanYourTrip() {
 
           {/* Featured itinerary. Borderless like everything else — the image
               and the darker ground do the separating, not a box. */}
-          <a
+          <Link
             href={FEATURED_ITINERARY.href}
             className="group relative block w-full overflow-hidden lg:w-[26rem] xl:w-[30rem]"
           >
@@ -112,16 +115,16 @@ export function PlanYourTrip() {
                 className="absolute inset-x-0 bottom-0 p-6 sm:p-7"
                 style={{ textShadow: "0 1px 18px rgba(10,24,17,0.85)" }}
               >
-                <p className="label text-warm">{FEATURED_ITINERARY.eyebrow}</p>
+                <p className="label text-warm">{t("featured.eyebrow")}</p>
                 <h3 className="mt-2 font-serif text-[1.875rem] font-medium leading-tight text-ivory sm:text-[2.125rem]">
-                  {FEATURED_ITINERARY.title}
+                  {t("featured.title")}
                 </h3>
                 <p className="mt-2.5 max-w-sm text-[0.9375rem] font-normal leading-relaxed text-ivory/85">
-                  {FEATURED_ITINERARY.summary}
+                  {t("featured.summary")}
                 </p>
                 <span className="mt-4 inline-flex items-center gap-2.5">
                   <span className="label text-ivory transition-colors duration-500 group-hover:text-warm">
-                    View itinerary
+                    {t("viewItinerary")}
                   </span>
                   <svg
                     width="14"
@@ -143,7 +146,7 @@ export function PlanYourTrip() {
                 style={{ transitionTimingFunction: "var(--ease-cine)" }}
               />
             </div>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

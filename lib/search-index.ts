@@ -1,5 +1,6 @@
+import type { getTranslations } from "next-intl/server";
 import { DESTINATIONS, taluks, talukSlug } from "@/content/destinations";
-import { PLAN_PAGES, PLAN_ORDER } from "@/content/plan-pages";
+import { PLAN_ORDER } from "@/content/plan-pages";
 import { EVENTS } from "@/content/events";
 
 /**
@@ -14,6 +15,24 @@ import { EVENTS } from "@/content/events";
  * in the results is a worse result, not a better one.
  */
 
+/**
+ * Stable ids, never display text.
+ *
+ * These used to be the English headings ("Places"), which coupled the index
+ * to `SiteSearch`'s `GROUP_ORDER` by literal string — so translating a
+ * heading would silently have emptied a group. The heading now comes from
+ * `search.group*`; this is only a key.
+ */
+export type SearchGroup = "places" | "taluks" | "plan" | "events" | "pages";
+
+export const GROUP_ORDER: readonly SearchGroup[] = [
+  "places",
+  "taluks",
+  "plan",
+  "events",
+  "pages",
+];
+
 export type SearchDoc = {
   id: string;
   title: string;
@@ -21,7 +40,7 @@ export type SearchDoc = {
   context: string;
   body: string;
   href: string;
-  group: "Places" | "Taluks" | "Plan" | "Events" | "Pages";
+  group: SearchGroup;
   /** Sorts within a group. Visitor count for places, 0 elsewhere. */
   weight: number;
   /** Alternative spellings — see ALIASES. */
@@ -70,32 +89,48 @@ const TALUK_ALIASES: Record<string, string> = {
   Kittur: "kitturu chennamma",
 };
 
-export function buildSearchIndex(): SearchDoc[] {
+/**
+ * Built on the server so the client receives data, not the modules that
+ * produce it — and so its copy comes from the catalogue like every other
+ * string on the site. The translator is passed in because this reaches across
+ * five namespaces: `search`, `common`, `nav`, `footer` and `planPages`.
+ *
+ * Place names, taluk names and destination summaries are NOT translated here:
+ * they are the department's content, and their Kannada has to come from the
+ * department. See `messages/README.md`.
+ *
+ * `<never>` below is not a placeholder: it is how you ask next-intl for the
+ * ROOT translator, the one that takes full dotted keys. Left off, the generic
+ * defaults to a namespace and every key in this file becomes a type error.
+ */
+type Translator = Awaited<ReturnType<typeof getTranslations<never>>>;
+
+export function buildSearchIndex(t: Translator): SearchDoc[] {
   const docs: SearchDoc[] = [];
 
   for (const d of DESTINATIONS) {
     docs.push({
       id: `place:${d.slug}`,
       title: d.name,
-      context: d.taluk ? `${d.taluk} Taluk` : "Belagavi District",
+      context: d.taluk ? t("search.talukTitle", { taluk: d.taluk }) : t("common.district"),
       body: [d.summary, d.officialCategory].filter(Boolean).join(" "),
       href: `/explore/${d.slug}`,
-      group: "Places",
+      group: "places",
       weight: d.annualVisitors ?? 0,
       alt: ALIASES[d.slug],
     });
   }
 
-  for (const t of taluks()) {
+  for (const entry of taluks()) {
     docs.push({
-      id: `taluk:${t.taluk}`,
-      title: `${t.taluk} Taluk`,
-      context: `${t.count} places`,
-      body: "taluk taluq tehsil",
-      href: `/explore/taluk/${talukSlug(t.taluk)}`,
-      group: "Taluks",
-      weight: t.count,
-      alt: TALUK_ALIASES[t.taluk],
+      id: `taluk:${entry.taluk}`,
+      title: t("search.talukTitle", { taluk: entry.taluk }),
+      context: t("search.talukPlaceCount", { count: entry.count }),
+      body: t("search.keywordsTaluk"),
+      href: `/explore/taluk/${talukSlug(entry.taluk)}`,
+      group: "taluks",
+      weight: entry.count,
+      alt: TALUK_ALIASES[entry.taluk],
     });
   }
 
@@ -105,24 +140,23 @@ export function buildSearchIndex(): SearchDoc[] {
   // useful at all.
   docs.push({
     id: "page:/explore#district",
-    title: "Belagavi District",
-    context: `Every tourist place, across ${taluks().length} taluks`,
-    body: "district overview every place",
+    title: t("common.district"),
+    context: t("search.districtContext", { count: taluks().length }),
+    body: t("search.keywordsDistrict"),
     href: "/explore",
-    group: "Pages",
+    group: "pages",
     weight: 0,
     alt: "belgaum belgaon venugrama velugrama belagaum",
   });
 
   for (const slug of PLAN_ORDER) {
-    const p = PLAN_PAGES[slug];
     docs.push({
       id: `plan:${slug}`,
-      title: `${p.title} ${p.titleItalic}`,
-      context: "Plan your trip",
-      body: p.intro,
+      title: `${t(`planPages.${slug}.title`)} ${t(`planPages.${slug}.titleItalic`)}`,
+      context: t("search.contextPlan"),
+      body: t(`planPages.${slug}.intro`),
       href: `/plan/${slug}`,
-      group: "Plan",
+      group: "plan",
       weight: 0,
     });
   }
@@ -131,25 +165,27 @@ export function buildSearchIndex(): SearchDoc[] {
     docs.push({
       id: `event:${e.slug}`,
       title: e.title,
-      context: "Event",
-      body: e.summary,
+      context: t("search.contextEvent"),
+      body: t(`events.cards.${e.slug}.summary`),
       href: `/events/${e.slug}`,
-      group: "Events",
+      group: "events",
       weight: 0,
     });
   }
 
+  // Titles reuse the navigation labels rather than restating them — these
+  // results ARE those pages, and two keys for one label drift apart.
   const pages: [string, string, string][] = [
-    ["Explore", "Every place in the district", "/explore"],
-    ["Taluks", "All thirteen taluks", "/explore/taluk"],
-    ["Heritage", "Rattas, Kadambas, Adil Shahis, the Marathas and the British", "/heritage"],
-    ["Events", "What is happening in Belagavi", "/events"],
-    ["Stories", "Travel writing from the district", "/stories"],
-    ["About", "Where this site's information comes from, and contact details", "/about"],
-    ["Plan your trip", "How to reach, where to stay, getting around", "/plan"],
+    [t("nav.explore"), t("search.pages.explore"), "/explore"],
+    [t("footer.taluksNav"), t("search.pages.taluks"), "/explore/taluk"],
+    [t("footer.heritage"), t("search.pages.heritage"), "/heritage"],
+    [t("nav.events"), t("search.pages.events"), "/events"],
+    [t("footer.stories"), t("search.pages.stories"), "/stories"],
+    [t("nav.about"), t("search.pages.about"), "/about"],
+    [t("footer.planNav"), t("search.pages.plan"), "/plan"],
   ];
   for (const [title, body, href] of pages) {
-    docs.push({ id: `page:${href}`, title, context: "Page", body, href, group: "Pages", weight: 0 });
+    docs.push({ id: `page:${href}`, title, context: t("search.contextPage"), body, href, group: "pages", weight: 0 });
   }
 
   return docs;

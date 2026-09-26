@@ -1,5 +1,6 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Pattern, type PatternName } from "@/components/ornament/Pattern";
 
 /**
@@ -24,6 +25,7 @@ export function PageIntro({
   motif?: PatternName;
   breadcrumb?: { label: string; href: string };
 }) {
+  const t = useTranslations("pageIntro");
   return (
     <div className="relative">
       <Pattern
@@ -33,7 +35,7 @@ export function PageIntro({
       />
       <div className="relative">
         {breadcrumb && (
-          <nav aria-label="Breadcrumb" className="label mb-10 text-moss">
+          <nav aria-label={t("breadcrumb")} className="label mb-10 text-moss">
             <Link href={breadcrumb.href} className="transition-colors hover:text-turmeric">
               {breadcrumb.label}
             </Link>

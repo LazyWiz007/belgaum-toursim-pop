@@ -15,16 +15,21 @@
  * Read 2026-09-20.
  */
 
+/**
+ * `title` is the publication's own name. The kicker, our one-paragraph blurb,
+ * the button label and the reproduced contents list are
+ * `publications.items.<slug>.*` in `messages/en.json`. Only one of the two
+ * publications states a contents list, so it names its own message key — the
+ * field's type IS the set of keys that exist, so pointing at a list that was
+ * never written does not compile.
+ */
+export type PublicationSlug = "coffee-table-book" | "detailed-guide";
+
 export type Publication = {
-  slug: string;
-  kicker: string;
+  slug: PublicationSlug;
   title: string;
-  /** One paragraph, our words, describing what the reader actually gets. */
-  blurb: string;
-  /** The publication's own table of contents, where it states one. */
-  contents?: string[];
+  contentsKey?: "items.detailed-guide.contents";
   href: string;
-  cta: string;
   /**
    * Media slug for the card image.
    *
@@ -39,41 +44,17 @@ export type Publication = {
 export const PUBLICATIONS: Publication[] = [
   {
     slug: "coffee-table-book",
-    kicker: "2025 edition",
     title: "Belagavi Coffee Table Book",
-    blurb:
-      "The department's photographic survey of the district — festivals, historical sites, eco-tourism and the places people actually go. Made to be looked at rather than searched, and the best single thing to read before a first visit.",
     href: "https://drive.google.com/file/d/1sK-B9hNfWP5ZkQz0-qGRRRulpxU0KCAp/view?usp=sharing",
-    cta: "View the book",
     media: "coffee-table-book",
   },
   {
     slug: "detailed-guide",
-    kicker: "Official guide",
     title: "Complete Guide to Belagavi Tourism",
-    blurb:
-      "The practical companion: how to reach the district, what to eat, and eleven ready-made routes — single days through each taluk, two- and three-day runs across the district, and themed circuits.",
-    // Reproduced from the guide's own contents page. These are the
-    // department's route names, not ours — the district circuits in
-    // particular are the itineraries this site cannot yet publish itself.
-    contents: [
-      "About Belagavi",
-      "Major events in the district",
-      "How to reach",
-      "Eleven district circuits — one, two and three days",
-      "Must-visit places",
-      "Native foods to try",
-    ],
+    contentsKey: "items.detailed-guide.contents",
     href: "https://drive.google.com/file/d/1SfNg0-cYuyE7SvrEvaXZwo8tWav5jhZz/view?usp=sharing",
-    cta: "Download the guide",
     media: "complete-guide",
   },
 ];
 
-export const PUBLICATIONS_INTRO = {
-  eyebrow: "From the department",
-  title: "Read the district",
-  titleItalic: "before you go",
-  body:
-    "Two publications from the District Administration and Tourism Department, Belagavi — hosted by the department, and opened here rather than copied.",
-};
+

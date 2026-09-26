@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CHANNEL, FEATURED_VIDEOS, watchUrl, thumbUrl } from "@/content/videos";
+import { useTranslations } from "next-intl";
 
 /**
  * The department's films, as a scrollable row.
@@ -18,6 +19,7 @@ import { CHANNEL, FEATURED_VIDEOS, watchUrl, thumbUrl } from "@/content/videos";
  * anything. The thumbnails are our own copies for the same reason.
  */
 export function VideoCarousel() {
+  const t = useTranslations("films");
   const railRef = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -60,7 +62,7 @@ export function VideoCarousel() {
       <div className="mx-auto max-w-[1600px] px-4 py-24 sm:px-8 sm:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="label text-warm">From the department&rsquo;s channel</p>
+            <p className="label text-warm">{t("kicker")}</p>
             <h2
               id="films-heading"
               className="mt-4 font-serif font-medium leading-[1.08]"
@@ -69,8 +71,8 @@ export function VideoCarousel() {
               {/* Not "before you go": Publications, two sections down, is
                   already "Read the district / before you go", and the same
                   construction twice on one page reads as a template. */}
-              See the district
-              <span className="block italic font-normal text-warm">on film</span>
+              {t("headingA")}
+              <span className="block italic font-normal text-warm">{t("headingB")}</span>
             </h2>
           </div>
 
@@ -170,7 +172,7 @@ export function VideoCarousel() {
               />
               <path d="M8.1 10V4l5.2 3z" fill="#f5f1e7" />
             </svg>
-            <span className="label">Subscribe on YouTube</span>
+            <span className="label">{t("subscribe")}</span>
             <span className="sr-only">
               — {CHANNEL.name}, opens in a new tab
             </span>

@@ -1,6 +1,8 @@
-import { PUBLICATIONS, PUBLICATIONS_INTRO } from "@/content/publications";
+import { useTranslations } from "next-intl";
+import { PUBLICATIONS } from "@/content/publications";
 import { Frame } from "@/components/media/Frame";
 import { VineDivider, Pattern } from "@/components/ornament/Pattern";
+import { messageList } from "@/lib/messages";
 
 /**
  * The department's two publications.
@@ -11,6 +13,7 @@ import { VineDivider, Pattern } from "@/components/ornament/Pattern";
  * surprised by where it takes them.
  */
 export function Publications() {
+  const t = useTranslations("publications");
   return (
     <section
       id="publications"
@@ -27,19 +30,19 @@ export function Publications() {
         <VineDivider className="mb-16 sm:mb-20" />
 
         <header className="max-w-3xl">
-          <p className="label text-moss">{PUBLICATIONS_INTRO.eyebrow}</p>
+          <p className="label text-moss">{t("intro.eyebrow")}</p>
           <h2
             id="publications-heading"
             className="mt-4 font-serif font-medium leading-[1.08] text-forest"
             style={{ fontSize: "clamp(2.5rem, 5.2vw, 4rem)" }}
           >
-            {PUBLICATIONS_INTRO.title}
+            {t("intro.title")}
             <span className="block italic font-normal text-moss">
-              {PUBLICATIONS_INTRO.titleItalic}
+              {t("intro.titleItalic")}
             </span>
           </h2>
           <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-charcoal/75">
-            {PUBLICATIONS_INTRO.body}
+            {t("intro.body")}
           </p>
         </header>
 
@@ -71,15 +74,15 @@ export function Publications() {
                   />
                 </div>
 
-                <p className="label mt-6 text-sandstone">{p.kicker}</p>
+                <p className="label mt-6 text-sandstone">{t(`items.${p.slug}.kicker`)}</p>
                 <h3 className="mt-2.5 font-serif text-[1.75rem] font-medium leading-tight text-forest transition-colors duration-500 group-hover:text-turmeric sm:text-[2rem]">
                   {p.title}
                 </h3>
-                <p className="mt-3 max-w-xl leading-relaxed text-charcoal/75">{p.blurb}</p>
+                <p className="mt-3 max-w-xl leading-relaxed text-charcoal/75">{t(`items.${p.slug}.blurb`)}</p>
 
-                {p.contents && (
+                {p.contentsKey && (
                   <ul className="mt-5 max-w-xl space-y-2">
-                    {p.contents.map((c) => (
+                    {messageList(t.raw(p.contentsKey), `publications.${p.contentsKey}`).map((c) => (
                       <li key={c} className="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/70">
                         <span aria-hidden="true" className="mt-[0.6em] h-px w-4 shrink-0 bg-turmeric" />
                         <span>{c}</span>
@@ -90,14 +93,14 @@ export function Publications() {
 
                 <span className="mt-7 inline-flex min-h-[44px] items-center gap-2.5">
                   <span className="label text-forest transition-colors duration-500 group-hover:text-turmeric">
-                    {p.cta}
+                    {t(`items.${p.slug}.cta`)}
                   </span>
                   {/* External-link mark: these leave the site for the
                       department's Drive, and that should not be a surprise. */}
                   <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="text-turmeric">
                     <path d="M4 2h6v6M10 2L3 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
-                  <span className="sr-only">(opens on Google Drive, in a new tab)</span>
+                  <span className="sr-only">{t("driveNote")}</span>
                 </span>
               </a>
             </li>
@@ -105,10 +108,7 @@ export function Publications() {
         </ul>
 
         <p className="mt-16 max-w-2xl border-l-2 border-sandstone/40 pl-5 text-[0.875rem] leading-relaxed text-charcoal/55">
-          Both publications are the District Administration and Tourism
-          Department&rsquo;s own, hosted on the department&rsquo;s Drive. They open in
-          a new tab and are not mirrored here, so whatever the department
-          publishes is what you get.
+          {t("footnote")}
         </p>
       </div>
     </section>

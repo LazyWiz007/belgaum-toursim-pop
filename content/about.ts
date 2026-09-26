@@ -20,42 +20,16 @@
  *     pick one. See `BEST_TIME`.
  */
 
+/**
+ * The order the narrative reads in. The headings and bodies themselves are
+ * `about.story.*` and `about.gettingHere.*` in `messages/en.json` — these
+ * arrays are sequence, which is structure, not text.
+ */
+export const STORY_ORDER = ["bambooVillage", "transition", "freedomStruggle", "today"] as const;
+export const GETTING_HERE_ORDER = ["air", "rail", "road"] as const;
+
 export const SOURCE_URL = "https://karnatakatourism.org/en/destinations/belagavi";
 export const SOURCE_READ = "20 September 2026";
-
-/** The district's story, as the department tells it. */
-export const STORY = [
-  {
-    heading: "The bamboo village",
-    body:
-      "Belagavi was Venugrama — or Velugrama — long before it was Belagavi: literally the bamboo village, for the venu that grew thickly here. It is among the oldest cities in Karnataka and the largest in area, and its recorded antiquity runs back to the 2nd century AD.",
-  },
-  {
-    heading: "A zone of transition",
-    body:
-      "The district sits where Karnataka meets Maharashtra and Goa, and it has taken something from each. What the department calls a zone of cultural transition shows up in the food, the language on the street and the festivals — Marathi and Konkani inflections folded into a Kannada culture rather than sitting beside it.",
-  },
-  {
-    heading: "The freedom struggle",
-    body:
-      "Belagavi is bound up with the fight for independence. Kittur Rani Chennamma raised her revolt against the East India Company here in 1824, three decades before 1857. A century later, in December 1924, the district hosted the 39th session of the Indian National Congress — the only session Mahatma Gandhi ever presided over. The Congress Well, dug to water the delegates, still stands.",
-  },
-  {
-    heading: "The district today",
-    body:
-      "It is a district of art, literature, spirituality, education, industry and sport. Visvesvaraya Technological University is based here, and every technical and engineering college in Karnataka comes under it.",
-  },
-] as const;
-
-/**
- * The department's two pages give different answers, so we give both.
- * Picking one and stating it as fact would be inventing a certainty that
- * the source does not have.
- */
-export const BEST_TIME = {
-  overview: "November to February",
-  practical: "October to March",
-};
 
 /** Verbatim from the department's own site footer — not our invention. */
 export const DEPARTMENT = {
@@ -82,27 +56,16 @@ export const DISTRICT_OFFICE = {
   site: "https://belagavitourism.com",
 };
 
-/**
- * How to reach the district. From the department's Kittur Utsava page, which
- * is the only place on their site that sets this out for Belagavi.
+/*
+ * The narrative that used to live here — STORY, GETTING_HERE, GETTING_AROUND
+ * and BEST_TIME — moved to `about.*` in `messages/en.json` on 2026-09-25.
+ *
+ * It was always our own writing: facts lifted from the department's pages and
+ * re-expressed in this site's voice rather than reproduced, which is exactly
+ * the text the catalogue is for. The sourcing rules above still bind it, and
+ * BEST_TIME still carries both of the department's contradictory answers
+ * (`about.bestTime.overview` and `.practical`) rather than choosing one.
+ *
+ * What stays here is not prose: the source URL and the date it was read, and
+ * the two offices' names, addresses, phone numbers and email addresses.
  */
-export const GETTING_HERE = [
-  {
-    mode: "By air",
-    body:
-      "Belagavi Airport (IXG) at Sambra is about 10–12 km from the city centre, with direct domestic flights on selected routes. Taxis, app cabs and autos wait at the terminal.",
-  },
-  {
-    mode: "By rail",
-    body:
-      "Belagavi (BGM) is a major station on the South Western Railway, with trains to Bengaluru, Mumbai, Pune, Delhi, Ahmedabad and Hyderabad among others. It sits close to the city centre.",
-  },
-  {
-    mode: "By road",
-    body:
-      "National and state highways connect the district to Bengaluru, Pune, Goa and Hubballi. KSRTC and private buses run regularly, and taxis and self-drive hire are available.",
-  },
-] as const;
-
-/** Within the district, per the department's practical advice. */
-export const GETTING_AROUND = ["Auto-rickshaws", "Rural taxis"];

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { LatLng } from "@/lib/geo";
 
 /**
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export function UseMyLocation({ location, onChange }: Props) {
+  const t = useTranslations("ask");
   const [state, setState] = useState<"idle" | "asking" | "denied" | "unsupported">("idle");
 
   function request() {
@@ -52,7 +54,7 @@ export function UseMyLocation({ location, onChange }: Props) {
     return (
       <div className="flex items-center gap-2 text-[0.8125rem] text-moss">
         <Pin className="shrink-0 text-turmeric" />
-        <span className="font-medium">Using your location</span>
+        <span className="font-medium">{t("locationUsing")}</span>
         <button
           type="button"
           onClick={() => {
@@ -61,7 +63,7 @@ export function UseMyLocation({ location, onChange }: Props) {
           }}
           className="ml-auto min-h-[44px] px-2 font-semibold text-charcoal/70 underline underline-offset-2 transition-colors hover:text-forest sm:min-h-0"
         >
-          Clear
+          {t("locationClear")}
         </button>
       </div>
     );
@@ -70,9 +72,7 @@ export function UseMyLocation({ location, onChange }: Props) {
   if (state === "denied" || state === "unsupported") {
     return (
       <p className="text-[0.8125rem] leading-snug text-moss">
-        {state === "denied"
-          ? "Location is blocked in your browser — just tell me which town you're in."
-          : "Your browser can't share location — just tell me which town you're in."}
+        {state === "denied" ? t("locationDenied") : t("locationUnsupported")}
       </p>
     );
   }
@@ -85,7 +85,7 @@ export function UseMyLocation({ location, onChange }: Props) {
       className="inline-flex min-h-[44px] items-center gap-2 text-[0.8125rem] font-semibold text-forest transition-colors hover:text-turmeric disabled:opacity-60 sm:min-h-0 sm:py-1"
     >
       <Pin className="shrink-0 text-turmeric" />
-      {state === "asking" ? "Waiting for permission…" : "Use my location"}
+      {state === "asking" ? t("locationWaiting") : t("locationUse")}
     </button>
   );
 }

@@ -1,4 +1,5 @@
 import { watchUrl, thumbUrl, CHANNEL, type Video } from "@/content/videos";
+import { useTranslations } from "next-intl";
 
 /**
  * The department's film for this place, where one has been confirmed.
@@ -8,9 +9,10 @@ import { watchUrl, thumbUrl, CHANNEL, type Video } from "@/content/videos";
  * ever press play. The thumbnail is our own copy for the same reason.
  */
 export function DestinationFilm({ video }: { video: Video }) {
+  const t = useTranslations("films");
   return (
     <div className="mt-16 border-t border-sandstone/30 pt-10">
-                <h2 className="label text-sandstone">On film</h2>
+                <h2 className="label text-sandstone">{t("onFilm")}</h2>
                 <a
                   href={watchUrl(video.id)}
                   target="_blank"

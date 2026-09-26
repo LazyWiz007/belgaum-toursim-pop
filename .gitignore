@@ -10,7 +10,11 @@ next-env.d.ts
 *.tsbuildinfo
 
 # Production-verification build output (see npm run verify)
-.next-verify/
+# `next build` honours NEXT_DIST_DIR, and any throwaway build directory
+# (.next-verify, and whatever a one-off measurement uses) is disposable.
+# Note it also APPENDS that dir's types to tsconfig.json's include —
+# check tsconfig after building into a temporary dist dir.
+.next-*/
 
 # ── Source media: too large for git ───────────────────────────────────────
 # `photos/` is ~1.1 GB of original photography and `bmgtrsm ALL videos/` is
