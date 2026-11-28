@@ -206,6 +206,48 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-11-28 — Cut CDN requests per page view
+
+Vercel's CDN request count was the cost driver. Measured one homepage view
+against a production build: **82 requests, 10.5 MB**. Two causes, both fixed.
+
+**1. Nothing under `public/` was cacheable.** Every file was served
+`public, max-age=0`, so every image, poster, thumbnail and video was
+revalidated on every page view — 28 requests a visit, each one billable.
+`next.config.ts` now sets `Cache-Control` in two tiers:
+
+- `immutable`, one year, for `/media/{hero,experiences,bands,features,official,publications}`.
+  These are `npm run media` output, named by width, never rewritten in
+  place — the URL identifies the bytes, so it is simply true.
+- `max-age=86400, stale-while-revalidate=604800` for
+  `/media/{officials,video}`, `/brand` and `/patterns`. These **are**
+  replaced in place by hand — an official leaves and the portrait is
+  overwritten at the same path. `immutable` would pin a year-old face on a
+  government page with no way to flush it short of renaming the file. SWR
+  still removes per-view revalidation (one request per asset per day, not
+  per visitor) while a replacement appears within a day.
+
+**2. The footer was prefetching 23 pages on every view.** Next prefetches a
+`<Link>` when it scrolls into view, and the footer is on every page with
+thirteen taluk links alone. Reaching the bottom of any page fired **28 RSC
+prefetches, 626 KB**, for pages nobody had asked for. All footer links are
+now `prefetch={false}`. The nav keeps prefetch — three links, high intent.
+
+Measured after, same page, same method: **82 → 47 requests**, prefetches
+**28 → 4**, taluk prefetches **13 → 0**, prefetch bytes 626 KB → 123 KB.
+
+The caching win is NOT in those numbers. The automation browser does not
+honour its cache — it re-requested the same asset with a 200 repeatedly — so
+it could not be measured here. The headers are verified correct with `curl`,
+which is what the CDN and real browsers act on; expect most of the remaining
+25 asset requests to disappear on repeat views.
+
+**Still outstanding, and it is the bandwidth rather than the request count:**
+`/media/video/savadatti-fort-1920.mp4` is **6.8 MB** and loads on the
+homepage. That one file is most of the 119 MB/6h outgoing. Options are a
+lower bitrate, dropping the 1920 rendition, or not autoplaying video on the
+homepage at all.
+
 ### 2026-09-26 — Kannada is on: 464 strings translated, /kn live, unreviewed
 
 Commits `ea81ed1` (the translation) and `4f3c01b` (the switch). 285 pages.

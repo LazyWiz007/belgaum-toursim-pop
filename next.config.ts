@@ -65,7 +65,60 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
 
   async headers() {
-    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+    return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
+
+      /**
+       * Everything under `public/` is served `public, max-age=0` by default,
+       * which means the browser revalidates EVERY image, poster and video on
+       * EVERY page view. Each of those is a billable CDN request on Vercel,
+       * and a measured homepage view made 28 of them before this.
+       *
+       * Two tiers, because the two groups differ in one way that matters.
+       *
+       * Tier 1 — `immutable`. These are emitted by `npm run media` and named
+       * by width (`hero/kittur-fort/1280.avif`). The pipeline never rewrites
+       * a file in place: a different image is a different slug, a different
+       * size is a different filename. So the URL identifies the bytes, and a
+       * year of `immutable` is simply true.
+       */
+      {
+        source: "/media/:dir(hero|experiences|bands|features|official|publications)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+
+      /**
+       * Tier 2 — a day fresh, a week stale-while-revalidate. These ARE
+       * replaced in place by hand: an official leaves and their portrait is
+       * overwritten at the same path, the emblem gets redrawn, a video
+       * thumbnail is re-pulled. `immutable` would pin a year-old face on a
+       * government page with no way to flush it short of renaming the file.
+       *
+       * `stale-while-revalidate` still removes the per-view revalidation —
+       * the cost becomes roughly one request per asset per day, not one per
+       * visitor per page — while a replacement appears within a day.
+       */
+      {
+        source: "/media/:dir(officials|video)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        source: "/:dir(brand|patterns)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
   },
 };
 

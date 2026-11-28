@@ -39,6 +39,19 @@ export type PlanLink = { slug: string; label: string };
  *
  * Still absent: social links and a newsletter, for want of anything real to
  * point at.
+ *
+ * ── EVERY LINK HERE IS `prefetch={false}` ───────────────────────────────
+ *
+ * Next prefetches a `<Link>` when it scrolls into view. This footer is on
+ * every page and holds about twenty-three of them — thirteen taluks alone —
+ * so reaching the bottom of any page fired twenty-three RSC requests for
+ * pages the visitor had not asked for. Measured on the homepage: 28
+ * prefetches, 626 KB, on top of 82 total requests.
+ *
+ * On Vercel each of those is a billable CDN request, and a footer link is
+ * close to the least likely thing on a page to be clicked — it is there so
+ * the taluks are reachable and crawlable, not because anyone is about to
+ * open all thirteen. The nav keeps its prefetch: three links, high intent.
  */
 export function Footer({ planLinks }: { planLinks: PlanLink[] }) {
   const list = taluks();
@@ -95,6 +108,7 @@ export function Footer({ planLinks }: { planLinks: PlanLink[] }) {
               {list.map((entry) => (
                 <li key={entry.taluk}>
                   <Link
+                    prefetch={false}
                     href={`/explore/taluk/${talukSlug(entry.taluk)}`}
                     className="inline-flex items-baseline gap-2 text-[0.9375rem] text-ivory/80 transition-colors duration-500 hover:text-warm"
                   >
@@ -105,6 +119,7 @@ export function Footer({ planLinks }: { planLinks: PlanLink[] }) {
               ))}
             </ul>
             <Link
+                    prefetch={false}
               href="/explore"
               className="label mt-6 inline-block text-warm transition-colors hover:text-ivory"
             >
@@ -117,6 +132,7 @@ export function Footer({ planLinks }: { planLinks: PlanLink[] }) {
                 `/plan` now that the header does not. */}
             <h2 className="label text-warm">
               <Link
+                    prefetch={false}
                 href="/plan"
                 className="transition-colors duration-500 hover:text-turmeric"
               >
@@ -127,6 +143,7 @@ export function Footer({ planLinks }: { planLinks: PlanLink[] }) {
               {planLinks.map((l) => (
                 <li key={l.slug}>
                   <Link
+                    prefetch={false}
                     href={`/plan/${l.slug}`}
                     className="text-[0.9375rem] text-ivory/80 transition-colors duration-500 hover:text-warm"
                   >
@@ -148,6 +165,7 @@ export function Footer({ planLinks }: { planLinks: PlanLink[] }) {
               ].map((l) => (
                 <li key={l.href}>
                   <Link
+                    prefetch={false}
                     href={l.href}
                     className="text-[0.9375rem] text-ivory/80 transition-colors duration-500 hover:text-warm"
                   >
