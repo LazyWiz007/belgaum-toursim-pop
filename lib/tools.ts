@@ -1,3 +1,20 @@
+/**
+ * ⚠️ DORMANT — nothing imports this.
+ *
+ * `/api/chat` was removed on 2026-12-22 when Ask Belagavi stopped calling a
+ * model. The assistant now answers in the browser from `lib/local-guide`,
+ * which costs nothing per question; this file is the recipe for turning a
+ * model back on if the project ever has revenue behind it.
+ *
+ * It is kept rather than deleted because rebuilding it from scratch is far
+ * more work than leaving it here, and it costs nothing to keep: no route
+ * imports it, so it is not in any bundle. `npm run check:corpus` still
+ * guards `lib/corpus.ts`, which this depends on.
+ *
+ * If you restore it, read `lib/chat-transport.ts` first — the UI seam was
+ * deliberately left unchanged, so the switch is one file.
+ */
+
 import { z } from "zod";
 import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { searchPlaces, lookupWeather } from "./google/grounding.ts";

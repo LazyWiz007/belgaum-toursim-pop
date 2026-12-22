@@ -56,7 +56,13 @@ export type SearchDoc = {
  * PDFs disagree with each other. A search that fails on the old name of
  * the district is broken for exactly the people most likely to use it.
  */
-const ALIASES: Record<string, string> = {
+/**
+ * Exported so `lib/local-guide` can recognise the same spellings without
+ * pulling the whole index in. That index is built with next-intl's
+ * `getTranslations`, which is server-only, and the local guide runs in the
+ * browser — so it needs the spellings, not the index. One table either way.
+ */
+export const ALIASES: Record<string, string> = {
   "belagavi-kunda": "belgaum kunda sweet",
   "saundatti-fort": "savadatti sawadatti soundatti",
   "saundatti-yellamma": "savadatti yellamma renuka ellamma",
@@ -73,7 +79,7 @@ const ALIASES: Record<string, string> = {
 };
 
 /** Taluk names as people actually spell them. */
-const TALUK_ALIASES: Record<string, string> = {
+export const TALUK_ALIASES: Record<string, string> = {
   Belagavi: "belgaum belgaon",
   Saundatti: "savadatti sawadatti soundatti",
   Chikkodi: "chikodi chikkodi",

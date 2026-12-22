@@ -206,6 +206,56 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-12-22 — A zero-cost Ask Belagavi
+
+New `lib/local-guide/`: `resolve.ts` (what the question is about),
+`plan.ts` (itineraries), `answer.ts` (intent routing and composition).
+`lib/chat-transport.ts` now calls it instead of `/api/chat`; its shape is
+unchanged, so `AskBelagavi.tsx` needed no edit and restoring a model later
+is a one-file change.
+
+Handles: time-budget itineraries ("two days", "5 hours", "weekend"),
+proximity ("what's near me" via the existing geolocation button, or near a
+named place), a place, a taluk, a category, capabilities, and a search
+fallback.
+
+**The planner took three attempts and the first two were bad.**
+
+1. Greedy on visitors-per-minute: wandered. One day had **355 minutes of
+   driving around 105 minutes of sightseeing** — each hop locally sensible,
+   the day absurd. Added a cap on the share of the day spent driving.
+2. Anchor-then-cluster, filled nearest-first: the anchor got dropped. A day
+   built around Chinchali spent its budget on Chinchali's neighbours and
+   never arrived. The anchor is now always the first stop.
+3. Then the famous places still never appeared, because
+   `TRAVEL_ASSUMPTIONS` uses **35 km/h** door to door — fair for a rural hop,
+   pessimistic for a highway run, and it models Belagavi→Chinchali (68 km)
+   as 115 minutes. Every one of the eight most-visited places fell outside a
+   full day. Fixed by giving the planner a 0.6 driving share rather than
+   changing the distance shown everywhere else on the site.
+
+Now: two days gives Chinchali (2.0M visitors) plus its Raibag neighbours,
+then Rajahamsagad Fort (972k) and its cluster. Five hours gives Sri Sogal
+Kshetra (737k) and a neighbour.
+
+Dwell times are a new assumption — 70 min for nature, 50 historic, 35
+religious, 45 food — and every answer that uses them says they are ours, not
+the department's, in the same way `TRAVEL_ASSUMPTIONS` already does.
+
+`ALIASES` and `TALUK_ALIASES` are now exported from `lib/search-index.ts` and
+shared, so Belgaum/Savadatti/Yellur are recognised here too. The index
+itself could not be reused: it is built with next-intl's `getTranslations`,
+which is server-only, and this runs in the browser.
+
+Verified in the panel: a two-day question renders 2 lists, 12 bold runs, 8
+Maps links and highlighted distances — and makes **zero network requests**.
+289 pages build, `tsc`/`eslint` clean, `check:i18n` and `check:corpus` PASS,
+no Anthropic code in any client chunk, `/api/chat` gone from the build.
+
+⚠️ **Worth revisiting: the 35 km/h assumption.** It makes every distance on
+the site pessimistic, not just here. Belagavi→Saundatti is about 1h45 in
+reality and ~2h50 in the model.
+
 ### 2026-11-28 — Cut CDN requests per page view
 
 Vercel's CDN request count was the cost driver. Measured one homepage view
@@ -2229,6 +2279,31 @@ links are dead today), the remaining homepage sections, or the phase-2 chatbot.
 ---
 
 ## Decision Log
+
+### 2026-12-22 — Ask Belagavi stops calling a model
+
+The assistant was Claude Opus 5 behind `/api/chat`, with the district corpus
+in a cache-controlled system prompt. It answered well. It also cost money per
+question, on a site with no revenue — a bill that grows with success.
+
+Replaced with `lib/local-guide`, which computes answers **in the browser**
+from data the page already ships. No key, no route, no serverless
+invocation, no CDN request, nothing to rate limit. ₹0 per answer, and it
+works on a static export and offline.
+
+**`/api/chat` is deleted, not disabled.** Nothing called it any more, but it
+was publicly reachable with a live key and only in-memory rate limiting —
+exactly the shape of a surprise bill. `lib/system-prompt.ts` and
+`lib/tools.ts` are kept and marked dormant: they are the recipe for turning
+a model back on, they are in no bundle, and rebuilding them later would be
+real work.
+
+**What was traded away: fluency.** It recognises intents and composes an
+answer for each; it does not converse. An unrecognised question falls
+through to search results rather than a reply. What was gained is that it
+cannot invent a place, a distance or an opening time — every number is
+computed from a coordinate or read from the department's list.
+
 
 ### 2026-09-25 — "Where this comes from" removed from /about
 

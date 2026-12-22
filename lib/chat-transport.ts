@@ -1,13 +1,28 @@
+import { answer } from "./local-guide/answer";
+
 /**
  * The seam between the Ask Belagavi UI and its backend.
  *
- * `sendMessage` streams from `/api/chat`, which calls Anthropic with the
- * district corpus in a cache-controlled system prompt.
+ * ── THERE IS NO BACKEND ANY MORE ────────────────────────────────────────
  *
- * When the deployment has no `ANTHROPIC_API_KEY` the route answers 503 and
- * this falls back to canned replies, so the site still demonstrates the
- * interaction rather than showing an error. `isLive()` lets the panel label
- * itself honestly either way.
+ * This used to POST to `/api/chat`, which called Anthropic with the whole
+ * district corpus in a cache-controlled system prompt. It worked well and
+ * cost real money per question — a bill that grows with the site's success,
+ * on a project with no revenue behind it.
+ *
+ * `sendMessage` now calls `lib/local-guide`, which computes the answer in
+ * the visitor's own browser from data the page already ships. No key, no
+ * request, no serverless invocation, no CDN request, nothing to rate limit,
+ * and no cost per answer at all.
+ *
+ * The shape of this module is deliberately unchanged — the same
+ * `sendMessage`, the same async-iterable of string chunks — so
+ * `AskBelagavi.tsx` did not have to know. That also means putting a model
+ * back later is a change here and nowhere else.
+ *
+ * `RateLimited` is kept for the same reason: nothing throws it today, but
+ * the panel still handles it, and removing it would mean deleting working
+ * UI for a case that returns the moment anything server-side does.
  */
 
 export type ChatRole = "user" | "assistant";
@@ -20,7 +35,7 @@ export type ChatMessage = {
 
 export type SendResult = AsyncIterable<string>;
 
-/** Thrown for a rate limit, so the UI can say something useful. */
+/** Kept for the UI's benefit; nothing local throws it. */
 export class RateLimited extends Error {
   constructor(public retryAfter: number) {
     super(`Rate limited for ${retryAfter}s`);
@@ -28,22 +43,22 @@ export class RateLimited extends Error {
   }
 }
 
-// ── Live path ──────────────────────────────────────────────────────────────
+/**
+ * Typing speed.
+ *
+ * The answer is ready instantly — it is arithmetic over local data, not
+ * generation — but it is streamed out rather than dumped whole, because the
+ * panel was built around a stream and a wall of text appearing in a single
+ * frame reads as a canned response rather than an answer. This is
+ * presentation, and it is the only reason any delay exists here.
+ */
+const CHARS_PER_TICK = 4;
+const TICK_MS = 10;
 
-async function* readStream(body: ReadableStream<Uint8Array>): SendResult {
-  const reader = body.getReader();
-  const decoder = new TextDecoder();
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      const text = decoder.decode(value, { stream: true });
-      if (text) yield text;
-    }
-    const tail = decoder.decode();
-    if (tail) yield tail;
-  } finally {
-    reader.releaseLock();
+async function* stream(text: string): SendResult {
+  for (let i = 0; i < text.length; i += CHARS_PER_TICK) {
+    yield text.slice(i, i + CHARS_PER_TICK);
+    await new Promise((r) => setTimeout(r, TICK_MS));
   }
 }
 
@@ -51,84 +66,19 @@ export async function sendMessage(
   messages: ChatMessage[],
   location?: { lat: number; lng: number } | null,
 ): Promise<SendResult> {
-  let res: Response;
-  try {
-    res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        ...(location ? { location } : {}),
-        messages: messages
-          // The UI appends an empty assistant message to stream into; the
-          // API has no use for it.
-          .filter((m) => m.content.trim().length > 0)
-          .map(({ role, content }) => ({ role, content })),
-      }),
-    });
-  } catch {
-    // Offline or the dev server is down. Canned is better than nothing.
-    return replay(pickCanned(lastQuestion(messages)));
-  }
-
-  if (res.status === 429) {
-    throw new RateLimited(Number(res.headers.get("retry-after") ?? 30));
-  }
-
-  // 503 means the deployment has no key configured — the documented
-  // fallback, not a failure.
-  if (res.status === 503 || !res.ok || !res.body) {
-    return replay(pickCanned(lastQuestion(messages)));
-  }
-
-  return readStream(res.body);
+  const last = [...messages].reverse().find((m) => m.role === "user");
+  return stream(answer(last?.content ?? "", location ?? null));
 }
 
-/** Whether the deployment actually has a model behind it. */
+/**
+ * Always true now.
+ *
+ * It used to report whether the deployment had an API key, so the panel
+ * could label itself honestly while the assistant was a stub. The local
+ * guide has no such failure mode — it works on a static export, offline,
+ * with no configuration. The function stays because the panel calls it, and
+ * because a server-backed mode would need it again.
+ */
 export async function isLive(): Promise<boolean> {
-  try {
-    const res = await fetch("/api/chat", { method: "GET" });
-    if (!res.ok) return false;
-    const data = (await res.json()) as { live?: boolean };
-    return Boolean(data.live);
-  } catch {
-    return false;
-  }
-}
-
-// ── Fallback path ──────────────────────────────────────────────────────────
-
-const CANNED: Record<string, string> = {
-  default:
-    "I'm not connected on this deployment yet — an API key hasn't been configured. " +
-    "Once it is, I'll know every destination the Department of Tourism lists for Belagavi district.",
-  savadatti:
-    "Saundatti Yellamma sits on a hilltop above the Malaprabha. The temple dates to 1514 and draws the largest crowds in the district by a wide margin. " +
-    "I'm running on canned answers right now, so check with the department before planning around that.",
-  itinerary:
-    "Two days would take in Belagavi Fort and Kamal Basadi on the first morning, Kittur Fort after lunch, then Saundatti and Sogal on the second day. " +
-    "Once I'm connected I'll build this around where you're staying and when you're travelling.",
-  kunda:
-    "Kunda is the city's own sweet — milk cooked down for hours until it caramelises. " +
-    "The shops around the old city are where people send you. I'll have specifics once I'm connected.",
-};
-
-function lastQuestion(messages: ChatMessage[]): string {
-  return messages.filter((m) => m.role === "user").at(-1)?.content ?? "";
-}
-
-function pickCanned(prompt: string): string {
-  const p = prompt.toLowerCase();
-  if (/savadatti|saundatti|yellamma/.test(p)) return CANNED.savadatti!;
-  if (/day|trip|itinerar/.test(p)) return CANNED.itinerary!;
-  if (/kunda|eat|food/.test(p)) return CANNED.kunda!;
-  return CANNED.default!;
-}
-
-/** Word by word, so the fallback exercises the same streaming UI. */
-async function* replay(text: string): SendResult {
-  await new Promise((r) => setTimeout(r, 300));
-  for (const part of text.split(/(\s+)/)) {
-    await new Promise((r) => setTimeout(r, 16 + Math.random() * 22));
-    yield part;
-  }
+  return true;
 }
