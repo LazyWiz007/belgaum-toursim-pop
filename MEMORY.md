@@ -206,6 +206,45 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-12-22 — Gemini phrases the answers; the facts stay ours
+
+The purely-local assistant was accurate and read like a template, which is
+what the client said: "it's not at all looking like it's AI."
+
+Now: **retrieve locally, phrase with a model.** `lib/local-guide` still finds
+the places and computes every distance from real coordinates. `/api/ask`
+hands that block of verified facts to **Gemini's free tier** and asks it to
+write them up. The model is never asked what it knows — only to phrase what
+we already proved — so it cannot invent a fort, a distance or an opening
+time. There is nothing to invent from.
+
+**Why Gemini:** no new account. The same Google Cloud key the site already
+uses for geocoding works once **Generative Language API** is enabled on it.
+Researched the alternatives — OpenRouter gives 50 requests/day without a
+purchase, Cloudflare Workers AI 10,000 neurons/day, Groq's free limits are
+not published clearly. Gemini wins on "the key already exists".
+
+⚠️ **For the department to decide:** on Google's FREE tier, prompts and
+replies may be used to improve Google's products; the paid tier excludes
+that. Questions here are "where should I go for two days", not personal
+data. Recorded rather than buried.
+
+**Every failure path falls back to the local wording** — no key, over quota,
+timeout, offline, upstream error. Verified: with the API still returning 403
+the panel answered normally, from the local engine, with no error shown. The
+assistant loses polish, never accuracy, and never goes down. That is why the
+local engine was worth building first rather than bolted on as a fallback.
+
+A reply shorter than 35% of the facts is also rejected as a dropped answer.
+
+This reintroduces one serverless invocation per question, which the fully
+local version avoided — unavoidable, since the key cannot go in the browser.
+Rate limited to 20/min per client.
+
+⚠️ **NOT YET VERIFIED: the model's actual output.** The key returns 403 until
+Generative Language is enabled on it, so the quality of the phrased answers
+is untested. Everything around it is tested.
+
 ### 2026-12-22 — A zero-cost Ask Belagavi
 
 New `lib/local-guide/`: `resolve.ts` (what the question is about),

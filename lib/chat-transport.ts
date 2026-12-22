@@ -62,12 +62,48 @@ async function* stream(text: string): SendResult {
   }
 }
 
+/**
+ * Ask the model to phrase it, and fall back to our own wording.
+ *
+ * `/api/ask` retrieves the same facts this file would, hands them to
+ * Gemini, and returns the write-up. The model is given the facts rather
+ * than asked what it knows, so it cannot invent a place or a distance.
+ *
+ * Every failure path lands on the local answer: no key, over quota, slow,
+ * offline, upstream error. The assistant loses polish, never accuracy, and
+ * never shows an error — which is why the local engine was worth building
+ * first rather than as a fallback afterwards.
+ */
+async function phrase(
+  question: string,
+  location: { lat: number; lng: number } | null,
+): Promise<string> {
+  const local = answer(question, location);
+  try {
+    const res = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question, location }),
+      signal: AbortSignal.timeout(16_000),
+    });
+    if (!res.ok) return local;
+    const data = (await res.json()) as { text?: string };
+    const text = data.text?.trim();
+    // A reply far shorter than the facts has dropped most of them. Prefer
+    // the complete answer over the better-written one.
+    if (!text || text.length < local.length * 0.35) return local;
+    return text;
+  } catch {
+    return local;
+  }
+}
+
 export async function sendMessage(
   messages: ChatMessage[],
   location?: { lat: number; lng: number } | null,
 ): Promise<SendResult> {
   const last = [...messages].reverse().find((m) => m.role === "user");
-  return stream(answer(last?.content ?? "", location ?? null));
+  return stream(await phrase(last?.content ?? "", location ?? null));
 }
 
 /**
