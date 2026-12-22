@@ -157,7 +157,22 @@ function dayLines(day: Day): string[] {
   const lines = day.stops.map((s) => {
     const d = s.destination;
     const where = d.taluk ? `${d.taluk} taluk` : "Belagavi District";
-    return `- **${d.name}**, ${where} — ${Math.round(s.roadKm)} km, about ${s.driveMinutes} minutes' drive, allow ${s.dwellMinutes} minutes there. [Open in Maps](${mapsDirections(d.coords)})`;
+    /**
+     * The department's own one-liner goes in too.
+     *
+     * Not decoration: without it the facts block is names and numbers, and
+     * a model handed names and numbers can only hand them back. The first
+     * version of this read exactly like the template it was built from,
+     * because there was nothing in it to write ABOUT. The summary is what
+     * lets the reply say why a place is worth the drive — still without
+     * inventing anything, because the words are the department's.
+     */
+    const what = firstSentence(d.summary);
+    return (
+      `- **${d.name}**, ${where} — ${Math.round(s.roadKm)} km, about ${s.driveMinutes} minutes' drive, allow ${s.dwellMinutes} minutes there.` +
+      (what ? ` ${what}` : "") +
+      ` [Open in Maps](${mapsDirections(d.coords)})`
+    );
   });
   lines.push(
     `- Back where you started: about ${day.returnMinutes} minutes. **${humanMinutes(day.totalMinutes)}** in all.`,
@@ -278,6 +293,15 @@ function aboutCategory(id: string): Answer {
     "",
     `[Browse them all](/explore?category=${id})`,
   ].join("\n");
+}
+
+/** First sentence only — the facts block should stay scannable. */
+function firstSentence(text: string | null): string {
+  if (!text) return "";
+  const t = text.trim();
+  const stop = t.search(/[.!?](\s|$)/);
+  const one = stop > 0 ? t.slice(0, stop + 1) : t;
+  return one.length > 180 ? "" : one;
 }
 
 function noRoute(): Answer {

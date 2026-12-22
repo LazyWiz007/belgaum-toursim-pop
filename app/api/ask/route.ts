@@ -44,7 +44,12 @@ import { check, clientKey } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 export const maxDuration = 20;
 
-const MODEL = process.env.BELAGAVI_GEMINI_MODEL || "gemini-2.0-flash";
+/**
+ * `gemini-3.5-flash-lite`, which is what Google's own 404 recommends in
+ * place of the retired 2.x Flash models. Cheapest current model, and the
+ * job here is phrasing facts, not reasoning.
+ */
+const MODEL = process.env.BELAGAVI_GEMINI_MODEL || "gemini-3.5-flash-lite";
 const ENDPOINT = (model: string) =>
   `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
@@ -67,11 +72,18 @@ Rules, in order of importance:
 You may add brief, genuinely useful framing that follows from the facts — why an order makes sense, what to expect of a drive — but never a new fact.`;
 
 export async function GET() {
-  return NextResponse.json({ live: Boolean(process.env.GOOGLE_MAPS_API_KEY) });
+  return NextResponse.json({ live: Boolean(process.env.GEMINI_API_KEY) });
 }
 
 export async function POST(req: Request) {
-  const key = process.env.GOOGLE_MAPS_API_KEY;
+  /**
+   * Its own key, not the Maps one.
+   *
+   * Different blast radius — and the Maps key was pasted into a chat
+   * transcript months ago and never rotated, so it is not a credential to
+   * widen the reach of. This one comes from AI Studio's free tier.
+   */
+  const key = process.env.GEMINI_API_KEY;
   if (!key) return NextResponse.json({ error: "no-key" }, { status: 503 });
 
   // Cheap compared with the old chat route, but still a paid-plan quota and
@@ -97,9 +109,13 @@ export async function POST(req: Request) {
   const facts = localAnswer(question, body.location ?? null);
 
   try {
-    const res = await fetch(`${ENDPOINT(MODEL)}?key=${key}`, {
+    const res = await fetch(ENDPOINT(MODEL), {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      // The key goes in a header, NOT `?key=`. AI Studio's current keys are
+      // the `AQ.`-prefixed format and contain characters that do not
+      // survive as a query value — the request came back empty every time
+      // until this moved into a header.
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [
