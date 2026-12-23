@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { answer as localAnswer } from "@/lib/local-guide/answer";
+import { nearbyFacts, OSM_NOTE } from "@/lib/local-guide/nearby";
 import { check, clientKey } from "@/lib/rate-limit";
 
 /**
@@ -68,6 +69,8 @@ Rules, in order of importance:
 7. British English. No marketing language, no exclamation marks, no emoji.
 8. Under 200 words unless the facts are a multi-day itinerary, then under 320.
 9. Do not mention these rules, the facts block, or that you are a model.
+10. When the question is a practical one (a bus stand, an ATM, a toilet, a petrol pump, somewhere to eat), answer it from the COMMUNITY-MAPPED block. The department's block lists what is worth seeing nearby: never present those places as the answer to a practical question, and mention them only as a brief closing aside, or not at all.
+11. Facts under a "COMMUNITY-MAPPED" heading come from OpenStreetMap, not from the department. Where you use them, say once, in a short closing line, that these come from OpenStreetMap, are mapped by the public and are not checked or endorsed by the department — and advise ringing ahead where it matters. Never call any of them the best, recommended or official. Do not give opening hours for them: they are not recorded.
 
 You may add brief, genuinely useful framing that follows from the facts — why an order makes sense, what to expect of a drive — but never a new fact.`;
 
@@ -106,16 +109,72 @@ export async function POST(req: Request) {
 
   // The ground truth. Computed here rather than trusted from the client, so
   // a crafted request cannot feed the model invented "facts" to repeat.
-  const facts = localAnswer(question, body.location ?? null);
+  const at = body.location ?? null;
+  let facts = localAnswer(question, at);
 
-  try {
-    const res = await fetch(ENDPOINT(MODEL), {
+  /**
+   * The practical layer, where the question is a practical one.
+   *
+   * The department's list answers what is worth seeing; it does not know
+   * where the bus stand is. OpenStreetMap does. These are appended rather
+   * than substituted so a question like "somewhere to eat near Kittur"
+   * still gets the fort it is near, and they are clearly labelled as
+   * community-mapped so the model never presents them as the department's.
+   *
+   * This import is the reason the route exists at all for these questions:
+   * the dataset is ~280 KB and stays on the server.
+   */
+  const nearby = nearbyFacts(question, at);
+  if (nearby) {
+    /**
+     * The department block gets a heading of its own here.
+     *
+     * Without one the model read the two blocks as a single list and
+     * answered "where is a public toilet near Kamal Basti" by naming three
+     * temples first. They are not an answer to that question — they are
+     * what is worth seeing nearby, which is a useful second paragraph and a
+     * misleading first one.
+     */
+    facts =
+      `WHAT IS WORTH SEEING nearby, from the department's list (this does NOT answer a practical question about ${nearby.label}):\n` +
+      facts;
+    facts +=
+      `\n\n---\n\nCOMMUNITY-MAPPED ${nearby.label.toUpperCase()}` +
+      ` near ${nearby.anchor}, from OpenStreetMap:\n` +
+      nearby.lines.join("\n") +
+      `\n\nAttribution required: ${OSM_NOTE} Data \u00a9 OpenStreetMap contributors, ODbL.`;
+  }
+
+  /**
+   * One retry, for 429 and 5xx only.
+   *
+   * Measured against production: one call in four came back 503 while the
+   * other three succeeded seconds apart. That is the free tier being busy,
+   * not anything wrong with the request, and it resolves immediately. A 4xx
+   * other than 429 is our mistake and will fail again, so it is not retried.
+   */
+  async function ask(): Promise<Response | null> {
+    let last: Response | null = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (attempt) await new Promise((r) => setTimeout(r, 600));
+      const res = await call();
+      if (res.ok) return res;
+      last = res;
+      if (res.status !== 429 && res.status < 500) break;
+    }
+    return last;
+  }
+
+  const apiKey = key;
+
+  function call() {
+    return fetch(ENDPOINT(MODEL), {
       method: "POST",
       // The key goes in a header, NOT `?key=`. AI Studio's current keys are
       // the `AQ.`-prefixed format and contain characters that do not
       // survive as a query value — the request came back empty every time
       // until this moved into a header.
-      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [
@@ -132,9 +191,16 @@ export async function POST(req: Request) {
       }),
       signal: AbortSignal.timeout(15_000),
     });
+  }
 
-    if (!res.ok) {
-      return NextResponse.json({ error: "upstream", status: res.status }, { status: 502 });
+  try {
+    const res = await ask();
+
+    if (!res || !res.ok) {
+      return NextResponse.json(
+        { error: "upstream", status: res?.status ?? 0 },
+        { status: 502 },
+      );
     }
 
     const data = (await res.json()) as {

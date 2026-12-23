@@ -206,6 +206,53 @@ Currently unsourced: `mudalkavi`, `halasi`, `museum`, `raamtheerth`, `chinchli`,
 
 ## Progress Log
 
+### 2026-12-22 — OpenStreetMap answers the practical questions
+
+The client asked for shop names and map pins, then widened it: "Leave Kunda.
+I'm talking about everything, like where the bus stops." The department has
+no such list and is not going to produce one, so the data comes from
+OpenStreetMap (free, no key, ODbL).
+
+- `scripts/fetch-osm.mjs` pulls six groups over a 5x4 tile grid of the
+  district from Overpass, writing after every tile so a killed run keeps
+  what it had. Three mirrors tried in turn; a mirror that answers 200 with
+  an HTML error page is caught by checking the body, never `res.ok`.
+- `scripts/build-osm-data.mjs` turns the dumps into `content/osm-nearby.json`
+  — 2,182 points, 282 KB. Opening hours, phone and website were DROPPED:
+  coverage was 13 points in 2,182, and a wrong opening time is worse than
+  silence. Chains filtered. Unnamed points kept only where position alone is
+  useful (ATM, toilet, bus stop, drinking water).
+- `lib/local-guide/nearby.ts` matches a practical intent, resolves an anchor
+  (shared location, else a named place, else the taluk's centre of gravity),
+  and lists the six nearest within a radius that varies by kind — 45 km for
+  a hospital, 20 km for a cafe.
+- **Server only.** It is imported by `app/api/ask/route.ts` and nothing else.
+  `lib/local-guide/answer.ts` runs in the browser as the offline fallback, so
+  importing it there would put 282 KB of JSON in the page bundle of a site
+  built for slow connections. Verified: shared client JS is unchanged at
+  103 kB.
+- The two fact blocks are labelled separately in the prompt. Without that the
+  model answered "public toilet near Kamal Basti" by naming three temples
+  first — they are what is worth seeing nearby, not an answer to that
+  question.
+- Nearest-first sort, with a name breaking a tie only inside a kilometre. An
+  earlier named-first sort answered "nearest ATM" with a bank 22 km away.
+
+What it covers: 66 bus stands and 67 named stops, 45 railway stations, 694
+hospitals and clinics, 260 banks and ATMs, 116 petrol pumps, 195 restaurants,
+7 sweet shops, 11 public toilets, 72 places to stay, 489 places of worship.
+
+What it will not do, and the client has been told: live train or bus times
+(no free API exists), auto fares (in no database), opening hours, and it
+never calls anything the best or recommended.
+
+### 2026-12-22 — Typing animation was most of the wait
+
+Production latency measured at 2.0-2.3s warm, 12.4s cold. The panel then
+fake-typed the finished answer at 400 chars/sec, adding SIX seconds to a
+2,400-character reply. Capped at 1.2s however long the text: 8s to 3.2s, no
+model change. The model was already the cheapest and fastest tier.
+
 ### 2026-12-22 — Gemini phrases the answers; the facts stay ours
 
 The purely-local assistant was accurate and read like a template, which is

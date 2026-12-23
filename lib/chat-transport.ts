@@ -46,18 +46,31 @@ export class RateLimited extends Error {
 /**
  * Typing speed.
  *
- * The answer is ready instantly — it is arithmetic over local data, not
- * generation — but it is streamed out rather than dumped whole, because the
- * panel was built around a stream and a wall of text appearing in a single
- * frame reads as a canned response rather than an answer. This is
- * presentation, and it is the only reason any delay exists here.
+ * These numbers were set when the answer really was instant — arithmetic
+ * over local data — and a little typing made it feel considered rather
+ * than canned.
+ *
+ * That stopped being true when a model started writing the replies. The
+ * answer now takes about two seconds to arrive, and at the old speed of
+ * 400 characters a second a typical 2,400-character reply spent SIX more
+ * seconds typing itself out after it had already arrived. Eight seconds
+ * for an answer that was ready in two.
+ *
+ * So it is fast enough now to stay an animation rather than a wait: a
+ * long reply lands in well under two seconds. The cap matters more than
+ * the rate — a long answer must not be punished for being long, so the
+ * tick grows with the text.
  */
-const CHARS_PER_TICK = 4;
-const TICK_MS = 10;
+const TICK_MS = 8;
+const MIN_CHARS_PER_TICK = 14;
+/** Longest an answer may spend typing, however long it is. */
+const MAX_TYPING_MS = 1_200;
 
 async function* stream(text: string): SendResult {
-  for (let i = 0; i < text.length; i += CHARS_PER_TICK) {
-    yield text.slice(i, i + CHARS_PER_TICK);
+  const ticks = Math.max(1, Math.round(MAX_TYPING_MS / TICK_MS));
+  const step = Math.max(MIN_CHARS_PER_TICK, Math.ceil(text.length / ticks));
+  for (let i = 0; i < text.length; i += step) {
+    yield text.slice(i, i + step);
     await new Promise((r) => setTimeout(r, TICK_MS));
   }
 }
